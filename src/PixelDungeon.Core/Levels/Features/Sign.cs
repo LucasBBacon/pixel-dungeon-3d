@@ -51,7 +51,7 @@ public static class Sign
             GameScene.UpdateMap(pos);
             GameScene.DiscoverTile(pos, Terrain.Sign);
 
-            // TODO: CellEmitter.Get(pos).Burst(ElmoParticle.Factory, 6)
+            GameScene.Splash(pos, 0xFF22EE66, 6);
             Sample.Play(Assets.SndBurning);
 
             GLog.W(TxtBurn);

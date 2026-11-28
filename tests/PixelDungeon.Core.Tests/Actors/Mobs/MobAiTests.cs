@@ -21,7 +21,7 @@ public class MobAiTests : DungeonFixture
         public override int AttackSkill(Char target) => 100; // never misses
         public override int DamageRoll() => 1;
 
-        public AiState StateForTest
+        public IAiState StateForTest
         {
             get => State;
             set => State = value;

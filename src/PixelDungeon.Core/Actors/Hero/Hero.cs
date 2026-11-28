@@ -67,7 +67,7 @@ public class Hero : Char
     public float Awareness;
 
     public int Lvl = 1;
-    public int Exp = 0;
+    public int Exp;
 
     private List<Mob> _visibleEnemies;
 
@@ -181,37 +181,27 @@ public class Hero : Char
     {
         var bonus = 0;
         // TODO: ring of evasion levels add to bonus
-        var evasion = bonus == 0 ? 1 : (float)Math.Pow(1.2, bonus);
+        var evasion = bonus == 0
+            ? 1
+            : (float)Math.Pow(1.2, bonus);
 
         if (Paralysed)
-        {
             evasion /= 2;
-        }
 
         var aEnc = Belongings.Armor != null
             ? Belongings.Armor.Str - Str()
             : 0;
 
         if (aEnc > 0)
-        {
             return (int)(_defenseSkill * evasion / Math.Pow(1.5, aEnc));
-        }
-        else
-        {
-            if (HeroClass == HeroClass.Rogue)
-            {
-                if (CurAction != null && SubClass == HeroSubClass.Freerunner && !IsStarving())
-                {
-                    evasion *= 2;
-                }
 
-                return (int)((_defenseSkill - aEnc) * evasion);
-            }
-            else
-            {
-                return (int)(_defenseSkill * evasion);
-            }
-        }
+        if (HeroClass != HeroClass.Rogue)
+            return (int)(_defenseSkill * evasion);
+
+        if (CurAction != null && SubClass == HeroSubClass.Freerunner && !IsStarving())
+            evasion *= 2;
+
+        return (int)((_defenseSkill - aEnc) * evasion);
     }
 
     public override int Dr()
@@ -260,14 +250,7 @@ public class Hero : Char
     public float AttackDelay()
     {
         var wep = RangedWeapon ?? Belongings.Weapon;
-        if (wep != null)
-        {
-            return wep.SpeedFactor(this);
-        }
-        else
-        {
-            return 1f;
-        }
+        return wep?.SpeedFactor(this) ?? 1f;
     }
 
     public override void Spend(float time)
@@ -317,39 +300,24 @@ public class Hero : Char
             MakeReady();
             return false;
         }
-        else
+
+        RestoreHealth = false;
+        Ready = false;
+
+        return CurAction switch
         {
-            RestoreHealth = false;
-
-            Ready = false;
-
-            switch (CurAction)
-            {
-                case HeroAction.Move move:
-                    return ActMove(move);
-                // TODO: all other individual actions, interact, buy, pick up, open chest, unlock, descend, ascend, attack, cook
-                case HeroAction.Interact interact:
-                    return ActInteract(interact);
-                case HeroAction.Buy buy:
-                    return ActBuy(buy);
-                case HeroAction.PickUp pickUp:
-                    return ActPickUp(pickUp);
-                case HeroAction.OpenChest openChest:
-                    return ActOpenChest(openChest);
-                case HeroAction.Unlock unlock:
-                    return ActUnlock(unlock);
-                case HeroAction.Descend descend:
-                    return ActDescend(descend);
-                case HeroAction.Ascend ascend:
-                    return ActAscend(ascend);
-                case HeroAction.Attack attack:
-                    return ActAttack(attack);
-                case HeroAction.Cook cook:
-                    return ActCook(cook);
-            }
-        }
-
-        return false;
+            HeroAction.Move move => ActMove(move),
+            HeroAction.Interact interact => ActInteract(interact),
+            HeroAction.Buy buy => ActBuy(buy),
+            HeroAction.PickUp pickUp => ActPickUp(pickUp),
+            HeroAction.OpenChest openChest => ActOpenChest(openChest),
+            HeroAction.Unlock unlock => ActUnlock(unlock),
+            HeroAction.Descend descend => ActDescend(descend),
+            HeroAction.Ascend ascend => ActAscend(ascend),
+            HeroAction.Attack attack => ActAttack(attack),
+            HeroAction.Cook cook => ActCook(cook),
+            _ => false
+        };
     }
 
     public void Busy()
@@ -389,16 +357,14 @@ public class Hero : Char
         {
             return true;
         }
-        else
-        {
-            if (Dungeon.Level.Map[Pos] == Terrain.Sign)
-            {
-                Sign.Read(Pos);
-            }
 
-            MakeReady();
-            return false;
+        if (Dungeon.Level.Map[Pos] == Terrain.Sign)
+        {
+            Sign.Read(Pos);
         }
+
+        MakeReady();
+        return false;
     }
 
     private bool ActInteract(HeroAction.Interact action)
@@ -503,15 +469,14 @@ public class Hero : Char
 
             return false;
         }
-        else if (GetCloser(dst))
+
+        if (GetCloser(dst))
         {
             return true;
         }
-        else
-        {
-            MakeReady();
-            return false;
-        }
+
+        MakeReady();
+        return false;
     }
 
     private bool ActOpenChest(HeroAction.OpenChest action)
@@ -544,6 +509,13 @@ public class Hero : Char
                         break;
                     case HeapType.Skeleton:
                         break;
+                    case HeapType.Heap:
+                    case HeapType.ForSale:
+                    case HeapType.Chest:
+                    case HeapType.LockedChest:
+                    case HeapType.CrystalChest:
+                    case HeapType.Mimic:
+                    case HeapType.Hidden:
                     default:
                         Sample.Play(Assets.SndUnlock);
                         break;
@@ -559,15 +531,14 @@ public class Hero : Char
 
             return false;
         }
-        else if (GetCloser(dst))
+
+        if (GetCloser(dst))
         {
             return true;
         }
-        else
-        {
-            MakeReady();
-            return false;
-        }
+
+        MakeReady();
+        return false;
     }
 
     private bool ActUnlock(HeroAction.Unlock action)
@@ -578,14 +549,12 @@ public class Hero : Char
             _theKey = null;
             var door = Dungeon.Level.Map[doorCell];
 
-            if (door == Terrain.LockedDoor)
+            _theKey = door switch
             {
-                _theKey = Belongings.GetKey<IronKey>(Dungeon.Depth);
-            }
-            else if (door == Terrain.LockedExit)
-            {
-                _theKey = Belongings.GetKey<SkeletonKey>(Dungeon.Depth);
-            }
+                Terrain.LockedDoor => Belongings.GetKey<IronKey>(Dungeon.Depth),
+                Terrain.LockedExit => Belongings.GetKey<SkeletonKey>(Dungeon.Depth),
+                _ => _theKey
+            };
 
             if (_theKey != null)
             {
@@ -602,15 +571,14 @@ public class Hero : Char
 
             return false;
         }
-        else if (GetCloser(doorCell))
+
+        if (GetCloser(doorCell))
         {
             return true;
         }
-        else
-        {
-            MakeReady();
-            return false;
-        }
+
+        MakeReady();
+        return false;
     }
 
     private bool ActDescend(HeroAction.Descend action)
@@ -690,18 +658,14 @@ public class Hero : Char
             // false holds the scheduler until the view calls OnAttackComplete
             return false;
         }
-        else
+
+        if (Level.FieldOfView[_enemy.Pos] && GetCloser(_enemy.Pos))
         {
-            if (Level.FieldOfView[_enemy.Pos] && GetCloser(_enemy.Pos))
-            {
-                return true;
-            }
-            else
-            {
-                MakeReady();
-                return false;
-            }
+            return true;
         }
+
+        MakeReady();
+        return false;
     }
 
     public void Rest(bool tillHealthy)
@@ -758,15 +722,12 @@ public class Hero : Char
         var visible = new List<Mob>();
         var newMob = false;
 
-        foreach (var mob in Dungeon.Level.Mobs)
+        foreach (var mob in Dungeon.Level.Mobs.Where(mob => Level.FieldOfView[mob.Pos] && mob.Hostile))
         {
-            if (Level.FieldOfView[mob.Pos] && mob.Hostile)
+            visible.Add(mob);
+            if (!_visibleEnemies.Contains(mob))
             {
-                visible.Add(mob);
-                if (!_visibleEnemies.Contains(mob))
-                {
-                    newMob = true;
-                }
+                newMob = true;
             }
         }
 
@@ -794,7 +755,7 @@ public class Hero : Char
         var step = -1;
         if (Level.Adjacent(Pos, target))
         {
-            if (Actor.FindChar(target) == null)
+            if (FindChar(target) == null)
             {
                 if (Level.Pit[target] && !Flying && !Chasm.JumpConfirmed)
                 {
@@ -824,17 +785,13 @@ public class Hero : Char
             step = Dungeon.FindPath(this, Pos, target, passable, Level.FieldOfView);
         }
 
-        if (step != -1)
-        {
-            var oldPos = Pos;
-            Move(step);
-            Sprite.Move(oldPos, Pos);
-            Spend(1 / Speed());
+        if (step == -1) return false;
 
-            return true;
-        }
-
-        return false;
+        var oldPos = Pos;
+        Move(step);
+        Sprite.Move(oldPos, Pos);
+        Spend(1 / Speed());
+        return true;
     }
 
     public bool Handle(int cell)
@@ -851,53 +808,58 @@ public class Hero : Char
         {
             CurAction = new HeroAction.Cook(cell);
         }
-        else if (Level.FieldOfView[cell] && (ch = Actor.FindChar(cell)) is Mob)
-        {
-            if (ch is Npc npc)
+        else
+            switch (Level.FieldOfView[cell])
             {
-                CurAction = new HeroAction.Interact(npc);
-            }
-            else
-            {
-                CurAction = new HeroAction.Attack(ch);
-            }
-        }
-        else if (Level.FieldOfView[cell] && (heap = Dungeon.Level.Heaps.GetValueOrDefault(cell)) != null &&
-                 heap.Type != HeapType.Hidden)
-        {
-            switch (heap.Type)
-            {
-                case HeapType.Heap:
-                    CurAction = new HeroAction.PickUp(cell);
+                case true when (ch = FindChar(cell)) is Mob:
+                {
+                    if (ch is Npc npc)
+                    {
+                        CurAction = new HeroAction.Interact(npc);
+                    }
+                    else
+                    {
+                        CurAction = new HeroAction.Attack(ch);
+                    }
+
                     break;
-                case HeapType.ForSale:
-                    CurAction = heap.Size() == 1 && heap.Peek().Price() > 0
-                        ? new HeroAction.Buy(cell)
-                        : new HeroAction.PickUp(cell);
+                }
+                case true when
+                    (heap = Dungeon.Level.Heaps.GetValueOrDefault(cell)) != null &&
+                    heap.Type != HeapType.Hidden:
+                    CurAction = heap.Type switch
+                    {
+                        HeapType.Heap => new HeroAction.PickUp(cell),
+                        HeapType.ForSale => heap.Size() == 1 && heap.Peek().Price() > 0
+                            ? new HeroAction.Buy(cell)
+                            : new HeroAction.PickUp(cell),
+                        _ => new HeroAction.OpenChest(cell)
+                    };
                     break;
                 default:
-                    CurAction = new HeroAction.OpenChest(cell);
+                {
+                    if (Dungeon.Level.Map[cell] == Terrain.LockedDoor ||
+                        Dungeon.Level.Map[cell] == Terrain.LockedExit)
+                    {
+                        CurAction = new HeroAction.Unlock(cell);
+                    }
+                    else if (cell == Dungeon.Level.Exit)
+                    {
+                        CurAction = new HeroAction.Descend(cell);
+                    }
+                    else if (cell == Dungeon.Level.Entrance)
+                    {
+                        CurAction = new HeroAction.Ascend(cell);
+                    }
+                    else
+                    {
+                        CurAction = new HeroAction.Move(cell);
+                        LastAction = null;
+                    }
+
                     break;
+                }
             }
-        }
-        else if (Dungeon.Level.Map[cell] == Terrain.LockedDoor ||
-                 Dungeon.Level.Map[cell] == Terrain.LockedExit)
-        {
-            CurAction = new HeroAction.Unlock(cell);
-        }
-        else if (cell == Dungeon.Level.Exit)
-        {
-            CurAction = new HeroAction.Descend(cell);
-        }
-        else if (cell == Dungeon.Level.Entrance)
-        {
-            CurAction = new HeroAction.Ascend(cell);
-        }
-        else
-        {
-            CurAction = new HeroAction.Move(cell);
-            LastAction = null;
-        }
 
         return Act();
     }
@@ -1019,11 +981,11 @@ public class Hero : Char
         DewVial.AutoDrink(this);
         if (IsAlive())
         {
-            // TODO: new Flare(8, 32).color(0xFFFF66, true).show(sprite, 2f)
+            Sprite.Burst(0xFFFFFF66, 8);
             return;
         }
 
-        Actor.FixTime();
+        FixTime();
         base.Die(cause);
 
         // TODO: an Ankh in the belongings shows WndResurrect instead of ReallyDie
@@ -1041,15 +1003,14 @@ public class Hero : Char
         {
             var terr = map[i];
 
-            if (discoverable[i])
-            {
-                visited[i] = true;
-                if ((Terrain.Flags[terr] & Terrain.Secret) != 0)
-                {
-                    Level.Set(i, Terrain.Discover(terr));
-                    GameScene.UpdateMap(i);
-                }
-            }
+            if (!discoverable[i]) continue;
+
+            visited[i] = true;
+
+            if ((Terrain.Flags[terr] & Terrain.Secret) == 0) continue;
+
+            Level.Set(i, Terrain.Discover(terr));
+            GameScene.UpdateMap(i);
         }
 
         // TODO: Bones.Leave()
@@ -1060,19 +1021,14 @@ public class Hero : Char
 
         var pos = Dungeon.Hero.Pos;
 
-        var passable = new List<int>();
-        foreach (var ofs in Level.Neighbours8)
-        {
-            var cell = pos + ofs;
-            if ((Level.Passable[cell] || Level.Avoid[cell]) && Dungeon.Level.Heaps.GetValueOrDefault(cell) == null)
-            {
-                passable.Add(cell);
-            }
-        }
-
         // collections.shuffle in java which does not use the game's RNG
         // Random.Shuffle does, so seeding controls the scatter
-        var shuffled = passable.ToArray();
+        var shuffled = Level.Neighbours8
+            .Select(ofs => pos + ofs)
+            .Where(cell =>
+                (Level.Passable[cell] || Level.Avoid[cell]) &&
+                Dungeon.Level.Heaps.GetValueOrDefault(cell) == null)
+            .ToArray();
         Random.Shuffle(shuffled);
 
         var items = new List<Item>(Dungeon.Hero.Belongings.Backpack.Items);
@@ -1102,19 +1058,18 @@ public class Hero : Char
     {
         base.Move(step);
 
-        if (!Flying)
-        {
-            if (Level.Water[Pos])
-            {
-                Sample.Play(Assets.SndWater, Random.Float(0.8f, 1.25f));
-            }
-            else
-            {
-                Sample.Play(Assets.SndStep);
-            }
+        if (Flying) return;
 
-            Dungeon.Level.Press(Pos, this);
+        if (Level.Water[Pos])
+        {
+            Sample.Play(Assets.SndWater, Random.Float(0.8f, 1.25f));
         }
+        else
+        {
+            Sample.Play(Assets.SndStep);
+        }
+
+        Dungeon.Level.Press(Pos, this);
     }
 
     public override void OnMotionComplete()
@@ -1140,36 +1095,40 @@ public class Hero : Char
 
     public override void OnOperateComplete()
     {
-        if (CurAction is HeroAction.Unlock unlock)
+        switch (CurAction)
         {
-            if (_theKey != null)
+            case HeroAction.Unlock unlock:
             {
-                _theKey.Detach(Belongings.Backpack);
-                _theKey = null;
+                if (_theKey != null)
+                {
+                    _theKey.Detach(Belongings.Backpack);
+                    _theKey = null;
+                }
+
+                var doorCell = unlock.Dst;
+                var door = Dungeon.Level.Map[doorCell];
+
+                Level.Set(doorCell, door == Terrain.LockedDoor ? Terrain.Door : Terrain.UnlockedExit);
+                GameScene.UpdateMap(doorCell);
+                break;
             }
-
-            var doorCell = unlock.Dst;
-            var door = Dungeon.Level.Map[doorCell];
-
-            Level.Set(doorCell, door == Terrain.LockedDoor ? Terrain.Door : Terrain.UnlockedExit);
-            GameScene.UpdateMap(doorCell);
-        }
-
-        if (CurAction is HeroAction.OpenChest openChest)
-        {
-            if (_theKey != null)
+            case HeroAction.OpenChest openChest:
             {
-                _theKey.Detach(Belongings.Backpack);
-                _theKey = null;
-            }
+                if (_theKey != null)
+                {
+                    _theKey.Detach(Belongings.Backpack);
+                    _theKey = null;
+                }
 
-            var heap = Dungeon.Level.Heaps[openChest.Dst];
-            if (heap.Type == HeapType.Skeleton)
-            {
-                Sample.Play(Assets.SndBones);
-            }
+                var heap = Dungeon.Level.Heaps[openChest.Dst];
+                if (heap.Type == HeapType.Skeleton)
+                {
+                    Sample.Play(Assets.SndBones);
+                }
 
-            heap.Open(this);
+                heap.Open(this);
+                break;
+            }
         }
 
         CurAction = null;

@@ -23,7 +23,7 @@ public class SightAndStealthTests : DungeonFixture
 
     private sealed class TestMob : Mob
     {
-        public AiState StateForTest
+        public IAiState StateForTest
         {
             get => State;
             set => State = value;

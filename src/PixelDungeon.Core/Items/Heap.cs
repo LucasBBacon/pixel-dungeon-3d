@@ -1,4 +1,5 @@
 using PixelDungeon.Core.Actors.Hero;
+using PixelDungeon.Core.Items.Scrolls;
 using PixelDungeon.Core.Plants;
 using PixelDungeon.Core.Scenes;
 using PixelDungeon.Core.Sprites;
@@ -66,7 +67,7 @@ public class Heap : IBundlable
                 // TODO: Wraith.spawnAround(hero.pos)
                 break;
             case HeapType.Skeleton:
-                // TODO: CellEmitter.center(pos).start(Speck.factory(Speck.RATTLE), 0.1f, 3)
+                GameScene.Splash(Pos, 0xFFFFFFFF, 3);
                 foreach (var item in Items)
                 {
                     if (item.Cursed)
@@ -132,14 +133,11 @@ public class Heap : IBundlable
         if (item.Stackable)
         {
             var c = item.GetType();
-            foreach (var i in Items)
+            foreach (var i in Items.Where(i => i.GetType() == c))
             {
-                if (i.GetType() == c)
-                {
-                    i.QuantityValue += item.QuantityValue;
-                    item = i;
-                    break;
-                }
+                i.QuantityValue += item.QuantityValue;
+                item = i;
+                break;
             }
 
             Items.Remove(item);
@@ -160,11 +158,9 @@ public class Heap : IBundlable
     public void Replace(Item a, Item b)
     {
         var node = Items.Find(a);
-        if (node != null)
-        {
-            Items.AddBefore(node, b);
-            Items.Remove(node);
-        }
+        if (node == null) return;
+        Items.AddBefore(node, b);
+        Items.Remove(node);
     }
 
     public void Burn()
@@ -180,45 +176,44 @@ public class Heap : IBundlable
 
         foreach (var item in Items.ToArray())
         {
-            if (item is Scrolls.Scroll)
+            switch (item)
             {
-                Items.Remove(item);
-                burnt = true;
-            }
-            else if (item is Dewdrop)
-            {
-                Items.Remove(item);
-                evaporated = true;
-            }
-            else if (item is Food.MysteryMeat meat)
-            {
-                Replace(item, Food.ChargrilledMeat.Cook(meat));
-                burnt = true;
+                case Scroll:
+                    Items.Remove(item);
+                    burnt = true;
+                    break;
+                case Dewdrop:
+                    Items.Remove(item);
+                    evaporated = true;
+                    break;
+                case Food.MysteryMeat meat:
+                    Replace(item, Food.ChargrilledMeat.Cook(meat));
+                    burnt = true;
+                    break;
             }
         }
 
-        if (burnt || evaporated)
-        {
-            if (Dungeon.Visible[Pos])
-            {
-                if (burnt)
-                {
-                    BurnFx(Pos);
-                }
-                else
-                {
-                    EvaporateFx(Pos);
-                }
-            }
+        if (!burnt && !evaporated) return;
 
-            if (IsEmpty())
+        if (Dungeon.Visible[Pos])
+        {
+            if (burnt)
             {
-                Destroy();
+                BurnFx(Pos);
             }
             else
             {
-                Sprite.View(Image(), Glowing());
+                EvaporateFx(Pos);
             }
+        }
+
+        if (IsEmpty())
+        {
+            Destroy();
+        }
+        else
+        {
+            Sprite.View(Image(), Glowing());
         }
     }
 
@@ -233,23 +228,21 @@ public class Heap : IBundlable
         var frozen = false;
         foreach (var item in Items.ToArray())
         {
-            if (item is Food.MysteryMeat meat)
-            {
-                Replace(item, Food.FrozenCarpaccio.Cook(meat));
-                frozen = true;
-            }
+            if (item is not Food.MysteryMeat meat) continue;
+
+            Replace(item, Food.FrozenCarpaccio.Cook(meat));
+            frozen = true;
         }
 
-        if (frozen)
+        if (!frozen) return;
+
+        if (IsEmpty())
         {
-            if (IsEmpty())
-            {
-                Destroy();
-            }
-            else
-            {
-                Sprite.View(Image(), Glowing());
-            }
+            Destroy();
+        }
+        else
+        {
+            Sprite.View(Image(), Glowing());
         }
     }
 

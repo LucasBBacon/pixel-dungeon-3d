@@ -83,7 +83,6 @@ public static class Chasm
     public static void MobFall(Mob mob)
     {
         mob.Destroy();
-        // TODO: ((MobSprite)Mob.Sprite).Fall() plays the falling animation before hiding
-        mob.Sprite.Die();
+        mob.Sprite.Fall();
     }
 }

@@ -1,4 +1,6 @@
 using PixelDungeon.Core.Items;
+using PixelDungeon.Core.Tests.Levels;
+using PixelDungeon.Core.Tests.View;
 using PixelDungeon.Core.Utils;
 
 namespace PixelDungeon.Core.Tests.Items;
@@ -164,5 +166,25 @@ public class ItemTests : DungeonFixture
         // upgrade(), which sets cursedKnown = true, Kept verbatim
         Assert.True(restored.CursedKnown);
         Assert.Equal(11, restored.Durability());
+    }
+
+    [Fact]
+    public void KnownItemBreaks_BurstsOverTheHero()
+    {
+        LoadLevel("###", "#.#", "###");
+        var hero = PlaceHero(TestLevel.At(1, 1));
+        var view = new FakeCharView();
+        hero.Sprite = view;
+        var item = new DurableItem { LevelKnown = true };
+        item.Upgrade();
+
+        for (var i = 0; i < 12; i++)
+        {
+            item.Use();
+        }
+
+        Assert.True(item.IsBroken());
+        Assert.Contains((0xFFCC8844u, 3), view.BurstLog);
+        Assert.Contains(View.Sounds, s => s.Id == Assets.SndDegrade);
     }
 }

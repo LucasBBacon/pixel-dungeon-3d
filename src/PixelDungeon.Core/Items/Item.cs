@@ -100,13 +100,14 @@ public class Item : IBundlable
         CurUser = hero;
         CurItem = this;
 
-        if (action == AcDrop)
+        switch (action)
         {
-            DoDrop(hero);
-        }
-        else if (action == AcThrow)
-        {
-            DoThrow(hero);
+            case AcDrop:
+                DoDrop(hero);
+                break;
+            case AcThrow:
+                DoThrow(hero);
+                break;
         }
     }
 
@@ -273,27 +274,25 @@ public class Item : IBundlable
 
     public virtual void Use()
     {
-        if (_level > 0 && !IsBroken())
+        if (_level <= 0 || IsBroken()) return;
+
+        var threshold = (int)(MaxDurability() * DurabilityWarningLevel);
+        if (_durability-- >= threshold && threshold > _durability && LevelKnown)
         {
-            var threshold = (int)(MaxDurability() * DurabilityWarningLevel);
-            if (_durability-- >= threshold && threshold > _durability && LevelKnown)
-            {
-                GLog.W(TxtGonnaBreak, Name());
-            }
-
-            if (IsBroken())
-            {
-                GetBroken();
-                if (LevelKnown)
-                {
-                    GLog.N(TxtBroken, Name());
-                    Dungeon.Hero.Interrupt();
-
-                    // TODO: Degradation.weapon/armor/ring/wand shows breaking item over hero sprite
-                    Sample.Play(Assets.SndDegrade);
-                }
-            }
+            GLog.W(TxtGonnaBreak, Name());
         }
+
+        if (!IsBroken()) return;
+
+        GetBroken();
+
+        if (!LevelKnown) return;
+
+        GLog.N(TxtBroken, Name());
+        Dungeon.Hero.Interrupt();
+
+        Dungeon.Hero.Sprite.Burst(0xFFCC8844, 3);
+        Sample.Play(Assets.SndDegrade);
     }
 
     public virtual bool IsBroken() => _durability <= 0;
@@ -343,31 +342,14 @@ public class Item : IBundlable
         hero.Sprite.Burst(0xFFFFFF, 5); // speck.evoke
     }
 
-    public override string ToString()
-    {
-        if (LevelKnown && _level != 0)
-        {
-            if (QuantityValue > 1)
-            {
-                return TextUtils.Format(TxtToStringLvlX, Name(), _level, QuantityValue);
-            }
-            else
-            {
-                return TextUtils.Format(TxtToStringLvl, Name(), _level);
-            }
-        }
-        else
-        {
-            if (QuantityValue > 1)
-            {
-                return TextUtils.Format(TxtToStringX, Name(), QuantityValue);
-            }
-            else
-            {
-                return TextUtils.Format(TxtToString, Name());
-            }
-        }
-    }
+    public override string ToString() =>
+        (LevelKnown && _level != 0)
+            ? QuantityValue > 1
+                ? TextUtils.Format(TxtToStringLvlX, Name(), _level, QuantityValue)
+                : TextUtils.Format(TxtToStringLvl, Name(), _level)
+            : QuantityValue > 1
+                ? TextUtils.Format(TxtToStringX, Name(), QuantityValue)
+                : TextUtils.Format(TxtToString, Name());
 
     public virtual string Name() => NameValue;
 
@@ -399,17 +381,21 @@ public class Item : IBundlable
 
         if (LevelKnown)
         {
-            if (_level > 0)
+            switch (_level)
             {
-                price *= (_level + 1);
-                if (IsBroken())
+                case > 0:
                 {
-                    price /= 2;
+                    price *= (_level + 1);
+                    if (IsBroken())
+                    {
+                        price /= 2;
+                    }
+
+                    break;
                 }
-            }
-            else if (_level < 0)
-            {
-                price /= (1 - _level);
+                case < 0:
+                    price /= (1 - _level);
+                    break;
             }
         }
 
@@ -537,8 +523,7 @@ public class Item : IBundlable
     protected static Item CurItem = null;
 
     protected static readonly ICellListener Thrower = new ThrowListener();
-
-
+    
     private sealed class ThrowListener : ICellListener
     {
         public void OnSelect(int? target)
@@ -549,9 +534,6 @@ public class Item : IBundlable
             }
         }
 
-        public string Prompt()
-        {
-            return "Choose direction of throw";
-        }
+        public string Prompt() => "Choose direction of throw";
     }
 }

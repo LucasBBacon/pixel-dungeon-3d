@@ -370,7 +370,7 @@ public class HeapTests : DungeonFixture
         chest.Freeze();
         Assert.IsType<MysteryMeat>(Assert.Single(chest.Items));
     }
-    
+
     [Fact]
     public void Fire_ScrollHeapOnFloor_DestroysTheHeapAndLeavesTheFloor()
     {
@@ -391,9 +391,20 @@ public class HeapTests : DungeonFixture
         Assert.Equal(0, fire.Cur[cell]);
         Assert.Equal(Terrain.Empty, Dungeon.Level.Map[cell]);
     }
-    
+
     private static void Tick(Actor actor) =>
         typeof(Actor)
             .GetMethod("Act", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
             .Invoke(actor, null);
+
+    [Fact]
+    public void OpenSkeleton_Rattles()
+    {
+        var hero = LoadRoom();
+        var heap = DropAt(Here, new TestItem(), HeapType.Skeleton);
+
+        heap.Open(hero);
+
+        Assert.Contains((Here, 0xFFFFFFFFu, 3), View.Splashes);
+    }
 }

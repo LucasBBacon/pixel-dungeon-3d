@@ -18,7 +18,7 @@ public class MobCombatTests : DungeonFixture
             MaxLvl = 5;
         }
 
-        public AiState StateForTest
+        public IAiState StateForTest
         {
             get => State;
             set => State = value;
@@ -261,5 +261,17 @@ public class MobCombatTests : DungeonFixture
         // Same(SLEEPING) alone would pass even if Postpone(Sleep.SWS) were dropped entirely
         // pin the schedule push too.
         Assert.Equal(Sleep.SWS, mob.TimeLeftForTest);
+    }
+
+    [Fact]
+    public void Mob_FallsAsleep_BurstsTheFlare()
+    {
+        LoadLevel("#####", "#<..#", "#####");
+        PlaceHero(TestLevel.At(1, 1));
+        var mob = PlaceMob(TestLevel.At(2, 1));
+
+        Buff.Affect<Sleep>(mob);
+
+        Assert.Contains((0xFF44FFFFu, 4), ((FakeCharView)mob.Sprite).BurstLog);
     }
 }

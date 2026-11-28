@@ -16,12 +16,12 @@ public abstract class Mob : Char
     protected const string TxtRage = "#$%^";
     protected const string TxtExp = "{0:+#;-#;+0}EXP";
 
-    public AiState SleepingState;
-    public AiState HuntingState;
-    public AiState WanderingState;
-    public AiState FleeingState;
-    public AiState PassiveState;
-    public AiState State;
+    public IAiState SleepingState;
+    public IAiState HuntingState;
+    public IAiState WanderingState;
+    public IAiState FleeingState;
+    public IAiState PassiveState;
+    public IAiState State;
 
     protected int Target = -1;
 
@@ -111,12 +111,9 @@ public abstract class Mob : Char
             if (Enemy == Dungeon.Hero || Enemy == null)
             {
                 var enemies = new HashSet<Mob>();
-                foreach (var mob in Dungeon.Level.Mobs)
+                foreach (var mob in Dungeon.Level.Mobs.Where(mob => mob != this && Level.FieldOfView[mob.Pos]))
                 {
-                    if (mob != this && Level.FieldOfView[mob.Pos])
-                    {
-                        enemies.Add(mob);
-                    }
+                    enemies.Add(mob);
                 }
 
                 if (enemies.Count > 0)
@@ -127,15 +124,19 @@ public abstract class Mob : Char
         }
 
         var terror = GetBuff<Terror>();
-        if (terror != null)
+        if (terror == null)
+            return Enemy != null && Enemy.IsAlive()
+                ? Enemy
+                : Dungeon.Hero;
+
+        if (FindById(terror.Object) is Char source)
         {
-            if (Actor.FindById(terror.Object) is Char source)
-            {
-                return source;
-            }
+            return source;
         }
 
-        return Enemy != null && Enemy.IsAlive() ? Enemy : Dungeon.Hero;
+        return Enemy != null && Enemy.IsAlive()
+            ? Enemy
+            : Dungeon.Hero;
     }
 
     protected virtual bool MoveSprite(int from, int to)
@@ -143,33 +144,33 @@ public abstract class Mob : Char
         if (Sprite.Visible && (Dungeon.Visible[from] || Dungeon.Visible[to]))
         {
             Sprite.Move(from, to);
-            return true;
         }
         else
         {
             Sprite.Place(to);
-            return true;
         }
+
+        return true;
     }
 
     public override void Add(Buff buff)
     {
         base.Add(buff);
 
-        if (buff is Amok)
+        switch (buff)
         {
-            Sprite.ShowStatus(StatusColor.Negative, TxtRage);
-            State = HuntingState;
-        }
-        else if (buff is Terror)
-        {
-            State = FleeingState;
-        }
-        else if (buff is Sleep)
-        {
-            // TODO: new Flare(4, 32).color(0x44ffff, true).show(sprite, 2f)
-            State = SleepingState;
-            Postpone(Sleep.SWS);
+            case Amok:
+                Sprite.ShowStatus(StatusColor.Negative, TxtRage);
+                State = HuntingState;
+                break;
+            case Terror:
+                State = FleeingState;
+                break;
+            case Sleep:
+                Sprite.Burst(0xFF44FFFF, 4);
+                State = SleepingState;
+                Postpone(Sleep.SWS);
+                break;
         }
     }
 
@@ -177,11 +178,10 @@ public abstract class Mob : Char
     {
         base.Remove(buff);
 
-        if (buff is Terror)
-        {
-            Sprite.ShowStatus(StatusColor.Negative, TxtRage);
-            State = HuntingState;
-        }
+        if (buff is not Terror) return;
+
+        Sprite.ShowStatus(StatusColor.Negative, TxtRage);
+        State = HuntingState;
     }
 
     protected virtual bool CanAttack(Char enemy) => Level.Adjacent(Pos, enemy.Pos) && !IsCharmedBy(enemy);
@@ -198,13 +198,10 @@ public abstract class Mob : Char
             target,
             Level.Passable,
             Level.FieldOfView);
-        if (step != -1)
-        {
-            Move(step);
-            return true;
-        }
+        if (step == -1) return false;
 
-        return false;
+        Move(step);
+        return true;
     }
 
     protected virtual bool GetFurther(int target)
@@ -214,13 +211,10 @@ public abstract class Mob : Char
             target,
             Level.Passable,
             Level.FieldOfView);
-        if (step != -1)
-        {
-            Move(step);
-            return true;
-        }
+        if (step == -1) return false;
 
-        return false;
+        Move(step);
+        return true;
     }
 
     public override void Move(int step)
@@ -347,26 +341,18 @@ public abstract class Mob : Char
 
     protected virtual void DropLoot()
     {
-        if (Loot != null && Random.Float() < LootChance)
-        {
-            Item item;
-            if (Loot is Generator.Category category)
-            {
-                item = Generator.Random(category);
-            }
-            else if (Loot is Type type)
-            {
-                item = Generator.Random(type);
-            }
-            else
-            {
-                item = (Item)Loot;
-            }
+        if (Loot == null || !(Random.Float() < LootChance)) return;
 
-            if (item != null)
-            {
-                Dungeon.Level.Drop(item, Pos).Sprite.Drop();
-            }
+        var item = Loot switch
+        {
+            Generator.Category category => Generator.Random(category),
+            Type type => Generator.Random(type),
+            _ => (Item)Loot
+        };
+
+        if (item != null)
+        {
+            Dungeon.Level.Drop(item, Pos).Sprite.Drop();
         }
     }
 
@@ -402,13 +388,13 @@ public abstract class Mob : Char
         GLog.N("{0}: \"{1}\" ", Name, str);
     }
 
-    public interface AiState
+    public interface IAiState
     {
         bool Act(bool enemyInFov, bool justAlerted);
         string Status();
     }
 
-    private sealed class Sleeping : AiState
+    private sealed class Sleeping : IAiState
     {
         public const string Tag = "Sleeping";
 
@@ -433,12 +419,9 @@ public abstract class Mob : Char
 
                 if (Dungeon.IsChallenged(Challenges.SwarmIntelligence))
                 {
-                    foreach (var mob in Dungeon.Level.Mobs)
+                    foreach (var mob in Dungeon.Level.Mobs.Where(mob => mob != _mob))
                     {
-                        if (mob != _mob)
-                        {
-                            mob.Beckon(_mob.Target);
-                        }
+                        mob.Beckon(_mob.Target);
                     }
                 }
 
@@ -456,7 +439,7 @@ public abstract class Mob : Char
         public string Status() => TextUtils.Format("This {0} is sleeping", _mob.Name);
     }
 
-    private sealed class Hunting : AiState
+    private sealed class Hunting : IAiState
     {
         public const string Tag = "Hunting";
 
@@ -466,37 +449,32 @@ public abstract class Mob : Char
         public bool Act(bool enemyInFov, bool justAlerted)
         {
             _mob.EnemySeen = enemyInFov;
-            if (enemyInFov && _mob.CanAttack(_mob.Enemy))
+            switch (enemyInFov)
             {
-                return _mob.DoAttack(_mob.Enemy);
-            }
-            else
-            {
-                if (enemyInFov)
-                {
+                case true when _mob.CanAttack(_mob.Enemy):
+                    return _mob.DoAttack(_mob.Enemy);
+                case true:
                     _mob.Target = _mob.Enemy.Pos;
-                }
-
-                var oldPos = _mob.Pos;
-                if (_mob.Target != -1 && _mob.GetCloser(_mob.Target))
-                {
-                    _mob.Spend(1 / _mob.Speed());
-                    return _mob.MoveSprite(oldPos, _mob.Pos);
-                }
-                else
-                {
-                    _mob.Spend(Tick);
-                    _mob.State = _mob.WanderingState;
-                    _mob.Target = Dungeon.Level.RandomDestination();
-                    return true;
-                }
+                    break;
             }
+
+            var oldPos = _mob.Pos;
+            if (_mob.Target != -1 && _mob.GetCloser(_mob.Target))
+            {
+                _mob.Spend(1 / _mob.Speed());
+                return _mob.MoveSprite(oldPos, _mob.Pos);
+            }
+
+            _mob.Spend(Tick);
+            _mob.State = _mob.WanderingState;
+            _mob.Target = Dungeon.Level.RandomDestination();
+            return true;
         }
 
         public string Status() => TextUtils.Format("This {0} is hunting", _mob.Name);
     }
 
-    private sealed class Wandering : AiState
+    private sealed class Wandering : IAiState
     {
         public const string Tag = "Wandering";
 
@@ -527,11 +505,9 @@ public abstract class Mob : Char
                     _mob.Spend(1 / _mob.Speed());
                     return _mob.MoveSprite(oldPos, _mob.Pos);
                 }
-                else
-                {
-                    _mob.Target = Dungeon.Level.RandomDestination();
-                    _mob.Spend(Tick);
-                }
+
+                _mob.Target = Dungeon.Level.RandomDestination();
+                _mob.Spend(Tick);
             }
 
             return true;
@@ -543,7 +519,7 @@ public abstract class Mob : Char
         }
     }
 
-    private class Fleeing : AiState
+    private class Fleeing : IAiState
     {
         public const string Tag = "Fleeing";
 
@@ -565,12 +541,10 @@ public abstract class Mob : Char
                 Mob.Spend(1 / Mob.Speed());
                 return Mob.MoveSprite(oldPos, Mob.Pos);
             }
-            else
-            {
-                Mob.Spend(Tick);
-                NowhereToRun();
-                return true;
-            }
+
+            Mob.Spend(Tick);
+            NowhereToRun();
+            return true;
         }
 
         protected virtual void NowhereToRun()
@@ -583,7 +557,7 @@ public abstract class Mob : Char
         }
     }
 
-    private sealed class Passive : AiState
+    private sealed class Passive : IAiState
     {
         public const string Tag = "Passive";
 

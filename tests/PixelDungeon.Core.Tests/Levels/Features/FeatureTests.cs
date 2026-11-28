@@ -3,6 +3,7 @@ using PixelDungeon.Core.Actors.Hero;
 using PixelDungeon.Core.Actors.Mobs;
 using PixelDungeon.Core.Levels;
 using PixelDungeon.Core.Levels.Features;
+using PixelDungeon.Core.Scenes;
 using PixelDungeon.Core.Tests.View;
 
 namespace PixelDungeon.Core.Tests.Levels.Features;
@@ -99,7 +100,7 @@ public class FeatureTests : DungeonFixture
         rat.Pos = TestLevel.At(4, 1);
         level.MobPress(rat);
         Assert.DoesNotContain(rat, Actor.All());
-        Assert.True(view.Died);
+        Assert.Equal(1, view.Falls);
     }
 
     [Fact]
@@ -210,5 +211,36 @@ public class FeatureTests : DungeonFixture
         Assert.Contains((TestLevel.At(2, 1), Terrain.Sign), View.Discovered);
         Assert.Contains(View.Sounds, s => s.Id == Assets.SndBurning);
         Assert.True(View.Logged("greenish flames"));
+    }
+
+    [Fact]
+    public void Sign_Burns_BurstsEmbers()
+    {
+        LoadLevel(
+            "#####",
+            "#.!.#",
+            "#####"
+        );
+        PlaceHero(TestLevel.At(1, 1));
+        Dungeon.Depth = 22;
+
+        Sign.Read(TestLevel.At(2, 1));
+
+        Assert.Contains((TestLevel.At(2, 1), 0xFF22EE66u, 6), View.Splashes);
+    }
+
+    [Fact]
+    public void MobFall_CallsFallInsteadOfDie()
+    {
+        LoadLevel("###", "#.#", "###");
+        PlaceHero(TestLevel.At(1, 1));
+        var view = new FakeCharView();
+        var mob = new Rat { Pos = TestLevel.At(1, 1), Sprite = view };
+        GameScene.Add(mob);
+
+        Chasm.MobFall(mob);
+
+        Assert.Equal(1, view.Falls);
+        Assert.False(view.Died);
     }
 }

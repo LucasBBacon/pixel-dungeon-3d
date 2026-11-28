@@ -364,4 +364,24 @@ public class HeroTests : DungeonFixture
         Assert.Equal(1 - Math.Pow(0.90, 1), restored.Awareness, 3);
         Assert.Equal("sniper", restored.ClassName());
     }
+
+    [Fact]
+    public void Die_DewVialRevives_BurstsTheFlare()
+    {
+        LoadLevel(Stairs);
+        var hero = PlaceHero(TestLevel.At(2, 1));
+        var view = new FakeCharView();
+        hero.Sprite = view;
+        var vial = new PixelDungeon.Core.Items.DewVial();
+        vial.Collect();
+        var dew = new PixelDungeon.Core.Items.Dewdrop();
+        dew.Quantity(10);
+        vial.CollectDew(dew);
+        hero.HP = 0;
+
+        hero.Die(null);
+
+        Assert.True(hero.IsAlive());
+        Assert.Contains((0xFFFFFF66u, 8), view.BurstLog);
+    }
 }
