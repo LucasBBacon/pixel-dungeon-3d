@@ -5,7 +5,7 @@ namespace PixelDungeon.Core.Levels.Traps;
 
 public static class ToxicTrap
 {
-    // 0x40FF40
+    // 0x40CC55
     public static void Trigger(int pos, Char ch)
     {
         GameScene.Add(Blob.Seed<ToxicGas>(pos, 300 + 20 * Dungeon.Depth));

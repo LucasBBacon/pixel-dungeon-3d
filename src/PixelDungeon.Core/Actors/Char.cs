@@ -400,7 +400,6 @@ public abstract class Char : Actor
 
     public void UpdateSpriteState()
     {
-        // TODO: Light
         foreach (var buff in _buffs)
         {
             if (buff is Burning)
@@ -415,12 +414,13 @@ public abstract class Char : Actor
             {
                 Sprite.Add(CharState.Invisible);
             }
+            // Paralysis re-adds CharSprite.State.PARALYSED in the Java; the port draws no paralysed state (see Add).
             else if (buff is Frost)
             {
                 Sprite.Add(CharState.Frozen);
             }
+            // TODO: a Light buff re-adds CharState.Illuminated
         }
-        // Paralysis re-adds CharSprite.State.PARALYSED in the Java; the port draws no paralysed state (see Add).
     }
 
     public virtual int Stealth() => 0;

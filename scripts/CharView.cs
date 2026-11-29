@@ -409,7 +409,7 @@ public partial class CharView : Node3D, ICharView
         // Deviation: the Java picks the spin direction with Random.Int(2) from the game RNG,
         // which would shift every later roll for a cosmetic choice
         // view uses Godot's RNG instead
-        var spin = GD.Randf() < 0.5f ? 180f : -180f;
+        var spin = GD.Randf() < 0.5f ? 720f : -720f;
         var tween = CreateTween().SetParallel();
         tween.TweenProperty(this, "scale", Vector3.Zero, 1.0);
         tween.TweenProperty(_material, "albedo_color:a", 0f, 1.0);
@@ -479,6 +479,8 @@ public partial class CharView : Node3D, ICharView
         if (!_frozen) return;
         _frozen = false;
         TweenTint(_unfrozen);
+
+        if (!Visible) return;
         Core.Scenes.GameScene.Splash(_ch.Pos, 0xFFB2D6FF, 5);
         Sample.Play(Assets.SndShatter);
     }

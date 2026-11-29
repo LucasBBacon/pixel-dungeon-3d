@@ -37,6 +37,9 @@ public partial class LightningArcs : Node3D
 
     public LightningArcs()
     {
+        _cells = [];
+        _boxes = [];
+        _material = TerrainVisuals.Unshaded(CharView.FromArgb(0xFFCCEEFF));
     }
 
     public override void _Process(double delta)

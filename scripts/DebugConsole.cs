@@ -372,7 +372,9 @@ public partial class DebugConsole : CanvasLayer
                 if (args.Length == 2)
                 {
                     if (!float.TryParse(args[1], System.Globalization.NumberStyles.Float,
-                            System.Globalization.CultureInfo.InvariantCulture, out var t) || t <= 0f)
+                            System.Globalization.CultureInfo.InvariantCulture, out var t) ||
+                        !float.IsFinite(t) ||
+                        t <= 0f)
                     {
                         Print(usage);
                         return;
