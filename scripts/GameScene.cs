@@ -310,11 +310,9 @@ public partial class GameScene : Node3D, IGameView
 
             foreach (var (blob, view) in _blobViews.ToArray())
             {
-                if (!Dungeon.Level.Blobs.TryGetValue(blob.GetType(), out var current) || current != blob)
-                {
-                    _blobViews.Remove(blob);
-                    view.QueueFree();
-                }
+                if (Dungeon.Level.Blobs.TryGetValue(blob.GetType(), out var current) && current == blob) continue;
+                _blobViews.Remove(blob);
+                view.QueueFree();
             }
         }
 
@@ -361,6 +359,10 @@ public partial class GameScene : Node3D, IGameView
             case LevelFeeling.Grass:
                 GLog.W(TxtGrass);
                 break;
+            case LevelFeeling.None:
+                break;
+            default:
+                throw new ArgumentOutOfRangeException();
         }
 
         if (Dungeon.Level is RegularLevel regular && regular.SecretDoors > Random.IntRange(3, 4))
@@ -424,24 +426,50 @@ public partial class GameScene : Node3D, IGameView
 
     public void Effect(EffectKind kind, int cell)
     {
-        if (kind == EffectKind.CheckedCell)
+        switch (kind)
         {
-            _renderer.Flash(cell);
-        }
-        else if (kind == EffectKind.Discover)
-        {
-            var spark = new MeshInstance3D
+            case EffectKind.CheckedCell:
+                _renderer.Flash(cell);
+                break;
+            case EffectKind.Discover:
             {
-                Mesh = new BoxMesh { Size = new Vector3(0.3f, 0.3f, 0.3f) },
-                MaterialOverride = TerrainVisuals.Unshaded(Colors.White),
-                Position = LevelRenderer.CellToWorld(cell) + new Vector3(0f, 0.5f, 0f),
-                RotationDegrees = new Vector3(45f, 45f, 0f),
-            };
-            AddChild(spark);
-            var tween = spark.CreateTween().SetParallel();
-            tween.TweenProperty(spark, "scale", Vector3.One * 0.05f, 0.5);
-            tween.TweenProperty(spark, "rotation_degrees:y", 225f, 0.5);
-            tween.Chain().TweenCallback(Callable.From(spark.QueueFree));
+                var spark = new MeshInstance3D
+                {
+                    Mesh = new BoxMesh { Size = new Vector3(0.3f, 0.3f, 0.3f) },
+                    MaterialOverride = TerrainVisuals.Unshaded(Colors.White),
+                    Position = LevelRenderer.CellToWorld(cell) + new Vector3(0f, 0.5f, 0f),
+                    RotationDegrees = new Vector3(45f, 45f, 0f),
+                };
+                AddChild(spark);
+                var tween = spark.CreateTween().SetParallel();
+                tween.TweenProperty(spark, "scale", Vector3.One * 0.05f, 0.5);
+                tween.TweenProperty(spark, "rotation_degrees:y", 225f, 0.5);
+                tween.Chain().TweenCallback(Callable.From(spark.QueueFree));
+                break;
+            }
+            case EffectKind.Wound:
+            {
+                // Wound.hit: flat red slash over the cell
+                // alpha falls 1 to 0 and x-scale 2 to 1 over 0.8 s
+                var material = TerrainVisuals.Unshaded(CharView.FromArgb(0xFFCC2222));
+                material.Transparency = BaseMaterial3D.TransparencyEnum.Alpha;
+                var slash = new MeshInstance3D
+                {
+                    Mesh = new BoxMesh { Size = new Vector3(0.5f, 0.02f, 0.08f) },
+                    MaterialOverride = material,
+                    Position = LevelRenderer.CellToWorld(cell) + new Vector3(0f, 0.54f, 0f),
+                    RotationDegrees = new Vector3(0f, -30f, 0f),
+                    Scale = new Vector3(2f, 1f, 1f),
+                };
+                AddChild(slash);
+                var tween = slash.CreateTween().SetParallel();
+                tween.TweenProperty(material, "albedo_color:a", 0f, 0.8);
+                tween.TweenProperty(slash, "scale:x", 1f, 0.8);
+                tween.Chain().TweenCallback(Callable.From(slash.QueueFree));
+                break;
+            }
+            default:
+                throw new ArgumentOutOfRangeException(nameof(kind), kind, null);
         }
     }
 
@@ -496,8 +524,11 @@ public partial class GameScene : Node3D, IGameView
 
     public void Lightning(int[] cells, int length, Action onComplete)
     {
-        // TODO: draw arcs
-        onComplete?.Invoke();
+        var copy = new int[Math.Max(0, length)];
+        Array.Copy(cells, copy, copy.Length);
+
+        var arcs = new LightningArcs(copy, onComplete);
+        AddChild(arcs);
     }
 
     public void ShowWindow(WindowRequest request)
@@ -597,6 +628,14 @@ public partial class GameScene : Node3D, IGameView
         _heaps.AddChild(view);
         heap.Sprite = view;
         view.Link(heap);
+    }
+
+    public void ReleaseMobView(Mob mob, CharView view)
+    {
+        if (_mobViews.TryGetValue(mob, out var current) && current == view)
+        {
+            _mobViews.Remove(mob);
+        }
     }
 
     public void AddMob(Mob mob)

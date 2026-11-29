@@ -1,7 +1,11 @@
+using System;
 using System.Collections.Generic;
 using Godot;
+using PixelDungeon.Core;
+using PixelDungeon.Core.Actors.Mobs;
 using PixelDungeon.Core.Levels;
 using PixelDungeon.Core.Sprites;
+using PixelDungeon.Core.Utils;
 using PixelDungeon.Core.View;
 
 namespace PixelDungeon.Client;
@@ -27,6 +31,7 @@ public partial class CharView : Node3D, ICharView
     private const double AlphaTime = 0.4;
     private const float LevitateHeight = 0.25f;
     private const float BodyY = 0.4f;
+    private const float FrozenStrength = 0.6f;
 
     private Char _ch;
     private Color _color;
@@ -39,6 +44,11 @@ public partial class CharView : Node3D, ICharView
     private Label3D _emo;
     private Tween _motion;
     private bool _sleeping;
+    private Timer _flames;
+    private bool _frozen;
+    private Color _unfrozen;
+    private Tween _tint;
+    private bool _falling;
 
     public static CharView For(Char ch, Color color)
     {
@@ -341,6 +351,14 @@ public partial class CharView : Node3D, ICharView
             case CharState.Levitating:
                 StartHover();
                 break;
+            case CharState.Burning:
+                StartBurning();
+                break;
+            case CharState.Frozen:
+                Freeze();
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(state), state, null);
         }
     }
 
@@ -354,7 +372,127 @@ public partial class CharView : Node3D, ICharView
             case CharState.Levitating:
                 StopHover();
                 break;
+            case CharState.Burning:
+                StopBurning();
+                break;
+            case CharState.Frozen:
+                Thaw();
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(state), state, null);
         }
+    }
+
+    public void Fall()
+    {
+        if (_falling) return;
+        _falling = true;
+
+        if (_ch != null && _ch.Sprite == this)
+        {
+            _ch.Sprite = NullCharView.Instance;
+        }
+
+        if (_ch is Mob mob)
+        {
+            FindGameScene()?.ReleaseMobView(mob, this);
+        }
+
+        KillMotion();
+        _hover?.Kill();
+        _alphaTween.Kill();
+        _tint?.Kill();
+        StopBurning();
+
+        _material.Transparency = BaseMaterial3D.TransparencyEnum.Alpha;
+        _material.AlbedoColor = new Color(_material.AlbedoColor, 1f);
+        // Deviation: the Java picks the spin direction with Random.Int(2) from the game RNG,
+        // which would shift every later roll for a cosmetic choice
+        // view uses Godot's RNG instead
+        var spin = GD.Randf() < 0.5f ? 180f : -180f;
+        var tween = CreateTween().SetParallel();
+        tween.TweenProperty(this, "scale", Vector3.Zero, 1.0);
+        tween.TweenProperty(_material, "albedo_color:a", 0f, 1.0);
+        tween.TweenProperty(_body, "rotation_degrees:y", _body.RotationDegrees.Y + spin, 1.0);
+        tween.Chain().TweenCallback(Callable.From(QueueFree));
+    }
+
+    private GameScene FindGameScene()
+    {
+        var node = GetParent();
+        while (node != null && node is not GameScene)
+        {
+            node = node.GetParent();
+        }
+
+        return node as GameScene;
+    }
+
+    private void StartBurning()
+    {
+        if (_flames != null)
+        {
+            return;
+        }
+
+        _flames = new Timer { WaitTime = 0.06, OneShot = false, Autostart = true };
+        _flames.Timeout += EmitFlame;
+        AddChild(_flames);
+        if (Visible)
+        {
+            Sample.Play(Assets.SndBurning);
+        }
+    }
+
+    private void StopBurning()
+    {
+        if (_flames == null) return;
+        _flames.QueueFree();
+        _flames = null;
+    }
+
+    private void EmitFlame()
+    {
+        var flame = new MeshInstance3D
+        {
+            Mesh = new BoxMesh { Size = Vector3.One * 0.1f },
+            MaterialOverride = TerrainVisuals.Unshaded(FromArgb(0xFFEE7722)),
+            Position = new Vector3((GD.Randf() - 0.5f) * 0.4f, 0.1f + GD.Randf() * 0.3f, (GD.Randf() - 0.5f) * 0.4f),
+        };
+        AddChild(flame);
+        var tween = flame.CreateTween().SetParallel();
+        tween.TweenProperty(flame, "position:y", flame.Position.Y + 0.6f, 0.5);
+        tween.TweenProperty(flame, "scale", Vector3.Zero, 0.5);
+        tween.Chain().TweenCallback(Callable.From(flame.QueueFree));
+    }
+
+    private void Freeze()
+    {
+        if (_frozen) return;
+        _frozen = true;
+        _unfrozen = _material.AlbedoColor;
+        TweenTint(_unfrozen.Lerp(FromArgb(0xFFB2D6FF), FrozenStrength));
+    }
+
+    private void Thaw()
+    {
+        if (!_frozen) return;
+        _frozen = false;
+        TweenTint(_unfrozen);
+        Core.Scenes.GameScene.Splash(_ch.Pos, 0xFFB2D6FF, 5);
+        Sample.Play(Assets.SndShatter);
+    }
+
+    private void TweenTint(Color target)
+    {
+        _tint?.Kill();
+        var from = _material.AlbedoColor;
+        _tint = CreateTween();
+        _tint.TweenMethod(Callable.From<float>(t =>
+        {
+            var c = from.Lerp(target, t);
+            _material.AlbedoColor = new Color(c.R, c.G, c.B, _material.AlbedoColor.A);
+        }), 0f, 1f, AlphaTime + 0.1);
     }
 
     public void FadeIn()
@@ -362,10 +500,6 @@ public partial class CharView : Node3D, ICharView
         var c = _material.AlbedoColor;
         _material.AlbedoColor = new Color(c.R, c.G, c.B, 0f);
         TweenAlpha(1f);
-    }
-
-    public void Fall()
-    {
     }
 
     private void TweenAlpha(float alpha)
