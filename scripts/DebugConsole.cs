@@ -4,14 +4,17 @@ using System.Linq;
 using Godot;
 using PixelDungeon.Core;
 using PixelDungeon.Core.Actors;
+using PixelDungeon.Core.Actors.Blobs;
 using PixelDungeon.Core.Actors.Buffs;
 using PixelDungeon.Core.Actors.Mobs;
 using PixelDungeon.Core.Items;
 using PixelDungeon.Core.Items.Bags;
+using PixelDungeon.Core.Items.Food;
 using PixelDungeon.Core.Items.Keys;
 using PixelDungeon.Core.Items.Potions;
 using PixelDungeon.Core.Items.Scrolls;
 using PixelDungeon.Core.Levels;
+using PixelDungeon.Core.Plants;
 using PixelDungeon.Core.Ui;
 
 namespace PixelDungeon.Client;
@@ -232,7 +235,7 @@ public partial class DebugConsole : CanvasLayer
         });
 
         Register("give",
-            "give <item> [n] [cursed] [+n|-n]: add to the hero's belongings; <item> is gold, dewdrop, dewvial, ironkey, goldenkey, skeletonkey, keyring, or any registered item class such as dart, tomahawk, sword, platearmor, food, mysterymeat, potionofHealing or scrollofIdentify",
+            "give <item> [n] [cursed] [+n|-n]: add to the hero's belongings; <item> is gold, dewdrop, dewvial, ironkey, goldenkey, skeletonkey, keyring, seedpouch, chargrilledmeat, frozencarpaccio, a seed such as firebloomseed, or any registered item class such as dart, tomahawk, sword, platearmor, food, mysterymeat, potionofhealing or scrollofidentif",
             args =>
             {
                 const string usage = "usage: give <item> [n] [cursed] [+n|-n]";
@@ -338,19 +341,177 @@ public partial class DebugConsole : CanvasLayer
                 foreach (var offset in Level.Neighbours8)
                 {
                     var cell = Dungeon.Hero.Pos + offset;
-                    if (Level.Passable[cell] && Actor.FindChar(cell) == null && !Dungeon.Level.Heaps.ContainsKey(cell))
-                    {
-                        var heap = Dungeon.Level.Drop(item, cell);
-                        heap.Type = type.Value;
-                        heap.Sprite.Link(); // the view drew it as a plain heap before the type changed
-                        heap.Sprite.Drop();
-                        Print($"{type.Value} with {item} at {cell}");
-                        return;
-                    }
+                    if (!Level.Passable[cell] ||
+                        Dungeon.Level.Map[cell] == Terrain.Alchemy ||
+                        Actor.FindChar(cell) != null ||
+                        Dungeon.Level.Heaps.ContainsKey(cell))
+                        continue;
+                    var heap = Dungeon.Level.Drop(item, cell);
+                    heap.Type = type.Value;
+                    heap.Sprite.Link(); // the view drew it as a plain heap before the type changed
+                    heap.Sprite.Drop();
+                    Print($"{type.Value} with {item} at {cell}");
+                    return;
                 }
 
                 Print("no free cell next to the hero");
             });
+
+        Register("buff",
+            "buff <burning|frost|vertigo|weakness> [turns]: afflict the hero; burning always lasts its full 8, the others default to 5, 10 and 40",
+            args =>
+            {
+                const string usage = "usage: buff <burning|frost|vertigo|weakness> [turns]";
+                if (args.Length is 0 or > 2)
+                {
+                    Print(usage);
+                    return;
+                }
+
+                float? turns = null;
+                if (args.Length == 2)
+                {
+                    if (!float.TryParse(args[1], System.Globalization.NumberStyles.Float,
+                            System.Globalization.CultureInfo.InvariantCulture, out var t) || t <= 0f)
+                    {
+                        Print(usage);
+                        return;
+                    }
+
+                    turns = t;
+                }
+
+                var hero = Dungeon.Hero;
+                switch (args[0].ToLowerInvariant())
+                {
+                    case "burning":
+                        Buff.Affect<Burning>(hero).Reignite(hero); // sets the full duration, so turns is ignored
+                        Print("the hero is burning");
+                        break;
+                    case "frost":
+                        Buff.Prolong<Frost>(hero, turns ?? Frost.Duration(hero));
+                        Print("the hero is frozen");
+                        break;
+                    case "vertigo":
+                        Buff.Prolong<Vertigo>(hero, turns ?? Vertigo.DurationConst);
+                        Print("the hero is dizzy");
+                        break;
+                    case "weakness":
+                        Buff.Prolong<Weakness>(hero, turns ?? Weakness.Duration(hero));
+                        Print("the hero is weakness");
+                        break;
+                    default:
+                        Print(usage);
+                        break;
+                }
+            });
+
+        Register("plant",
+            "plant <firebloom|icecap|sorrowmoss|sungrass|earthroot|fadeleaf|dreamweed|rotberry>: plant that seed next to the hero",
+            args =>
+            {
+                if (args.Length != 1)
+                {
+                    Print("usage: plant <name>");
+                    return;
+                }
+
+                var type = SeedTypes()
+                    .FirstOrDefault(t => t.DeclaringType.Name.Equals(args[0], StringComparison.OrdinalIgnoreCase));
+                if (type == null)
+                {
+                    Print($"unknown plant '{args[0]}'");
+                    return;
+                }
+
+                foreach (var offset in Level.Neighbours8)
+                {
+                    var cell = Dungeon.Hero.Pos + offset;
+                    if (!Level.Passable[cell] ||
+                        Dungeon.Level.Map[cell] == Terrain.Alchemy ||
+                        Actor.FindChar(cell) != null ||
+                        Dungeon.Level.Heaps.ContainsKey(cell) ||
+                        Dungeon.Level.Plants.ContainsKey(cell))
+                        continue;
+                    Dungeon.Level.PlantSeed((Plant.Seed)Activator.CreateInstance(type), cell);
+                    Print($"planted {type.DeclaringType.Name} at {cell}");
+                    return;
+                }
+
+                Print("no free cell next to the hero");
+            });
+
+        Register("pot", "pot: build an alchemy pot next to the hero, with a laboratory floor around it", _ =>
+        {
+            var level = Dungeon.Level;
+            if (level.Blobs.ContainsKey(typeof(Alchemy)))
+            {
+                Print("this level already has an alchemy pot");
+                return;
+            }
+
+            var p = -1;
+            foreach (var offset in Level.Neighbours8)
+            {
+                var cell = Dungeon.Hero.Pos + offset;
+                var terrain = level.Map[cell];
+                if (terrain is not (Terrain.Empty or Terrain.EmptySp) ||
+                    Actor.FindChar(cell) != null ||
+                    level.Heaps.ContainsKey(cell) ||
+                    level.Plants.ContainsKey(cell))
+                    continue;
+                p = cell;
+                break;
+            }
+
+            if (p == -1)
+            {
+                Print("no free floor next to the hero");
+                return;
+            }
+
+            var oldTerrain = level.Map[p];
+            Level.Set(p, Terrain.Alchemy);
+            Core.Scenes.GameScene.UpdateMap(p);
+
+            // Deviation from the Java: the laboratory's floor is EMPTY_SP, and Level.Drop's verbatim ALCHEMY redirect
+            // loops until it finds an EMPTY_SP neighbor, so a pot on plain floor could hang it
+            // Convert the plain neighbors here so the redirect always terminates.
+            var converted = new List<int>();
+            var hasSpecial = false;
+            foreach (var offset in Level.Neighbours8)
+            {
+                var cell = p + offset;
+                if (level.Map[cell] == Terrain.Empty)
+                {
+                    Level.Set(cell, Terrain.EmptySp);
+                    Core.Scenes.GameScene.UpdateMap(cell);
+                    converted.Add(cell);
+                }
+
+                if (level.Map[cell] == Terrain.EmptySp)
+                {
+                    hasSpecial = true;
+                }
+            }
+
+            if (!hasSpecial)
+            {
+                foreach (var cell in converted)
+                {
+                    Level.Set(cell, Terrain.Empty);
+                    Core.Scenes.GameScene.UpdateMap(cell);
+                }
+
+                Level.Set(p, oldTerrain);
+                Core.Scenes.GameScene.UpdateMap(p);
+                Print("no floor around the pot can become laboratory floor; nothing changed");
+                return;
+            }
+
+            Core.Scenes.GameScene.Add(Blob.Seed<Alchemy>(p, 1));
+            Print($"alchemy pot at {p}");
+        });
 
         Register("lock", "turn the nearest visible door into a locked door", _ =>
         {
@@ -486,16 +647,27 @@ public partial class DebugConsole : CanvasLayer
                 return new SkeletonKey();
             case "keyring":
                 return new Keyring();
+            case "seedpouch":
+                return new SeedPouch();
+            case "chargrilledmeat":
+                return new ChargrilledMeat();
+            case "frozencarpaccio":
+                return new FrozenCarpaccio();
             default:
                 return MakeRegistered(name, n);
         }
     }
 
+    private static IEnumerable<Type> SeedTypes() => Generator.RegisteredTypes
+        .Where(t => t.DeclaringType != null && typeof(Plant.Seed).IsAssignableFrom(t));
+
     private static Item MakeRegistered(string name, int n)
     {
         var className = name == "tomahawk" ? "tamahawk" : name;
         var type = Generator.RegisteredTypes.FirstOrDefault(t =>
-            t.Name.Equals(className, StringComparison.OrdinalIgnoreCase));
+            t.Name.Equals(className, StringComparison.OrdinalIgnoreCase) ||
+            (t.DeclaringType != null &&
+             (t.DeclaringType.Name + "seed").Equals(className, StringComparison.OrdinalIgnoreCase)));
         if (type == null)
         {
             return null;
