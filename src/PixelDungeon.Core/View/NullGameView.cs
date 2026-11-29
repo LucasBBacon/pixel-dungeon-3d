@@ -110,4 +110,14 @@ public sealed class NullGameView : IGameView
     }
 
     public void Lightning(int[] cells, int length, Action onComplete) => onComplete?.Invoke();
+
+    public void MagicMissile(MagicMissileKind kind, int from, int to, Action onComplete) => onComplete();
+
+    public void DeathRay(int from, int to)
+    {
+    }
+
+    public void Ripple(int cell)
+    {
+    }
 }

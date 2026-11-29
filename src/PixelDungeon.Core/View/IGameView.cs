@@ -34,4 +34,7 @@ public interface IGameView
     void Splash(int cell, uint color, int n); // Splash.at: n colored particles burst from the cell
     void AddPlant(Plant plant); // GameScene.addPlantSprite, create the plant's view, set plant.Sprite, call Reset
     void Lightning(int[] cells, int length, Action onComplete); // Lightning: arcs between consecutive cells for 0.3s, onComplete once if non-null
+    void MagicMissile(MagicMissileKind kind, int from, int to, Action onComplete); // MagicMissile.blueLight/fire/...: a bolt at 200 px/s (12.5 cells/s), then onComplete exactly once
+    void DeathRay(int from, int to); // DeathRay: a beam that fades over 0.5 s; no callback
+    void Ripple(int cell); // GameScene.ripple: a ring spreading on water
 }

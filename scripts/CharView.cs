@@ -497,6 +497,9 @@ public partial class CharView : Node3D, ICharView
         }), 0f, 1f, AlphaTime + 0.1);
     }
 
+    // TODO: ease-out tween of the cube;s position
+    public void Slide(int from, int to, float duration, Action onComplete) => onComplete();
+
     public void FadeIn()
     {
         var c = _material.AlbedoColor;

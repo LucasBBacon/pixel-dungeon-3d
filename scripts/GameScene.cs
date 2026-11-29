@@ -814,6 +814,19 @@ public partial class GameScene : Node3D, IGameView
     public void Missile(int from, int to, Item item, Action onComplete) =>
         MissileView.Launch(this, from, to, item, onComplete);
 
+    // TODO: a glowing cube with a fading trail
+    public void MagicMissile(MagicMissileKind kind, int from, int to, Action onComplete) => onComplete();
+
+    // TODO: a fading beam
+    public void DeathRay(int from, int to)
+    {
+    }
+
+    // TODO: a ring spreading on water
+    public void Ripple(int cell)
+    {
+    }
+
     public void RefreshQuickSlots()
     {
         if (_toolbar == null) return;

@@ -55,6 +55,13 @@ public static class GameScene
     public static void Missile(int from, int to, Item item, Action onComplete) =>
         Instance.Missile(from, to, item, onComplete);
 
+    public static void MagicMissile(MagicMissileKind kind, int from, int to, Action onComplete) =>
+        Instance.MagicMissile(kind, from, to, onComplete);
+
+    public static void DeathRay(int from, int to) => Instance.DeathRay(from, to);
+
+    public static void Ripple(int cell) => Instance.Ripple(cell);
+
     public static void RefreshQuickSlots() => Instance.RefreshQuickSlots();
     public static void ShowBag(Bag bag) => Instance.ShowBag(bag); // GameScene.show(new WndBag(...)) in java
 
@@ -85,7 +92,7 @@ public static class GameScene
     {
         var dropped = Dungeon.DroppedItems.GetValueOrDefault(Dungeon.Depth);
         if (dropped == null) return;
-        
+
         foreach (var item in dropped)
         {
             var pos = Dungeon.Level.RandomRespawnCell();

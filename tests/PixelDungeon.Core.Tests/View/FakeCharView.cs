@@ -65,16 +65,40 @@ public class FakeCharView : ICharView
     {
     }
 
-    public void Flash()
-    {
-    }
-
+    public int Flashes;
+    public void Flash() => Flashes++;
     public void UpdateArmor(int tier) => ArmorTiers.Add(tier);
     public void Read() => Reads++;
     public void Add(CharState state) => States.Add((state, true));
     public void Remove(CharState state) => States.Add((state, false));
     public void FadeIn() => FadeIns++;
     public void Fall() => Falls++;
+    public bool HoldSlides;
+    public readonly List<(int From, int To, float Duration)> Slides = [];
+    private readonly Queue<Action> _heldSlides = new();
+
+    public void Slide(int from, int to, float duration, Action onComplete)
+    {
+        Slides.Add((from, to, duration));
+        if (HoldSlides)
+        {
+            _heldSlides.Enqueue(onComplete);
+        }
+        else
+        {
+            onComplete();
+        }
+    }
+
+    public void CompleteSlides()
+    {
+        while (_heldSlides.Count > 0)
+        {
+            _heldSlides.Dequeue()();
+        }
+    }
+
     public bool Visible { get; set; } = true;
+
     public bool IsMoving => IsMovingFlag;
 }

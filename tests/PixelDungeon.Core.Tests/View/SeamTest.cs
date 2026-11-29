@@ -1,3 +1,4 @@
+using PixelDungeon.Core;
 using PixelDungeon.Core.Actors;
 using PixelDungeon.Core.Actors.Blobs;
 using PixelDungeon.Core.Actors.Mobs;
@@ -326,7 +327,7 @@ public class SeamTest : DungeonFixture
         var done = false;
         GameScene.Lightning(cells, 2, () => done = true);
         cells[0] = 99;
-        Assert.Equal(new[] {10, 20}, View.Lightnings[0].Cells);
+        Assert.Equal(new[] { 10, 20 }, View.Lightnings[0].Cells);
         Assert.Equal(Assets.SndLightning, View.Sounds[^1].Id);
         Assert.True(done);
     }
@@ -344,5 +345,60 @@ public class SeamTest : DungeonFixture
     {
         NullPlantView.Instance.Reset(new Plant());
         NullPlantView.Instance.Kill();
+    }
+
+    [Fact]
+    public void MagicMissile_ForwardsKindAndCells_AndCompletesOnce()
+    {
+        var n = 0;
+        GameScene.MagicMissile(MagicMissileKind.Fire, 10, 20, () => n++);
+        Assert.Equal(new[] { (MagicMissileKind.Fire, 10, 20) }, View.MagicMissiles);
+        Assert.Equal(1, n);
+    }
+
+    [Fact]
+    public void MagicMissile_Held_CompletesOnlyWhenReleased()
+    {
+        View.HoldMagicMissiles = true;
+        var n = 0;
+        GameScene.MagicMissile(MagicMissileKind.BlueLight, 1, 2, () => n++);
+        Assert.Equal(0, n);
+        View.CompleteMagicMissile();
+        Assert.Equal(1, n);
+    }
+
+    [Fact]
+    public void DeathRayAndRipple_AreRecorded()
+    {
+        GameScene.DeathRay(3, 4);
+        GameScene.Ripple(5);
+        Assert.Equal(new[] { (3, 4) }, View.DeathRays);
+        Assert.Equal(new[] { 5 }, View.Ripples);
+    }
+
+    [Fact]
+    public void NullViews_CompleteMissilesAndSlidesAtOnce()
+    {
+        int a = 0, b = 0;
+        NullGameView.Instance.MagicMissile(MagicMissileKind.Wool, 1, 2, () => a++);
+        NullCharView.Instance.Slide(1, 2, 0.3f, () => b++);
+        NullGameView.Instance.DeathRay(1, 2);
+        NullGameView.Instance.Ripple(1);
+        Assert.True(a == 1 && b == 1);
+    }
+    
+    [Fact]
+    public void FakeCharView_HeldSlides_CompleteInOrder()
+    {
+        var view = new FakeCharView { HoldSlides = true };
+        var order = new List<int>();
+        view.Slide(1, 2, 0.3f, () => order.Add(1));
+        view.Slide(3, 4, 0.5f, () => order.Add(2));
+        Assert.Empty(order);
+        Assert.Equal(new[] { (1, 2, 0.3f), (3, 4, 0.5f) }, view.Slides);
+        view.CompleteSlides();
+        Assert.Equal(new[] { 1, 2 }, order);
+        view.Flash();
+        Assert.Equal(1, view.Flashes);
     }
 }

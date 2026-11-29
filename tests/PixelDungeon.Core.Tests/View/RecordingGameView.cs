@@ -144,6 +144,29 @@ public class RecordingGameView : IGameView
         view.Reset(plant);
     }
 
+    public readonly List<(MagicMissileKind Kind, int From, int To)> MagicMissiles = [];
+    public bool HoldMagicMissiles;
+    private readonly Queue<Action> _heldMagicMissiles = new();
+    public readonly List<(int From, int To)> DeathRays = [];
+    public readonly List<int> Ripples = [];
+
+    public void MagicMissile(MagicMissileKind kind, int from, int to, Action onComplete)
+    {
+        MagicMissiles.Add((kind, from, to));
+        if (HoldMagicMissiles)
+        {
+            _heldMagicMissiles.Enqueue(onComplete);
+        }
+        else
+        {
+            onComplete?.Invoke();
+        }
+    }
+
+    public void DeathRay(int from, int to) => DeathRays.Add((from, to));
+
+    public void Ripple(int cell) => Ripples.Add(cell);
+
     public void Lightning(int[] cells, int length, Action onComplete)
     {
         Lightnings.Add(((int[])cells.Clone(), length));
@@ -156,6 +179,8 @@ public class RecordingGameView : IGameView
     public void Answer(int? cell) => Listeners[^1].OnSelect(cell);
 
     public void CompleteMissile() => _heldMissiles.Dequeue()();
+
+    public void CompleteMagicMissile() => _heldMagicMissiles.Dequeue()();
 
     public bool Logged(string fragment) => Logs.Exists(l => l.Text.Contains(fragment));
 }

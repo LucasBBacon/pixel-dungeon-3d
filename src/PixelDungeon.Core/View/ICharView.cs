@@ -23,6 +23,7 @@ public interface ICharView
     void Remove(CharState state); // CharSprite.remove(State)
     void FadeIn(); // WandOfBlink.appear: alpha from 0 to 1 over 0.4 s
     void Fall(); // MobSprite.fall(): shrink and fade the cube over FALL_TIME
+    void Slide(int form, int to, float duration, Action onComplete); // Swap.Effect: decelerating move over duration; does not touch the motion gate
     bool Visible { get; set; }
     bool IsMoving { get; }
 }
