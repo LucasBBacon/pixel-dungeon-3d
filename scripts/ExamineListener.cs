@@ -84,7 +84,12 @@ public sealed class ExamineListener : ICellListener
             return;
         }
 
-        // TODO: a plant on the cell shows WndInfoPlant
+        if (Dungeon.Level.Plants.TryGetValue(cell, out var plant))
+        {
+            CoreScene.Show(Info(plant.PlantName, plant.Desc()));
+            return;
+        }
+
         CoreScene.Show(InfoCell(cell));
     }
 

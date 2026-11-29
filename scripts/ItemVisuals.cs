@@ -19,7 +19,7 @@ public static class ItemVisuals
 
     private static readonly Color Parchment = CharView.FromArgb(0xFFE8DCB5);
     private const float RuneBlend = 0.3f;
-    
+
     private static readonly Dictionary<int, Style> Styles = new()
     {
         [ItemSpriteSheet.Gold] = new Style(new Color(1f, 0.84f, 0.1f), new Vector3(0.3f, 0.12f, 0.3f)),
@@ -100,19 +100,30 @@ public static class ItemVisuals
         [ItemSpriteSheet.ScrollOdal] = Rune(0xFFA04000),
         [ItemSpriteSheet.ScrollTiwaz] = Rune(0xFF1B2631),
 
+        // Seeds: small flat boxes in the flower colors of PlantView
+        [ItemSpriteSheet.SeedFirebloom] = Seed(0xEE7722),
+        [ItemSpriteSheet.SeedIcecap] = Seed(0x99DDFF),
+        [ItemSpriteSheet.SeedSorrowmoss] = Seed(0x8844FF),
+        [ItemSpriteSheet.SeedDreamweed] = Seed(0xCC66FF),
+        [ItemSpriteSheet.SeedSungrass] = Seed(0xFFFF66),
+        [ItemSpriteSheet.SeedEarthroot] = Seed(0x777766),
+        [ItemSpriteSheet.SeedFadeleaf] = Seed(0xEEEEFF),
+        [ItemSpriteSheet.SeedRotberry] = Seed(0x881122),
+        [ItemSpriteSheet.Pouch] = new Style(CharView.FromArgb(0xFF6A2C70), new Vector3(0.25f, 0.2f, 0.25f)),
+        [ItemSpriteSheet.Steak] = new Style(new Color(0.55f, 0.32f, 0.18f), FoodSize),
+        [ItemSpriteSheet.Carpaccio] = new Style(new Color(0.93f, 0.78f, 0.85f), FoodSize),
+        [ItemSpriteSheet.Bomb] = new Style(new Color(0.08f, 0.08f, 0.09f), new Vector3(0.2f, 0.2f, 0.2f)),
+        [ItemSpriteSheet.IncendiaryDart] = new Style(new Color(0.95f, 0.35f, 0.15f), DartSize),
+
         // The catalogue's unknown rows (WndCatalogus)
         [ItemSpriteSheet.Smth] = new Style(CharView.FromArgb(0xFF808080), new Vector3(0.25f, 0.25f, 0.25f)),
     };
 
-    private static Style Flask(int image)
-    {
-        return new Style(CharView.FromArgb(Potion.SplashColor(image)), PotionSize);
-    }
+    private static Style Flask(int image) => new(CharView.FromArgb(Potion.SplashColor(image)), PotionSize);
 
-    private static Style Rune(uint argb)
-    {
-        return new Style(Parchment.Lerp(CharView.FromArgb(argb), RuneBlend), ScrollSize);
-    }
+    private static Style Seed(uint rgb) => new(CharView.FromArgb(0xFF000000 | rgb), new Vector3(0.14f, 0.05f, 0.14f));
+
+    private static Style Rune(uint argb) => new(Parchment.Lerp(CharView.FromArgb(argb), RuneBlend), ScrollSize);
 
     private static readonly Style Unknown = new(new Color(0.8f, 0.3f, 0.8f), new Vector3(0.25f, 0.25f, 0.25f));
 

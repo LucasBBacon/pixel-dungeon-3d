@@ -42,6 +42,8 @@ public partial class GameScene : Node3D, IGameView
     private int _openWindows;
     private readonly Queue<string> _startupCommands = new();
     private readonly Dictionary<Mob, CharView> _mobViews = new();
+    private Node3D _plants;
+    private readonly Dictionary<Plant, PlantView> _plantViews = new();
     private Node3D _heaps;
     private readonly Dictionary<Heap, HeapView> _heapViews = new();
     private Node3D _gases;
@@ -72,6 +74,9 @@ public partial class GameScene : Node3D, IGameView
 
         _chars = new Node3D { Name = "Chars" };
         AddChild(_chars);
+
+        _plants = new Node3D { Name = "Plants" };
+        AddChild(_plants);
 
         _heaps = new Node3D { Name = "Heaps" };
         AddChild(_heaps);
@@ -167,6 +172,11 @@ public partial class GameScene : Node3D, IGameView
 
         ClearChars();
 
+        foreach (var plant in Dungeon.Level.Plants.Values.ToArray())
+        {
+            AddPlant(plant);
+        }
+
         foreach (var heap in Dungeon.Level.Heaps.Values)
         {
             AddHeap(heap);
@@ -228,6 +238,19 @@ public partial class GameScene : Node3D, IGameView
 
         _mobViews.Clear();
 
+        foreach (var (plant, view) in _plantViews)
+        {
+            plant.Sprite = NullPlantView.Instance;
+        }
+
+        _plantViews.Clear();
+
+        foreach (var child in _plants.GetChildren())
+        {
+            _plants.RemoveChild(child);
+            child.QueueFree();
+        }
+
         foreach (var (heap, view) in _heapViews)
         {
             heap.Sprite = NullHeapView.Instance; // no core code can touch a freed node
@@ -278,6 +301,23 @@ public partial class GameScene : Node3D, IGameView
 
                 view.Visible = Dungeon.Visible[mob.Pos];
                 view.SetSleeping(mob.State == mob.SleepingState);
+            }
+
+            foreach (var (plant, view) in _plantViews.ToArray())
+            {
+                if (!Dungeon.Level.Plants.TryGetValue(plant.Pos, out var current) || current != plant)
+                {
+                    _plantViews.Remove(plant);
+                    if (plant.Sprite == view)
+                    {
+                        plant.Sprite = NullPlantView.Instance;
+                    }
+
+                    view.Discard();
+                    continue;
+                }
+
+                view.Visible = Dungeon.Visible[plant.Pos];
             }
 
             foreach (var (heap, view) in _heapViews.ToArray())
@@ -519,7 +559,27 @@ public partial class GameScene : Node3D, IGameView
 
     public void AddPlant(Plant plant)
     {
-        // TODO: build plant view
+        if (_plants == null) return;
+
+        if (_plantViews.Remove(plant, out var old))
+        {
+            old.Discard();
+        }
+
+        var view = PlantView.Create();
+        _plants.AddChild(view);
+        plant.Sprite = view;
+        view.Reset(plant);
+        view.Visible = Dungeon.Visible[plant.Pos];
+        _plantViews[plant] = view;
+    }
+
+    public void ReleasePlantView(Plant plant, PlantView view)
+    {
+        if (plant != null && _plantViews.TryGetValue(plant, out var current) && current == view)
+        {
+            _plantViews.Remove(plant);
+        }
     }
 
     public void Lightning(int[] cells, int length, Action onComplete)
@@ -723,15 +783,9 @@ public partial class GameScene : Node3D, IGameView
         tween.TweenCallback(Callable.From(swatch.QueueFree));
     }
 
-    public void SelectCell(ICellListener listener)
-    {
-        _selector.SetListener(listener);
-    }
+    public void SelectCell(ICellListener listener) => _selector.SetListener(listener);
 
-    public void Examine()
-    {
-        SelectCell(new ExamineListener(OpenHeroWindow));
-    }
+    public void Examine() => SelectCell(new ExamineListener(OpenHeroWindow));
 
     public void OpenHeroWindow()
     {
@@ -748,10 +802,7 @@ public partial class GameScene : Node3D, IGameView
 
     public void OpenCatalogus()
     {
-        if (_switching || Dungeon.Hero == null)
-        {
-            return;
-        }
+        if (_switching || Dungeon.Hero == null) return;
 
         _selector.Cancel();
 
@@ -765,20 +816,16 @@ public partial class GameScene : Node3D, IGameView
 
     public void RefreshQuickSlots()
     {
-        if (_toolbar != null)
-        {
-            _toolbar.Primary.Refresh();
-            _toolbar.Secondary.Refresh();
-        }
+        if (_toolbar == null) return;
+        _toolbar.Primary.Refresh();
+        _toolbar.Secondary.Refresh();
     }
 
     private void CancelQuickSlotTargeting()
     {
-        if (_toolbar != null)
-        {
-            _toolbar.Primary.CancelTargeting();
-            _toolbar.Secondary.CancelTargeting();
-        }
+        if (_toolbar == null) return;
+        _toolbar.Primary.CancelTargeting();
+        _toolbar.Secondary.CancelTargeting();
     }
 
     public void ShowBag(Bag bag) =>
@@ -788,10 +835,9 @@ public partial class GameScene : Node3D, IGameView
     public void OpenBackpack() =>
         OpenBag(WndBag.Create(Dungeon.Hero.Belongings.Backpack, null, BagMode.All, null));
 
-    public void SelectItem(Action<Item> listener, BagMode mode, string title)
-    {
-        OpenBag(WndBag.LastBag(listener, mode, title));
-    }
+    public void SelectItem(Action<Item> listener, BagMode mode, string title) => OpenBag(mode == BagMode.Seed
+        ? WndBag.SeedPouch(listener, mode, title)
+        : WndBag.LastBag(listener, mode, title));
 
     private void OpenBag(WndBag wnd)
     {
@@ -823,11 +869,9 @@ public partial class GameScene : Node3D, IGameView
 
         wnd.VisibilityChanged += () =>
         {
-            if (!wnd.Visible)
-            {
-                Closed();
-                wnd.QueueFree();
-            }
+            if (wnd.Visible) return;
+            Closed();
+            wnd.QueueFree();
         };
         wnd.TreeExiting += Closed; // freed with its parent before it ever hid
         wnd.WindowInput += e =>

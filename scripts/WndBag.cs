@@ -6,6 +6,7 @@ using PixelDungeon.Core.Items;
 using PixelDungeon.Core.Items.Armor;
 using PixelDungeon.Core.Items.Bags;
 using PixelDungeon.Core.Items.Weapon.Melee;
+using PixelDungeon.Core.Plants;
 using PixelDungeon.Core.Sprites;
 using PixelDungeon.Core.Ui;
 using PixelDungeon.Core.Utils;
@@ -74,6 +75,12 @@ public partial class WndBag : Window
         return Create(backpack, listener, mode, title);
     }
 
+    public static WndBag SeedPouch(Action<Item> listener, BagMode mode, string title)
+    {
+        var pouch = Dungeon.Hero.Belongings.GetItem<SeedPouch>();
+        return Create(pouch ?? Dungeon.Hero.Belongings.Backpack, listener, mode, title);
+    }
+
     private void Build()
     {
         var root = new VBoxContainer();
@@ -135,7 +142,7 @@ public partial class WndBag : Window
         Bag[] bags =
         [
             stuff.Backpack,
-            // TODO: SeedPouch tab
+            stuff.GetItem<SeedPouch>(),
             // TODO: ScrollHolder tab
             // TODO: WandHolster tab,
             stuff.GetItem<Keyring>()
@@ -253,8 +260,10 @@ public partial class WndBag : Window
             case BagMode.Enchantable:
                 // TODO: boomerang is enchantable too
                 return item is MeleeWeapon or Armor;
+            case BagMode.Seed:
+                return item is Plant.Seed;
             default:
-                // TODO: WAND and SEED, FOR_SALE
+                // TODO: WAND, FOR_SALE
                 return false;
         }
     }
@@ -280,21 +289,17 @@ public partial class WndBag : Window
     // choice's own Hide() call above
     private void OnVisibilityChanged()
     {
-        if (!Visible && !_chosen && _listener != null)
-        {
-            _chosen = true;
-            _listener(null);
-        }
+        if (Visible || _chosen || _listener == null) return;
+        _chosen = true;
+        _listener(null);
     }
 
     // ItemButton.onLongClick. with no listener, put an item with a default action in quick slot 1
     private void OnSlotRightClicked(Item item)
     {
-        if (_listener == null && item.DefaultAction != null)
-        {
-            Hide();
-            QuickSlot.PrimaryValue = item.Stackable ? item.GetType() : item;
-            QuickSlot.Refresh();
-        }
+        if (_listener != null || item.DefaultAction == null) return;
+        Hide();
+        QuickSlot.PrimaryValue = item.Stackable ? item.GetType() : item;
+        QuickSlot.Refresh();
     }
 }

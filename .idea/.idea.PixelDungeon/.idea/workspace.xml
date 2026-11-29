@@ -14,11 +14,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="612435e0-6997-40ad-a5c7-10f01a6e1401" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/scripts/LightningArcs.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/BlobView.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/BlobView.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/CharView.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/CharView.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/PlantView.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/ExamineListener.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/ExamineListener.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/scripts/GameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/GameScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/TerrainVisuals.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/TerrainVisuals.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/ItemVisuals.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/ItemVisuals.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/WndBag.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/WndBag.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/bin/Debug/net8.0/PixelDungeon.Core.dll" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/bin/Debug/net8.0/PixelDungeon.Core.dll" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/bin/Debug/net8.0/PixelDungeon.Core.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/bin/Debug/net8.0/PixelDungeon.Core.pdb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/obj/Debug/net8.0/PixelDungeon.Core.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/obj/Debug/net8.0/PixelDungeon.Core.AssemblyInfo.cs" afterDir="false" />
@@ -27,9 +27,6 @@
       <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/obj/Debug/net8.0/PixelDungeon.Core.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/obj/Debug/net8.0/PixelDungeon.Core.pdb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/obj/Debug/net8.0/ref/PixelDungeon.Core.dll" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/obj/Debug/net8.0/ref/PixelDungeon.Core.dll" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/obj/Debug/net8.0/refint/PixelDungeon.Core.dll" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/obj/Debug/net8.0/refint/PixelDungeon.Core.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/obj/PixelDungeon.Core.csproj.nuget.dgspec.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/obj/PixelDungeon.Core.csproj.nuget.dgspec.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/obj/PixelDungeon.Core.csproj.nuget.g.props" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/obj/PixelDungeon.Core.csproj.nuget.g.props" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/obj/project.nuget.cache" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/obj/project.nuget.cache" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/obj/rider.project.model.nuget.info" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/obj/rider.project.model.nuget.info" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/obj/rider.project.restore.info" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/obj/rider.project.restore.info" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/obj/Debug/net8.0/PixelDungeon.Core.Tests.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/obj/Debug/net8.0/PixelDungeon.Core.Tests.AssemblyInfo.cs" afterDir="false" />
@@ -83,6 +80,7 @@
     <setting file="file://$PROJECT_DIR$/scripts/GameScene.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/scripts/GlobalUsings.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/scripts/LevelRenderer.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/scripts/PlantView.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/scripts/StatusPane.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/scripts/TerrainVisuals.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/scripts/WndCatalogus.cs" root0="FORCE_HIGHLIGHTING" />
@@ -257,6 +255,7 @@
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/View/FakeHeapView.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/View/RecordingGameView.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/View/SeamTest.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/Lucas/Documents/Godot/projects/pixel-dungeon-3d/scripts/GameScene.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="JsbtTreeLayoutManager">
     <layout place="tools.popupGrunt">
@@ -266,61 +265,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="3.312022292352702E-4" />
-      <entry key="MS500" value="0.20523904622003422" />
-      <entry key="S2" value="0.9513882992009547" />
-      <entry key="S5" value="1.826523601499499" />
-      <entry key="S10" value="2.9294782510481214" />
-      <entry key="S30" value="9.652642002012538" />
-      <entry key="S60" value="23.555003074696863" />
-      <entry key="M2" value="54.80918835446278" />
-      <entry key="M5" value="130.2316037092005" />
-      <entry key="M10" value="209.40507824414738" />
-      <entry key="M15" value="265.72418594587134" />
-      <entry key="M30" value="369.7201362532676" />
-      <entry key="H1" value="458.82315897162255" />
-      <entry key="H2" value="521.5361934818688" />
-      <entry key="H4" value="602.5323821894485" />
-      <entry key="D1" value="1905.2172072872188" />
-      <entry key="W1" value="10850.851362302396" />
+      <entry key="MS100" value="2.422949396693891E-45" />
+      <entry key="MS500" value="1.2302746787692428E-9" />
+      <entry key="S2" value="0.010165797092937143" />
+      <entry key="S5" value="0.3282023897247462" />
+      <entry key="S10" value="1.1164524770939663" />
+      <entry key="S30" value="2.713696234445324" />
+      <entry key="S60" value="6.296944742769148" />
+      <entry key="M2" value="25.678355042954312" />
+      <entry key="M5" value="102.51893375401639" />
+      <entry key="M10" value="190.257594833946" />
+      <entry key="M15" value="250.5521957687456" />
+      <entry key="M30" value="390.3097717769188" />
+      <entry key="H1" value="577.6654721574996" />
+      <entry key="H2" value="758.1496519893057" />
+      <entry key="H4" value="923.9172329853523" />
+      <entry key="D1" value="2293.1828304216706" />
+      <entry key="W1" value="11253.420528726612" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0000000000000007" />
-      <entry key="MS500" value="1.0009570741475813" />
-      <entry key="S2" value="1.3116906703224052" />
-      <entry key="S5" value="2.1901431312670985" />
-      <entry key="S10" value="3.1568377102062013" />
-      <entry key="S30" value="8.101568512977149" />
-      <entry key="S60" value="16.562165447691253" />
-      <entry key="M2" value="30.477223323486573" />
-      <entry key="M5" value="53.988236979364814" />
-      <entry key="M10" value="77.13179827688882" />
-      <entry key="M15" value="95.70166544586651" />
-      <entry key="M30" value="133.22004904094658" />
-      <entry key="H1" value="167.1079696990421" />
-      <entry key="H2" value="191.49968430795087" />
-      <entry key="H4" value="223.84440304337187" />
-      <entry key="D1" value="759.507409609469" />
-      <entry key="W1" value="3899.745575019105" />
+      <entry key="MS100" value="1.0000004307189223" />
+      <entry key="MS500" value="1.0762261398675728" />
+      <entry key="S2" value="2.394550346267659" />
+      <entry key="S5" value="4.636879353288304" />
+      <entry key="S10" value="6.925692699758966" />
+      <entry key="S30" value="10.331488484303838" />
+      <entry key="S60" value="13.148778821397345" />
+      <entry key="M2" value="21.25769912123869" />
+      <entry key="M5" value="46.998601890370885" />
+      <entry key="M10" value="78.03641296340865" />
+      <entry key="M15" value="102.5492963611166" />
+      <entry key="M30" value="162.4975550921524" />
+      <entry key="H1" value="241.32192051638052" />
+      <entry key="H2" value="315.7271582113001" />
+      <entry key="H4" value="383.30542586836935" />
+      <entry key="D1" value="946.1816908385166" />
+      <entry key="W1" value="4095.0458433720482" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="3.8471356723713884E-4" />
-      <entry key="MS500" value="0.29413609151909603" />
-      <entry key="S2" value="1.669499785117362" />
-      <entry key="S5" value="3.580977077273071" />
-      <entry key="S10" value="5.760660759238489" />
-      <entry key="S30" value="17.4667718234616" />
-      <entry key="S60" value="39.81848142891303" />
-      <entry key="M2" value="84.99999545113673" />
-      <entry key="M5" value="184.00441318406803" />
-      <entry key="M10" value="286.37889516700193" />
-      <entry key="M15" value="361.2936998002909" />
-      <entry key="M30" value="502.84663946444425" />
-      <entry key="H1" value="625.8717493100119" />
-      <entry key="H2" value="713.0015718855054" />
-      <entry key="H4" value="826.3563654266828" />
-      <entry key="D1" value="2664.712401176453" />
-      <entry key="W1" value="14750.58830606286" />
+      <entry key="MS100" value="0.011517733953850282" />
+      <entry key="MS500" value="0.4412307737759925" />
+      <entry key="S2" value="1.896392664479601" />
+      <entry key="S5" value="4.474319507100904" />
+      <entry key="S10" value="7.629730692052305" />
+      <entry key="S30" value="12.822147845711124" />
+      <entry key="S60" value="19.293265184786225" />
+      <entry key="M2" value="46.78864673713921" />
+      <entry key="M5" value="149.355790363987" />
+      <entry key="M10" value="268.139255389362" />
+      <entry key="M15" value="352.9538743939067" />
+      <entry key="M30" value="552.6781282143331" />
+      <entry key="H1" value="818.8881038807567" />
+      <entry key="H2" value="1073.8113914158314" />
+      <entry key="H4" value="1307.1828922427912" />
+      <entry key="D1" value="3239.3485835080405" />
+      <entry key="W1" value="15348.45718513752" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -498,15 +497,7 @@
       <workItem from="1795039995775" duration="72000" />
       <workItem from="1795040113399" duration="2775000" />
       <workItem from="1795802272948" duration="6527000" />
-      <workItem from="1795889719075" duration="11482000" />
-    </task>
-    <task id="LOCAL-00048" summary="feat(view): cell listeners, the prompt toast, and examine&#10;The cell selector hands the next click to a pending listener and restoresHero.Handle afterwards, as CellSelector.select and GameScene.ready do. Escape or the toast cancels with null. Throws now ask for their target. Examine follows Toolbar.informer's branch order and describes cells, mobs and heaps through the existing window.">
-      <option name="closed" value="true" />
-      <created>1792176012569</created>
-      <option name="number" value="00048" />
-      <option name="presentableId" value="LOCAL-00048" />
-      <option name="project" value="LOCAL" />
-      <updated>1792176012569</updated>
+      <workItem from="1795889719075" duration="15460000" />
     </task>
     <task id="LOCAL-00049" summary="feat(view): the backpack and item windows&#10;WndBag lays out the Java's landscape grid: equipment slots, the bag's items, free slots, the gold slot, and a tab per bag held. Right-clicking an item with a default action puts it in the first quick slot. WndItem lists the item's actions and runs the one chosen. Both count toward the open-window gate that disables input.">
       <option name="closed" value="true" />
@@ -892,7 +883,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795908007194</updated>
     </task>
-    <option name="localTasksCounter" value="97" />
+    <task id="LOCAL-00097" summary="feat(view): burning and frozen looks, falls, fire, confusion and bubbles, lightning, wounds, trap and pot tiles">
+      <option name="closed" value="true" />
+      <created>1795969007183</created>
+      <option name="number" value="00097" />
+      <option name="presentableId" value="LOCAL-00097" />
+      <option name="project" value="LOCAL" />
+      <updated>1795969007183</updated>
+    </task>
+    <option name="localTasksCounter" value="98" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -913,7 +912,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="feat(dungeon): the hero starts with the common and Rogue kits&#10;Dungeon.Init puts on identified cloth armour, packs a ration, wields an identified dagger, packs eight identified darts and slots the Dart class, in HeroClass.initHero's order. The slots are assigned directly, as the Java does, so no equip time is spent. The Ring of Shadows, the known Scroll of Magic Mapping and the Tome of Mastery stay deferred. A kitted Rogue attacks at 12, defends at 6, blocks 2 and hits for 1-8." />
     <MESSAGE value="feat(ui): the health indicator's target&#10;HealthIndicator keeps the character from the last AttackIndicator.Target or QuickSlot.Target call, or null for a dead or missing one, so a melee swing or a throw puts the bar on its target and a throw at an empty cell clears it. The view polls the target; Dungeon.Reset clears it." />
     <MESSAGE value="feat(ui): quick-slot auto-targeting&#10;QuickSlot.UseTargeting keeps a last target that is alive, visible and in the line of fire. Otherwise it takes the first visible enemy that the line reaches. A dead or hidden last target is kept but not aimed at, as in the Java. A target no longer among the actors is dropped, and the port also turns targeting off where the Java leaves its flag on over a null target. The crosshair and each slot's flag stay in the view." />
     <MESSAGE value="feat(view): armour tint, strength corners, slot tints and title colours&#10;The hero cube moves toward the worn armour's colour, from cloth to plate, and a new scene applies the tier as HeroSprite's constructor does. Weapon and armour slots show their strength in the top-right, red when too heavy and orange while only the typical value is known. Backpack slots take the Java's normal, equipped and known-cursed backgrounds, upgradable items of known level show three durability pips, and the item window colours its title by level. Every weapon, missile, armour and food has a colour." />
@@ -938,7 +936,8 @@
     <MESSAGE value="feat(plants): the eight plants, their seeds and buffs, and the seed pouch" />
     <MESSAGE value="feat(traps): the eight traps" />
     <MESSAGE value="feat(effects): flares, rattle, degradation, embers and the chasm fall" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat(effects): flares, rattle, degradation, embers and the chasm fall" />
+    <MESSAGE value="feat(view): burning and frozen looks, falls, fire, confusion and bubbles, lightning, wounds, trap and pot tiles" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat(view): burning and frozen looks, falls, fire, confusion and bubbles, lightning, wounds, trap and pot tiles" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
