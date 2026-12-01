@@ -3,6 +3,7 @@ using PixelDungeon.Core.Items;
 using PixelDungeon.Core.Items.Armor;
 using PixelDungeon.Core.Items.Bags;
 using PixelDungeon.Core.Items.Keys;
+using PixelDungeon.Core.Items.Rings;
 using PixelDungeon.Core.Items.Scrolls;
 using PixelDungeon.Core.Utils;
 
@@ -16,13 +17,12 @@ public class Belongings : IEnumerable<Item>
 
     public Bag Backpack;
 
-    public KindOfWeapon Weapon = null;
+    public KindOfWeapon Weapon;
 
-    public Armor Armor = null;
+    public Armor Armor;
 
-    // TODO: ring1 and ring2 are rings
-    public Item Ring1 = null;
-    public Item Ring2 = null;
+    public Ring Ring1;
+    public Ring Ring2;
 
     public Belongings(Hero owner)
     {
@@ -61,11 +61,11 @@ public class Belongings : IEnumerable<Item>
 
         Armor = (Armor)bundle.Get(TagArmor);
 
-        Ring1 = (Item)bundle.Get(TagRing1);
-        // TODO: ring1.activate(owner) when a ring is restored
+        Ring1 = (Ring)bundle.Get(TagRing1);
+        Ring1?.Activate(Owner);
 
-        Ring2 = (Item)bundle.Get(TagRing2);
-        // TODO: ring2.activate(owner) when a ring is restored
+        Ring2 = (Ring)bundle.Get(TagRing2);
+        Ring2?.Activate(Owner);
     }
 
     public T GetItem<T>() where T : Item
@@ -187,13 +187,13 @@ public class Belongings : IEnumerable<Item>
         if (Ring1 != null)
         {
             Ring1.Cursed = false;
-            // TODO: ring1.activate(owner)
+            Ring1.Activate(Owner);
         }
 
         if (Ring2 != null)
         {
             Ring2.Cursed = false;
-            // TODO: ring2.activate(owner)
+            Ring2.Activate(Owner);
         }
     }
 
@@ -203,7 +203,7 @@ public class Belongings : IEnumerable<Item>
     // its remove() is not ported, nothing in java calls it
     public IEnumerator<Item> GetEnumerator()
     {
-        foreach (var item in new[] { Weapon, Armor, Ring1, Ring2 })
+        foreach (var item in new Item[] { Weapon, Armor, Ring1, Ring2 })
         {
             if (item != null)
             {

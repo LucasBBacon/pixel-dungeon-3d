@@ -7,6 +7,7 @@ using PixelDungeon.Core.Items.Bags;
 using PixelDungeon.Core.Items.Food;
 using PixelDungeon.Core.Items.Keys;
 using PixelDungeon.Core.Items.Potions;
+using PixelDungeon.Core.Items.Rings;
 using PixelDungeon.Core.Items.Scrolls;
 using PixelDungeon.Core.Items.Weapon.Melee;
 using PixelDungeon.Core.Items.Weapon.Missiles;
@@ -70,6 +71,7 @@ public static class Dungeon
         // deviation: reset builds both tables too, so no test or registry lookup constructs a potion against an empty one
         Scroll.InitLabels();
         Potion.InitColors();
+        Ring.InitGems();
         PotionOfStrength = 0;
         ScrollsOfUpgrade = 0;
         ScrollsOfEnchantment = 0;
@@ -93,8 +95,9 @@ public static class Dungeon
 
         Scroll.InitLabels();
         Potion.InitColors();
+        Ring.InitGems();
 
-        // TODO: Wand.InitWoods(), Ring.InitGems()
+        // TODO: Wand.InitWoods(),
 
         Statistics.Reset();
         // TODO: Journal.Reset()
@@ -316,7 +319,7 @@ public static class Dungeon
     }
 
     private static readonly bool[] _passable = new bool[Level.Length];
-    
+
     public static int FindPath(Char ch, int from, int to, bool[] pass, bool[] visible)
     {
         if (Level.Adjacent(from, to))

@@ -3,6 +3,7 @@ using PixelDungeon.Core.Items;
 using PixelDungeon.Core.Items.Armor;
 using PixelDungeon.Core.Items.Bags;
 using PixelDungeon.Core.Items.Keys;
+using PixelDungeon.Core.Items.Rings;
 using PixelDungeon.Core.Tests.Items;
 using PixelDungeon.Core.Utils;
 
@@ -16,7 +17,7 @@ public class BelongingsTests : DungeonFixture
     public void Enumerator_ListsEquippedSlotsThenTheBackpackWithNestedBags()
     {
         var weapon = new TestWeapon();
-        var ring = new TestItem();
+        var ring = new RingOfAccuracy();
         Stuff.Weapon = weapon;
         Stuff.Ring1 = ring;
         var keyring = new Keyring();
