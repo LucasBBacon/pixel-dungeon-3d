@@ -184,6 +184,22 @@ public class Ring : EquipableItem
         base.GetBroken();
     }
 
+    public override void Fix()
+    {
+        base.Fix();
+        RenewBuff();
+    }
+
+    public override int MaxDurability(int lvl)
+    {
+        if (lvl <= 1)
+        {
+            return int.MaxValue;
+        }
+
+        return 100 * (lvl < 16 ? 16 - lvl : 1);
+    }
+
     public bool IsKnown() => _handler.IsKnown(this);
 
     protected void SetKnown()

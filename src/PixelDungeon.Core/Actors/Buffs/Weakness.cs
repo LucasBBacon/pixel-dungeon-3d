@@ -1,3 +1,4 @@
+using PixelDungeon.Core.Items.Rings;
 using PixelDungeon.Core.Ui;
 
 namespace PixelDungeon.Core.Actors.Buffs;
@@ -33,7 +34,7 @@ public class Weakness : FlavorBuff
 
     public static float Duration(Char ch)
     {
-        // TODO: RingOfElements.Resistance
-        return DurationConst;
+        var r = ch.GetBuff<RingOfElements.Resistance>();
+        return r?.DurationFactor() * DurationConst ?? DurationConst;
     }
 }

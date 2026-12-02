@@ -4,6 +4,7 @@ using PixelDungeon.Core.Actors.Mobs.Npcs;
 using PixelDungeon.Core.Items;
 using PixelDungeon.Core.Items.Keys;
 using PixelDungeon.Core.Items.Potions;
+using PixelDungeon.Core.Items.Rings;
 using PixelDungeon.Core.Items.Scrolls;
 using PixelDungeon.Core.Items.Weapon.Missiles;
 using PixelDungeon.Core.Levels;
@@ -158,8 +159,7 @@ public class Hero : Char
 
     public override int AttackSkill(Char target)
     {
-        var bonus = 0;
-        // TODO: ring of accuracy levels add to bonus
+        var bonus = GetBuffs<RingOfAccuracy.Accuracy>().Sum(buff => buff.Level);
         var accuracy = (bonus == 0) ? 1 : (float)Math.Pow(1.4, bonus);
         if (RangedWeapon != null && Level.Distance(Pos, target.Pos) == 1)
         {
@@ -171,16 +171,13 @@ public class Hero : Char
         {
             return (int)(_attackSkill * accuracy * wep.AccuracyFactor(this));
         }
-        else
-        {
-            return (int)(_attackSkill * accuracy);
-        }
+
+        return (int)(_attackSkill * accuracy);
     }
 
     public override int DefenseSkill(Char enemy)
     {
-        var bonus = 0;
-        // TODO: ring of evasion levels add to bonus
+        var bonus = GetBuffs<RingOfEvasion.Evasion>().Sum(buff => buff.Level);
         var evasion = bonus == 0
             ? 1
             : (float)Math.Pow(1.2, bonus);
@@ -255,8 +252,8 @@ public class Hero : Char
 
     public override void Spend(float time)
     {
-        // TODO: ring of haste scales time by 1.1^-level
-        base.Spend(time);
+        var hasteLevel = GetBuffs<RingOfHaste.Haste>().Sum(buff => buff.Level);
+        base.Spend(hasteLevel == 0 ? time : (float)(time * Math.Pow(1.1, -hasteLevel)));
     }
 
     public void SpendAndNext(float time)
@@ -409,15 +406,14 @@ public class Hero : Char
             AlchemyPot.Operate(this, dst);
             return false;
         }
-        else if (GetCloser(dst))
+
+        if (GetCloser(dst))
         {
             return true;
         }
-        else
-        {
-            MakeReady();
-            return false;
-        }
+
+        MakeReady();
+        return false;
     }
 
     private bool ActPickUp(HeroAction.PickUp action)
@@ -694,7 +690,16 @@ public class Hero : Char
 
     public override int DefenseProc(Char enemy, int damage)
     {
-        // TODO: ring of thorns
+        var thorns = GetBuff<RingOfThorns.Thorns>();
+        if (thorns != null)
+        {
+            var dmg = Random.IntRange(0, damage);
+            if (dmg > 0)
+            {
+                enemy.Damage(dmg, thorns);
+            }
+        }
+
         var armor = GetBuff<Earthroot.Armor>();
         if (armor != null)
         {
@@ -967,12 +972,8 @@ public class Hero : Char
         // TODO: light sprite state removal, BuffIndicator.RefreshHero()
     }
 
-    public override int Stealth()
-    {
-        var stealth = base.Stealth();
-        // TODO: ring of shadows
-        return stealth;
-    }
+    public override int Stealth() => base.Stealth() +
+                                     GetBuffs<RingOfShadows.Shadows>().Sum(buff => buff.Level);
 
     public override void Die(object cause)
     {
@@ -1142,8 +1143,17 @@ public class Hero : Char
 
         var positive = 0;
         var negative = 0;
-
-        // TODO: ring of detection levels raise positive or lower negative
+        foreach (var bonus in GetBuffs<RingOfDetection.Detection>().Select(buff => buff.Level))
+        {
+            if (bonus > positive)
+            {
+                positive = bonus;
+            }
+            else if (bonus < 0)
+            {
+                negative += bonus;
+            }
+        }
 
         var distance = 1 + positive + negative;
 
@@ -1252,8 +1262,8 @@ public class Hero : Char
 
     public override HashSet<Type> Resistances()
     {
-        // TODO: ring of elements
-        return base.Resistances();
+        var r = GetBuff<RingOfElements.Resistance>();
+        return r == null ? base.Resistances() : r.Resistances();
     }
 
     public override HashSet<Type> Immunities()

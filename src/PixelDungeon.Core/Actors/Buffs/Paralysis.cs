@@ -1,3 +1,4 @@
+using PixelDungeon.Core.Items.Rings;
 using PixelDungeon.Core.Ui;
 
 namespace PixelDungeon.Core.Actors.Buffs;
@@ -9,7 +10,7 @@ public class Paralysis : FlavorBuff
     public override bool AttachTo(Char target)
     {
         if (!base.AttachTo(target)) return false;
-        
+
         target.Paralysed = true;
         return true;
     }
@@ -26,8 +27,8 @@ public class Paralysis : FlavorBuff
 
     public static float Duration(Char ch)
     {
-        // TODO: a RingOfElements.Resistance buff on ch scales duration by durationFactor()
-        return DurationConst;
+        var r = ch.GetBuff<RingOfElements.Resistance>();
+        return r?.DurationFactor() * DurationConst ?? DurationConst;
     }
 
     public static void Unfreeze(Char ch)

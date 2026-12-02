@@ -1,4 +1,5 @@
 using PixelDungeon.Core.Actors.Hero;
+using PixelDungeon.Core.Items.Rings;
 using PixelDungeon.Core.Ui;
 using PixelDungeon.Core.Utils;
 
@@ -38,7 +39,7 @@ public class Hunger : Buff, Hero.Hero.IDoom
         if (Target.IsAlive())
         {
             var hero = (Hero.Hero)Target;
-            
+
             if (IsStarving())
             {
                 if (Random.Float() < 0.3f && (Target.HP > 1 || !Target.Paralysed))
@@ -51,9 +52,8 @@ public class Hunger : Buff, Hero.Hero.IDoom
             }
             else
             {
-                var bonus = 0;
-                // TODO: each RingOfSatiety.Satiety buff adds level to bonus
-
+                var bonus = Target.GetBuffs<RingOfSatiety.Satiety>().Sum(buff => buff.Level);
+                Console.Out.WriteLine(bonus);
                 var newLevel = _level + Step - bonus;
                 switch (newLevel)
                 {
@@ -67,6 +67,8 @@ public class Hunger : Buff, Hero.Hero.IDoom
                 }
 
                 _level = newLevel;
+
+                // BuffIndicator.refreshHero() when either branch above fired, in the Java; the Godot buff row polls Hero.Buffs() every frame.
             }
 
             var step = hero.HeroClass == HeroClass.Rogue ? Step * 1.2f : Step;

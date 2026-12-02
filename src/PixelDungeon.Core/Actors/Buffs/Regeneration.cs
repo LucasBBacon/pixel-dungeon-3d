@@ -1,3 +1,5 @@
+using PixelDungeon.Core.Items.Rings;
+
 namespace PixelDungeon.Core.Actors.Buffs;
 
 public class Regeneration : Buff
@@ -13,8 +15,8 @@ public class Regeneration : Buff
                 Target.HP += 1;
             }
 
-            // TODO: RingOfMending.Rejuvenation levels divide the delay by 1.2^bonus
-            Spend(RegenerationDelay);
+            var bonus = Target.GetBuffs<RingOfMending.Rejuvenation>().Sum(buff => buff.Level);
+            Spend((float)(RegenerationDelay / Math.Pow(1.2, bonus)));
         }
         else
         {

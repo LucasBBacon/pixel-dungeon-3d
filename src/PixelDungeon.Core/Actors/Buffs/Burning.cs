@@ -1,6 +1,7 @@
 using PixelDungeon.Core.Actors.Blobs;
 using PixelDungeon.Core.Items;
 using PixelDungeon.Core.Items.Food;
+using PixelDungeon.Core.Items.Rings;
 using PixelDungeon.Core.Items.Scrolls;
 using PixelDungeon.Core.Levels;
 using PixelDungeon.Core.Scenes;
@@ -13,9 +14,9 @@ public class Burning : Buff, Hero.Hero.IDoom
 {
     private const string TxtBurnsUp = "{0} burns up!";
     private const string TxtBurnedToDeath = "You burned to death...";
-    
+
     private const float DurationConst = 8f;
-    
+
     private float _left;
 
     private const string LeftTag = "left";
@@ -50,7 +51,7 @@ public class Burning : Buff, Hero.Hero.IDoom
 
                     Heap.BurnFx(Target.Pos);
                 }
-                
+
                 else if (item is MysteryMeat)
                 {
                     item = item.Detach(hero.Belongings.Backpack);
@@ -59,6 +60,7 @@ public class Burning : Buff, Hero.Hero.IDoom
                     {
                         Dungeon.Level.Drop(steak, Target.Pos).Sprite.Drop();
                     }
+
                     GLog.W(TxtBurnsUp, item.ToString());
                     Heap.BurnFx(Target.Pos);
                 }
@@ -74,8 +76,8 @@ public class Burning : Buff, Hero.Hero.IDoom
             GameScene.Add(Blob.Seed<Fire>(Target.Pos, 4));
         }
 
-        if (_left <= 0 || 
-            Random.Float() > (2 + (float)Target.HP / Target.HT) / 3 || 
+        if (_left <= 0 ||
+            Random.Float() > (2 + (float)Target.HP / Target.HT) / 3 ||
             (Level.Water[Target.Pos] && !Target.Flying))
         {
             Detach();
@@ -92,14 +94,14 @@ public class Burning : Buff, Hero.Hero.IDoom
 
     public static float Duration(Char ch)
     {
-        // TODO: RingOfElements.Resistance buff
-        return DurationConst;
+        var r = ch.GetBuff<RingOfElements.Resistance>();
+        return r?.DurationFactor() * DurationConst ?? DurationConst;
     }
 
     public void OnDeath()
     {
         // TODO: Badges.validateDeathFromFire()
-        
+
         Dungeon.Fail(TextUtils.Format(ResultDescriptions.Burning, Dungeon.Depth));
         GLog.N(TxtBurnedToDeath);
     }

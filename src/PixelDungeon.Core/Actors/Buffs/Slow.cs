@@ -1,3 +1,4 @@
+using PixelDungeon.Core.Items.Rings;
 using PixelDungeon.Core.Ui;
 
 namespace PixelDungeon.Core.Actors.Buffs;
@@ -12,7 +13,7 @@ public class Slow : FlavorBuff
 
     public static float Duration(Char ch)
     {
-        // TODO: a RingOfElements.Resistance buff on ch scales DURATION by its durationFactor()
-        return DurationConst;
+        var r = ch.GetBuff<RingOfElements.Resistance>();
+        return r?.DurationFactor() * DurationConst ?? DurationConst;
     }
 }

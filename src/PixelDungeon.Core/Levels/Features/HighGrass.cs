@@ -1,4 +1,5 @@
 using PixelDungeon.Core.Items;
+using PixelDungeon.Core.Items.Rings;
 using PixelDungeon.Core.Scenes;
 using PixelDungeon.Core.Utils;
 
@@ -14,7 +15,11 @@ public static class HighGrass
         if (!Dungeon.IsChallenged(Challenges.NoHerbalism))
         {
             var herbalismLevel = 0;
-            // TODO: ring of herbalism level
+            var herbalism = ch?.GetBuff<RingOfHerbalism.Herbalism>();
+            if (herbalism != null)
+            {
+                herbalismLevel += herbalism.Level;
+            }
 
             // Seed
             if (herbalismLevel >= 0 && Random.Int(18) <= Random.Int(herbalismLevel + 1))

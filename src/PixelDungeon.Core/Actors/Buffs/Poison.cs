@@ -1,3 +1,4 @@
+using PixelDungeon.Core.Items.Rings;
 using PixelDungeon.Core.Ui;
 using PixelDungeon.Core.Utils;
 
@@ -49,8 +50,8 @@ public class Poison : Buff, Hero.Hero.IDoom
 
     public static float DurationFactor(Char ch)
     {
-        // TODO: a RingOfElements.Resistance buff on ch returns its durationFactor() instead of 1
-        return 1;
+        var r = ch.GetBuff<RingOfElements.Resistance>();
+        return r?.DurationFactor() ?? 1;
     }
 
     public void OnDeath()
