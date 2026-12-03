@@ -4,6 +4,7 @@ using PixelDungeon.Core.Actors.Hero;
 using PixelDungeon.Core.Actors.Mobs;
 using PixelDungeon.Core.Items;
 using PixelDungeon.Core.Items.Food;
+using PixelDungeon.Core.Items.Wands;
 using PixelDungeon.Core.Scenes;
 using PixelDungeon.Core.Sprites;
 using PixelDungeon.Core.Tests.Levels;
@@ -175,7 +176,6 @@ public class FoodTests : DungeonFixture
     }
 
     [Theory]
-    [InlineData(HeroClass.Mage)] // its wand recharge is deferred
     [InlineData(HeroClass.Rogue)]
     [InlineData(HeroClass.Huntress)]
     public void Eat_AsAnotherClass_HealsNothing(HeroClass heroClass)
@@ -190,6 +190,22 @@ public class FoodTests : DungeonFixture
 
         Assert.Equal(12, hero.HP);
         Assert.Equal(1, ((FakeCharView)hero.Sprite).Bursts); // the food burst alone
+    }
+
+    [Fact]
+    public void Eat_Mage_ChargesWandsAndBurstsEnergy()
+    {
+        var hero = PlaceEater();
+        hero.HeroClass = HeroClass.Mage;
+        var wand = new ProbeWand { CurCharges = 0 };
+        wand.Collect();
+        var ration = new Food();
+        ration.Collect();
+
+        ration.Execute(hero, Food.AcEat);
+
+        Assert.Equal(1, wand.CurCharges);
+        Assert.Contains((0xFFFFFFAAu, 15), ((FakeCharView)hero.Sprite).BurstLog);
     }
 
     [Fact]
@@ -213,7 +229,7 @@ public class FoodTests : DungeonFixture
         var hero = PlaceEater();
         var meat = new MysteryMeat();
         meat.Collect();
-        
+
         Random.Seed(SeedRolling(0));
         meat.Execute(hero, Food.AcEat);
 
@@ -222,7 +238,7 @@ public class FoodTests : DungeonFixture
         Assert.Contains(("Oh it's hot!", LogKind.Warning), View.Logs);
         Assert.Contains(("You catch fire!", LogKind.Warning), View.Logs);
     }
-    
+
     [Fact]
     public void EatMysteryMeat_RollFour_InflictsNothing()
     {
@@ -252,7 +268,7 @@ public class FoodTests : DungeonFixture
         var hero = PlaceEater();
         var food = new FrozenCarpaccio();
         food.Collect();
-        
+
         Random.Seed(SeedRolling(roll));
         food.Execute(hero, Food.AcEat);
 
@@ -265,10 +281,10 @@ public class FoodTests : DungeonFixture
         var hero = PlaceEater();
         var food = new FrozenCarpaccio();
         food.Collect();
-        
+
         Random.Seed(SeedRolling(0));
         food.Execute(hero, Food.AcEat);
-        
+
         Assert.Equal(Invisibility.Duration, CooldownOf(hero.GetBuff<Invisibility>()));
     }
 
@@ -285,7 +301,7 @@ public class FoodTests : DungeonFixture
 
         Random.Seed(SeedRolling(2));
         food.Execute(hero, Food.AcEat);
-        
+
         Assert.Null(hero.GetBuff<Poison>());
         Assert.Null(hero.GetBuff<Cripple>());
         Assert.Null(hero.GetBuff<Bleeding>());
@@ -303,10 +319,10 @@ public class FoodTests : DungeonFixture
         food.Collect();
         var view = (FakeCharView)hero.Sprite;
         var bursts = view.BurstLog.Count;
-        
+
         Random.Seed(SeedRolling(3));
         food.Execute(hero, Food.AcEat);
-        
+
         Assert.Equal(15, hero.HP);
         Assert.Contains((0xFF33FF33u, 1), view.BurstLog.Skip(bursts));
 
@@ -314,7 +330,7 @@ public class FoodTests : DungeonFixture
         bursts = view.BurstLog.Count;
         Random.Seed(SeedRolling(3));
         food.Execute(hero, Food.AcEat);
-        
+
         Assert.Equal(20, hero.HP);
         Assert.DoesNotContain((0xFF33FF33u, 1), view.BurstLog.Skip(bursts));
     }
@@ -325,7 +341,7 @@ public class FoodTests : DungeonFixture
         var hero = PlaceEater();
         var food = new FrozenCarpaccio();
         food.Collect();
-        
+
         Random.Seed(SeedRolling(4));
         food.Execute(hero, Food.AcEat);
 
@@ -337,7 +353,7 @@ public class FoodTests : DungeonFixture
     {
         var meat = new MysteryMeat();
         meat.Quantity(3);
-        
+
         Assert.Equal(3, ChargrilledMeat.Cook(meat).Quantity());
         Assert.Equal(3, FrozenCarpaccio.Cook(meat).Quantity());
         Assert.IsType<ChargrilledMeat>(ChargrilledMeat.Cook(meat));

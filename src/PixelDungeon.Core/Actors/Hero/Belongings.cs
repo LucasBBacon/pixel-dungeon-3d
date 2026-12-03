@@ -5,6 +5,7 @@ using PixelDungeon.Core.Items.Bags;
 using PixelDungeon.Core.Items.Keys;
 using PixelDungeon.Core.Items.Rings;
 using PixelDungeon.Core.Items.Scrolls;
+using PixelDungeon.Core.Items.Wands;
 using PixelDungeon.Core.Utils;
 
 namespace PixelDungeon.Core.Actors.Hero;
@@ -220,5 +221,36 @@ public class Belongings : IEnumerable<Item>
     IEnumerator IEnumerable.GetEnumerator()
     {
         return GetEnumerator();
+    }
+
+    public int Charge(bool full)
+    {
+        var count = 0;
+        foreach (var item in this)
+        {
+            if (item is not Wand wand || wand.CurCharges >= wand.MaxCharges) continue;
+
+            wand.CurCharges = full ? wand.MaxCharges : wand.CurCharges + 1;
+            count++;
+            wand.UpdateQuickslot();
+        }
+
+        return count;
+    }
+
+    public int Discharge()
+    {
+        var count = 0;
+
+        foreach (var item in this)
+        {
+            if (item is not Wand { CurCharges: > 0 } wand) continue;
+
+            wand.CurCharges--;
+            count++;
+            wand.UpdateQuickslot();
+        }
+
+        return count;
     }
 }

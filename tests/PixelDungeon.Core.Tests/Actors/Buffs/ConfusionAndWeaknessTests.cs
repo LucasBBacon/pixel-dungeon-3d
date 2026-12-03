@@ -6,6 +6,7 @@ using PixelDungeon.Core.Items.Armor;
 using PixelDungeon.Core.Items.Food;
 using PixelDungeon.Core.Items.Potions;
 using PixelDungeon.Core.Items.Scrolls;
+using PixelDungeon.Core.Items.Wands;
 using PixelDungeon.Core.Items.Weapon.Melee;
 using PixelDungeon.Core.Levels;
 using PixelDungeon.Core.Tests.Levels;
@@ -295,6 +296,23 @@ public class ConfusionAndWeaknessTests : DungeonFixture
 
         Assert.False(hero.Weakened);
         Assert.Equal(hero.STR, hero.Str());
+    }
+
+    [Fact]
+    public void Weakness_Attach_DrainsOneChargeFromEveryWand()
+    {
+        LoadLevel(Room);
+        var hero = PlaceViewedHero(C(1));
+        var held = new ProbeWand();
+        var empty = new ProbeWand { CurCharges = 0 };
+        var one = new ProbeWand { CurCharges = 1 };
+        held.Collect();
+        empty.Collect();
+        one.Collect();
+
+        Buff.Prolong<Weakness>(hero, Weakness.Duration(hero));
+
+        Assert.Equal((1, 0, 0), (held.CurCharges, empty.CurCharges, one.CurCharges));
     }
 
     [Fact]

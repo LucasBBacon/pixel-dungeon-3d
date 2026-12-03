@@ -1,3 +1,4 @@
+using PixelDungeon.Core.Actors.Hero;
 using PixelDungeon.Core.Scenes;
 using PixelDungeon.Core.Utils;
 
@@ -21,6 +22,10 @@ public static class LightningTrap
                 {
                     Dungeon.Fail(TextUtils.Format(ResultDescriptions.Trap, Name, Dungeon.Depth));
                     GLog.N("You were killed by a discharge of a lightning trap...");
+                }
+                else
+                {
+                    ((Hero)ch).Belongings.Charge(false);
                 }
             }
 

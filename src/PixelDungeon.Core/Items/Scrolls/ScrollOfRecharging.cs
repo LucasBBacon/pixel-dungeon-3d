@@ -13,10 +13,9 @@ public class ScrollOfRecharging : Scroll
 
     protected override void DoRead()
     {
-        // TODO: count = curUser.belongings.charge(true), number of wands recharged
-        var count = 0;
+        var count = CurUser.Belongings.Charge(true);
         Charge(CurUser);
-        
+
         Sample.Play(Assets.SndRead);
         Invisibility.Dispel();
 
@@ -29,8 +28,8 @@ public class ScrollOfRecharging : Scroll
         {
             GLog.I("a surge of energy courses through your pack, but nothing happens");
         }
+
         SetKnown();
-        
         ReadAnimation();
     }
 

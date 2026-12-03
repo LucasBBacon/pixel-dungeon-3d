@@ -1,5 +1,6 @@
 using PixelDungeon.Core.Actors.Buffs;
 using PixelDungeon.Core.Actors.Hero;
+using PixelDungeon.Core.Items.Scrolls;
 using PixelDungeon.Core.Sprites;
 using PixelDungeon.Core.Utils;
 
@@ -49,8 +50,8 @@ public class Food : Item
 
                     break;
                 case HeroClass.Mage:
-                    // TODO: hero.belongings.charge(false) recharges every wand the Mage holds
-                    // TODO: ScrollOfRecharging.charge(hero) bursts energy particles over the hero
+                    hero.Belongings.Charge(false);
+                    ScrollOfRecharging.Charge(hero);
                     break;
                 case HeroClass.Rogue:
                 case HeroClass.Huntress:

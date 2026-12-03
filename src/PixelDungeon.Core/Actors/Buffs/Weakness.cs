@@ -13,17 +13,11 @@ public class Weakness : FlavorBuff
 
     public override bool AttachTo(Char target)
     {
-        if (base.AttachTo(target))
-        {
-            var hero = (Hero.Hero)target;
-            hero.Weakened = true;
-            // TODO: hero.belongings.discharge() drains one charge from wand held
-            return true;
-        }
-        else
-        {
-            return false;
-        }
+        if (!base.AttachTo(target)) return false;
+        var hero = (Hero.Hero)target;
+        hero.Weakened = true;
+        hero.Belongings.Discharge();
+        return true;
     }
 
     public override void Detach()

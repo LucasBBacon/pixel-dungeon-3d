@@ -4,6 +4,7 @@ using PixelDungeon.Core.Items;
 using PixelDungeon.Core.Items.Armor;
 using PixelDungeon.Core.Items.Potions;
 using PixelDungeon.Core.Items.Scrolls;
+using PixelDungeon.Core.Items.Wands;
 using PixelDungeon.Core.Items.Weapon.Melee;
 using PixelDungeon.Core.Levels;
 using PixelDungeon.Core.Sprites;
@@ -316,6 +317,56 @@ public class ScrollTests : DungeonFixture
 
         Assert.Contains(("a surge of energy courses through your pack, but nothing happens", LogKind.Info), View.Logs);
         Assert.Contains((0xFFFFFFAAu, 15), ((FakeCharView)hero.Sprite).BurstLog);
+        Assert.True(scroll.IsKnown());
+    }
+
+    [Fact]
+    public void Recharging_OneWand_LogsTheSingular()
+    {
+        var hero = PlaceReader(Room, 1);
+        var wand = new ProbeWand { CurCharges = 0 };
+        wand.Collect();
+        var scroll = Carried<ScrollOfRecharging>();
+        
+        scroll.Execute(hero);
+        
+        Assert.Equal(wand.MaxCharges, wand.CurCharges);
+        Assert.Contains(("a surge of energy courses through your pack, recharging your wand", LogKind.Info), View.Logs);
+        Assert.Contains((0xFFFFFFAAu, 15), ((FakeCharView)hero.Sprite).BurstLog);
+    }
+    
+    [Fact]
+    public void Recharging_TwoWands_LogsThePlural()
+    {
+        var hero = PlaceReader(Room, 1);
+        var first = new ProbeWand { CurCharges = 0 };
+        var second = new ProbeWand { CurCharges = 1 };
+        first.Collect();
+        second.Collect();
+        var scroll = Carried<ScrollOfRecharging>();
+
+        scroll.Execute(hero);
+
+        Assert.Equal((2, 2), (first.CurCharges, second.CurCharges));
+        Assert.Contains(("a surge of energy courses through your pack, recharging your wands", LogKind.Info), View.Logs);
+    }
+    
+    [Fact]
+    public void RemoveCurse_UncursesThePackAndTheEquipment_AndSaysSo()
+    {
+        var hero = PlaceReader(Room, 1);
+        var view = (FakeCharView)hero.Sprite;
+        var packed = new TestItem { Cursed = true };
+        packed.Collect();
+        hero.Belongings.Weapon = new Dagger { Cursed = true };
+        var scroll = Carried<ScrollOfRemoveCurse>();
+
+        scroll.Execute(hero);
+
+        Assert.False(packed.Cursed);
+        Assert.False(hero.Belongings.Weapon.Cursed);
+        Assert.Contains(("Your pack glows with a cleansing light, and a malevolent energy disperses.", LogKind.Positive), View.Logs);
+        Assert.Equal(2, view.BurstLog.Count(b => b == (0xFF440044u, 10))); // Uncurse ran twice and freed something both times
         Assert.True(scroll.IsKnown());
     }
 

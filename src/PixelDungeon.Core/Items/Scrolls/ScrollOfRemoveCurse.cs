@@ -6,7 +6,7 @@ namespace PixelDungeon.Core.Items.Scrolls;
 
 public class ScrollOfRemoveCurse : Scroll
 {
-    private const string TxtProceed = "Your pack glows with a cleasning light, and a malevolent light disperses.";
+    private const string TxtProceed = "Your pack glows with a cleansing light, and a malevolent energy disperses.";
     private const string TxtNotProceed = "Your pack glows with a cleansing light, but nothing happens.";
 
     public ScrollOfRemoveCurse()

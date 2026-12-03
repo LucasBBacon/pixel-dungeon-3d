@@ -4,6 +4,7 @@ using PixelDungeon.Core.Actors.Blobs;
 using PixelDungeon.Core.Actors.Buffs;
 using PixelDungeon.Core.Actors.Hero;
 using PixelDungeon.Core.Actors.Mobs;
+using PixelDungeon.Core.Items.Wands;
 using PixelDungeon.Core.Levels;
 using PixelDungeon.Core.Levels.Painters;
 using PixelDungeon.Core.Levels.Traps;
@@ -184,6 +185,24 @@ public class TrapTests : DungeonFixture
         Assert.Equal(new[] { C(3) - 1, C(3) + 1 }, View.Lightnings[1].Cells);
         Assert.Equal(2, View.Lightnings[0].Length);
         Assert.Equal(2, View.Sounds.Count(s => s.Id == Assets.SndLightning));
+    }
+    
+    [Fact]
+    public void LightningTrap_SurvivingHero_GainsOneCharge_ADeadOneDoesNot()
+    {
+        LoadLevel(Room);
+        var hero = PlaceHero(C(3));
+        hero.HP = hero.HT = 100;
+        var wand = new ProbeWand { CurCharges = 0 };
+        wand.Collect();
+
+        LightningTrap.Trigger(C(3), hero);
+        Assert.Equal(1, wand.CurCharges);
+
+        hero.HP = 1; // Random.Int(0, 0) = 0, so Max(1, 0) = 1 kills
+        LightningTrap.Trigger(C(3), hero);
+        Assert.False(hero.IsAlive());
+        Assert.Equal(1, wand.CurCharges);
     }
 
     [Fact]

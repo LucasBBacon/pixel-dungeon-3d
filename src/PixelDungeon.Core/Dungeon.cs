@@ -9,6 +9,7 @@ using PixelDungeon.Core.Items.Keys;
 using PixelDungeon.Core.Items.Potions;
 using PixelDungeon.Core.Items.Rings;
 using PixelDungeon.Core.Items.Scrolls;
+using PixelDungeon.Core.Items.Wands;
 using PixelDungeon.Core.Items.Weapon.Melee;
 using PixelDungeon.Core.Items.Weapon.Missiles;
 using PixelDungeon.Core.Levels;
@@ -57,7 +58,7 @@ public static class Dungeon
         Gold = 0;
         Challenges = 0;
         ResultDescription = null;
-        Chapters = new HashSet<int>();
+        Chapters = [];
         NightMode = false;
         Array.Fill(Visible, false);
         DroppedItems = new Dictionary<int, List<Item>>();
@@ -72,6 +73,7 @@ public static class Dungeon
         Scroll.InitLabels();
         Potion.InitColors();
         Ring.InitGems();
+        Wand.InitWoods();
         PotionOfStrength = 0;
         ScrollsOfUpgrade = 0;
         ScrollsOfEnchantment = 0;
@@ -96,8 +98,7 @@ public static class Dungeon
         Scroll.InitLabels();
         Potion.InitColors();
         Ring.InitGems();
-
-        // TODO: Wand.InitWoods(),
+        Wand.InitWoods();
 
         Statistics.Reset();
         // TODO: Journal.Reset()
