@@ -14,18 +14,18 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="612435e0-6997-40ad-a5c7-10f01a6e1401" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/ProbeWand.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/Wand.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/Wands/WandTests.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfAmok.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfFirebolt.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfMagicMissile.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfPoison.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfSlowness.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfTeleportation.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/Wands/BoltWandTests.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.PixelDungeon/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.PixelDungeon/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/PixelDungeon.sln.DotSettings.user" beforeDir="false" afterPath="$PROJECT_DIR$/PixelDungeon.sln.DotSettings.user" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/Actors/Buffs/Weakness.cs" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Actors/Buffs/Weakness.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/Actors/Hero/Belongings.cs" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Actors/Hero/Belongings.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/Dungeon.cs" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Dungeon.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Food/Food.cs" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Food/Food.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Scrolls/ScrollOfRecharging.cs" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Scrolls/ScrollOfRecharging.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Scrolls/ScrollOfRemoveCurse.cs" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Scrolls/ScrollOfRemoveCurse.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/Levels/Traps/LightningTrap.cs" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Levels/Traps/LightningTrap.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Item.cs" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Item.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/Wand.cs" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/Wand.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfBlink.cs" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfBlink.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/bin/Debug/net8.0/PixelDungeon.Core.dll" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/bin/Debug/net8.0/PixelDungeon.Core.dll" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/bin/Debug/net8.0/PixelDungeon.Core.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/bin/Debug/net8.0/PixelDungeon.Core.pdb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/obj/Debug/net8.0/PixelDungeon.Core.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/obj/Debug/net8.0/PixelDungeon.Core.AssemblyInfo.cs" afterDir="false" />
@@ -35,11 +35,6 @@
       <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/obj/Debug/net8.0/PixelDungeon.Core.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/obj/Debug/net8.0/PixelDungeon.Core.pdb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/obj/Debug/net8.0/ref/PixelDungeon.Core.dll" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/obj/Debug/net8.0/ref/PixelDungeon.Core.dll" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/obj/Debug/net8.0/refint/PixelDungeon.Core.dll" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/obj/Debug/net8.0/refint/PixelDungeon.Core.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/obj/rider.project.model.nuget.info" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/obj/rider.project.model.nuget.info" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Actors/Buffs/ConfusionAndWeaknessTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Actors/Buffs/ConfusionAndWeaknessTests.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/FoodTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/FoodTests.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/ScrollTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/ScrollTests.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Levels/Traps/TrapTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Levels/Traps/TrapTests.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/bin/Debug/net8.0/PixelDungeon.Core.Tests.dll" beforeDir="false" afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/bin/Debug/net8.0/PixelDungeon.Core.Tests.dll" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/bin/Debug/net8.0/PixelDungeon.Core.Tests.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/bin/Debug/net8.0/PixelDungeon.Core.Tests.pdb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/bin/Debug/net8.0/PixelDungeon.Core.dll" beforeDir="false" afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/bin/Debug/net8.0/PixelDungeon.Core.dll" afterDir="false" />
@@ -52,7 +47,6 @@
       <change beforePath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/obj/Debug/net8.0/PixelDungeon.Core.Tests.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/obj/Debug/net8.0/PixelDungeon.Core.Tests.pdb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/obj/Debug/net8.0/ref/PixelDungeon.Core.Tests.dll" beforeDir="false" afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/obj/Debug/net8.0/ref/PixelDungeon.Core.Tests.dll" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/obj/Debug/net8.0/refint/PixelDungeon.Core.Tests.dll" beforeDir="false" afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/obj/Debug/net8.0/refint/PixelDungeon.Core.Tests.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/obj/rider.project.model.nuget.info" beforeDir="false" afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/obj/rider.project.model.nuget.info" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -88,9 +82,6 @@
 }</component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$USER_HOME$/AppData/Local/Temp/SourceGeneratedDocuments/27037ABE9AD0EAA7E682BF6E/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/PixelDungeon.Client.GameScene_ScriptMethods.generated.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/d2f8e0d1f8ea4cc696667f64359e4675c90750/64/29ee74db/Object.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/5e14a4e27990972fa4ae94975603bd298aaf328ee083c03b10569ee4724d57/TestInvoker.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/ad8b2779652854276d03ec153d51377686c7193799d1688e119272770d0cf/EqualityAsserts.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/scripts/BlobView.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/scripts/CameraRig.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/scripts/CellSelector.cs" root0="FORCE_HIGHLIGHTING" />
@@ -146,6 +137,7 @@
     <setting file="file://$PROJECT_DIR$/src/PixelDungeon.Core/Items/Scrolls/ScrollOfPsionicBlast.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/src/PixelDungeon.Core/Items/Scrolls/ScrollOfTerror.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfBlink.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfMagicMissile.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/src/PixelDungeon.Core/Levels/Features/Chasm.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/src/PixelDungeon.Core/Levels/Features/Door.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/src/PixelDungeon.Core/Levels/Features/HighGrass.cs" root0="FORCE_HIGHLIGHTING" />
@@ -243,6 +235,7 @@
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/Rings/RingEffectTests.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/Rings/RingTests.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/ScrollTests.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/Wands/BoltWandTests.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/Wands/WandTests.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Levels/Features/FeatureTests.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Levels/LevelMapTests.cs" root0="FORCE_HIGHLIGHTING" />
@@ -279,7 +272,6 @@
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/View/FakeHeapView.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/View/RecordingGameView.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/View/SeamTest.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/Lucas/Documents/Godot/projects/pixel-dungeon-3d/scripts/GameScene.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="JsbtTreeLayoutManager">
     <layout place="tools.popupGrunt">
@@ -289,61 +281,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="5.018836173659897E-9" />
-      <entry key="MS500" value="0.02188370456713393" />
-      <entry key="S2" value="0.3951364437973181" />
-      <entry key="S5" value="0.873057191627267" />
-      <entry key="S10" value="1.5287606852619753" />
-      <entry key="S30" value="4.253403330772088" />
-      <entry key="S60" value="9.203658030108851" />
-      <entry key="M2" value="21.15426734417021" />
-      <entry key="M5" value="47.41754829125474" />
-      <entry key="M10" value="68.50305487998759" />
-      <entry key="M15" value="82.45069945410364" />
-      <entry key="M30" value="116.80211122923609" />
-      <entry key="H1" value="181.24562762040293" />
-      <entry key="H2" value="283.4408586652169" />
-      <entry key="H4" value="423.18105733115686" />
-      <entry key="D1" value="1684.0929929765184" />
-      <entry key="W1" value="11331.034405431867" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="3.976999422283273E-124" />
+      <entry key="S2" value="2.1853298442871184E-31" />
+      <entry key="S5" value="8.197819963106709E-13" />
+      <entry key="S10" value="1.3329517439964849E-6" />
+      <entry key="S30" value="0.027911586926231833" />
+      <entry key="S60" value="0.5738744994182183" />
+      <entry key="M2" value="3.6243964230099817" />
+      <entry key="M5" value="18.428392806842087" />
+      <entry key="M10" value="47.841499135593374" />
+      <entry key="M15" value="76.2675249375426" />
+      <entry key="M30" value="148.72349866427808" />
+      <entry key="H1" value="251.30593801896313" />
+      <entry key="H2" value="395.5274442761349" />
+      <entry key="H4" value="593.1476727554541" />
+      <entry key="D1" value="1935.856670548405" />
+      <entry key="W1" value="11592.114469280938" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0000185271436217" />
-      <entry key="MS500" value="1.1131258107553474" />
-      <entry key="S2" value="1.5951351145827002" />
-      <entry key="S5" value="2.2770080236563155" />
-      <entry key="S10" value="3.658988654637934" />
-      <entry key="S30" value="7.584848896717334" />
-      <entry key="S60" value="11.124493467291666" />
-      <entry key="M2" value="15.966398587423877" />
-      <entry key="M5" value="24.91677246402691" />
-      <entry key="M10" value="33.2527158837486" />
-      <entry key="M15" value="39.89116600505138" />
-      <entry key="M30" value="57.384445094110646" />
-      <entry key="H1" value="84.75392205574924" />
-      <entry key="H2" value="120.84902720150029" />
-      <entry key="H4" value="169.98360270190372" />
-      <entry key="D1" value="655.0572927586202" />
-      <entry key="W1" value="4126.211383502906" />
+      <entry key="MS100" value="1.0000799800661535" />
+      <entry key="MS500" value="1.1515641023827172" />
+      <entry key="S2" value="1.6239489927316422" />
+      <entry key="S5" value="1.8280558604603345" />
+      <entry key="S10" value="1.9099757523407774" />
+      <entry key="S30" value="1.9782308869662786" />
+      <entry key="S60" value="2.42291717073655" />
+      <entry key="M2" value="5.277682476399691" />
+      <entry key="M5" value="17.8004479263766" />
+      <entry key="M10" value="41.70978284038066" />
+      <entry key="M15" value="63.4181303502759" />
+      <entry key="M30" value="111.17687297572121" />
+      <entry key="H1" value="167.8490500148517" />
+      <entry key="H2" value="235.83674982839273" />
+      <entry key="H4" value="318.1755934466704" />
+      <entry key="D1" value="842.7292537943731" />
+      <entry key="W1" value="4322.4110976537" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="3.0329720773252546E-5" />
-      <entry key="MS500" value="0.16286970162602601" />
-      <entry key="S2" value="1.3305716061400712" />
-      <entry key="S5" value="2.7066242713383293" />
-      <entry key="S10" value="4.807984799304963" />
-      <entry key="S30" value="11.551216352894132" />
-      <entry key="S60" value="20.104659405102126" />
-      <entry key="M2" value="36.94911420819429" />
-      <entry key="M5" value="72.22063049349595" />
-      <entry key="M10" value="101.67889980593752" />
-      <entry key="M15" value="122.28057482802649" />
-      <entry key="M30" value="174.1431600542503" />
-      <entry key="H1" value="265.9673361518429" />
-      <entry key="H2" value="404.2662866435645" />
-      <entry key="H4" value="593.1476372224031" />
-      <entry key="D1" value="2339.138904865012" />
-      <entry key="W1" value="15457.236125469113" />
+      <entry key="MS100" value="1.1310889517693933E-4" />
+      <entry key="MS500" value="0.16634322134638713" />
+      <entry key="S2" value="0.8847688006272251" />
+      <entry key="S5" value="1.4080850057629106" />
+      <entry key="S10" value="1.670942001205421" />
+      <entry key="S30" value="1.9181513309134095" />
+      <entry key="S60" value="2.940901844398289" />
+      <entry key="M2" value="8.843371955992609" />
+      <entry key="M5" value="36.15413195943986" />
+      <entry key="M10" value="89.46648769023119" />
+      <entry key="M15" value="139.60097695438353" />
+      <entry key="M30" value="259.8269270461688" />
+      <entry key="H1" value="419.0990507676384" />
+      <entry key="H2" value="631.323849720179" />
+      <entry key="H4" value="911.295076162036" />
+      <entry key="D1" value="2778.5721115092106" />
+      <entry key="W1" value="15914.515528344487" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -523,15 +515,8 @@
       <workItem from="1796212320260" duration="109000" />
       <workItem from="1796212510066" duration="5000" />
       <workItem from="1796215256372" duration="5615000" />
-      <workItem from="1796256227118" duration="9428000" />
-    </task>
-    <task id="LOCAL-00055" summary="test: turn costs of item actions, and a lettered marker in MobAiTests&#10;F: MobAiTests' bare &quot;DEFERRED(sp3): armour/Barkskin&quot; comment violates the lettered-marker rule and was invisible to the marker audit (which scans only src/ and scripts/). Split it into &quot;TODO: armour, TODO: Barkskin&quot;, matching where each actually lands.&#10;G: adds six turn-cost assertions the design spec's &quot;## Tests&quot; section calls for but nothing checked: a drop spends TIME_TO_DROP, a completed throw spends TIME_TO_THROW, a cancelled throw spends nothing, an adjacent chest spends TIME_TO_UNLOCK before OnOperateComplete, drinking the dew vial spends 1, and a pick-up spends 1. Each is a small sibling Fact next to the behaviour test it pins, using a shared SpyHero (moved from HeroTests into DungeonFixture so ItemActionTests, HeroItemTests and DewTests can all read Cooldown()).&#10;The drop and throw assertions were proven to bite: temporarily changing TIME_TO_DROP to 0.75f failed ExecuteDrop_SpendsTimeToDrop (expected 0.5, got 0.75), and TIME_TO_THROW to 1.5f failed Throw_Completed_SpendsTimeToThrow (expected 1, got 1.5), both constants were then reverted.">
-      <option name="closed" value="true" />
-      <created>1792438696351</created>
-      <option name="number" value="00055" />
-      <option name="presentableId" value="LOCAL-00055" />
-      <option name="project" value="LOCAL" />
-      <updated>1792438696352</updated>
+      <workItem from="1796256227118" duration="14705000" />
+      <workItem from="1796394101538" duration="2296000" />
     </task>
     <task id="LOCAL-00056" summary="feat(core): buff icons and the armour-tier seam member&#10;BuffIndicator carries every constant from the Java. Buff.Icon() returns NONE unless a buff overrides it, and Amok, Terror, Cripple and Bleeding now do. ICharView gains UpdateArmor(int tier) for Armor's equip hooks: the null view ignores it, the test fake records each tier, and the Godot CharView stubs it until later.">
       <option name="closed" value="true" />
@@ -917,7 +902,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796175273044</updated>
     </task>
-    <option name="localTasksCounter" value="104" />
+    <task id="LOCAL-00104" summary="feat(wands): the wand base, charging, zapping, and charge and discharge">
+      <option name="closed" value="true" />
+      <created>1796314994476</created>
+      <option name="number" value="00104" />
+      <option name="presentableId" value="LOCAL-00104" />
+      <option name="project" value="LOCAL" />
+      <updated>1796314994476</updated>
+    </task>
+    <option name="localTasksCounter" value="105" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -938,7 +931,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="feat(view): give any registered item, and set hunger and strength&#10;give now names any class in the Generator's registry, case-insensitive (tomahawk included), and takes a stack size, a curse flag and a signed level that upgrades or degrades the item and identifies it. hunger sets the Hunger buff's level through Satisfy, and str sets the hero's strength; with no argument, each prints the current value. Generator.RegisteredTypes becomes public so the view can read the registry.&#10;&#10;tests: integration tests for equipment and hunger, a resting Rogue goes hungry after 300 turns and starves after 420, and a starving hero dies of hunger without regenerating.&#10;&#10;stack status floaters, and hide the item window before its action CharView kept one status label, so a status shown in the same frame as a damage number (a curare dart's &quot;paralysed&quot;) was overwritten before it drew. Each ShowStatus now spawns its own rising, fading label, stacked above any still alive, as FloatingText does. WndItem ran the item's action before hiding itself, so an action that opens a window (a missile's equip confirmation) collided with the still exclusive item window. It now hides first, as the Java does." />
     <MESSAGE value="feat(core): seam members for sprite states, reading, gases, flash and splash&#10;ICharView gains Read, Add(CharState), Remove(CharState) and FadeIn; IGameView gains SelectItem, AddBlob, Flash and Splash, with GameScene statics for each, and GameScene.Add(Blob) schedules the gas before the view draws it. EffectKind gains Discover and WindowRequest gains IgnoresBack." />
     <MESSAGE value="feat(core): ItemStatusHandler assigns and remembers labels and images&#10;One Random.Int draw per class in table order picks a label and the image at the same index. Knowing all but one class knows the last, and the tables save and restore per class, rolling any class missing from the save. Known() and Unknown() return table-ordered lists." />
     <MESSAGE value="feat(core): the gas Blob base, toxic gas and paralytic gas&#10;Blob spreads each turn by averaging open cells with their open neighbours, seeds and clears cells, finds or creates a level's gas by class, and bundles the trimmed cells. Toxic gas damages by HT and depth, can kill with the gas cause, and cancels against paralytic gas exactly as the Java does. paralytic gas prolongs Paralysis." />
@@ -963,7 +955,8 @@
     <MESSAGE value="feat(seam): magic missiles, death ray, ripples and slides" />
     <MESSAGE value="feat(rings): the ring base, gem identification, two ring slots and the twelve rings" />
     <MESSAGE value="feat(rings): accuracy, evasion, haste, thorns, shadows, detection, satiety, mending, herbalism and elements take effect" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat(rings): accuracy, evasion, haste, thorns, shadows, detection, satiety, mending, herbalism and elements take effect" />
+    <MESSAGE value="feat(wands): the wand base, charging, zapping, and charge and discharge" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat(wands): the wand base, charging, zapping, and charge and discharge" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

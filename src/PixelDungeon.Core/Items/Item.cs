@@ -36,7 +36,7 @@ public class Item : IBundlable
 
     // name, image and quantity fields behind same-named methods in java
     // fields here take the value suffix
-    protected internal string NameValue = "smth";
+    public string NameValue = "smth";
     protected internal int ImageValue = 0;
 
     public bool Stackable = false;

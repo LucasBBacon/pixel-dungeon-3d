@@ -316,7 +316,7 @@ public abstract class Wand : KindOfWeapon
         CurCharges = Math.Min(CurCharges, MaxCharges);
     }
 
-    private int InitialCharges() => 2;
+    protected virtual int InitialCharges() => 2;
 
     public override int Min()
     {
@@ -413,6 +413,8 @@ public abstract class Wand : KindOfWeapon
             }
 
             var curWand = (Wand)CurItem;
+            
+            curWand.SetKnown();
 
             var cell = Ballistica.Cast(CurUser.Pos, target.Value, true, curWand.HitChars);
             CurUser.Sprite.Zap(cell);
