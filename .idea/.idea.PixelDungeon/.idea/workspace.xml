@@ -14,18 +14,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="612435e0-6997-40ad-a5c7-10f01a6e1401" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfAmok.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfFirebolt.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfMagicMissile.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfPoison.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfSlowness.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfTeleportation.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/Wands/BoltWandTests.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfAvalanche.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfDisintegration.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfLightning.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/Wands/AreaWandTests.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.PixelDungeon/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.PixelDungeon/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/PixelDungeon.sln.DotSettings.user" beforeDir="false" afterPath="$PROJECT_DIR$/PixelDungeon.sln.DotSettings.user" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Item.cs" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Item.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/Wand.cs" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/Wand.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfBlink.cs" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfBlink.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/bin/Debug/net8.0/PixelDungeon.Core.dll" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/bin/Debug/net8.0/PixelDungeon.Core.dll" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/bin/Debug/net8.0/PixelDungeon.Core.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/bin/Debug/net8.0/PixelDungeon.Core.pdb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/obj/Debug/net8.0/PixelDungeon.Core.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/obj/Debug/net8.0/PixelDungeon.Core.AssemblyInfo.cs" afterDir="false" />
@@ -235,6 +228,7 @@
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/Rings/RingEffectTests.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/Rings/RingTests.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/ScrollTests.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/Wands/AreaWandTests.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/Wands/BoltWandTests.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/Wands/WandTests.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Levels/Features/FeatureTests.cs" root0="FORCE_HIGHLIGHTING" />
@@ -281,61 +275,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="3.976999422283273E-124" />
-      <entry key="S2" value="2.1853298442871184E-31" />
-      <entry key="S5" value="8.197819963106709E-13" />
-      <entry key="S10" value="1.3329517439964849E-6" />
-      <entry key="S30" value="0.027911586926231833" />
-      <entry key="S60" value="0.5738744994182183" />
-      <entry key="M2" value="3.6243964230099817" />
-      <entry key="M5" value="18.428392806842087" />
-      <entry key="M10" value="47.841499135593374" />
-      <entry key="M15" value="76.2675249375426" />
-      <entry key="M30" value="148.72349866427808" />
-      <entry key="H1" value="251.30593801896313" />
-      <entry key="H2" value="395.5274442761349" />
-      <entry key="H4" value="593.1476727554541" />
-      <entry key="D1" value="1935.856670548405" />
-      <entry key="W1" value="11592.114469280938" />
+      <entry key="MS100" value="1.00000000000002" />
+      <entry key="MS500" value="1.0018198055541" />
+      <entry key="S2" value="1.2092192751289075" />
+      <entry key="S5" value="1.7009871039156508" />
+      <entry key="S10" value="2.522051764903434" />
+      <entry key="S30" value="4.80736544809616" />
+      <entry key="S60" value="7.568900323859963" />
+      <entry key="M2" value="13.739681207251506" />
+      <entry key="M5" value="33.17910141182152" />
+      <entry key="M10" value="54.21379874296494" />
+      <entry key="M15" value="68.37559902849837" />
+      <entry key="M30" value="96.6480618488053" />
+      <entry key="H1" value="126.77153362440511" />
+      <entry key="H2" value="170.52262205446883" />
+      <entry key="H4" value="255.69062386478492" />
+      <entry key="D1" value="1447.6050467904465" />
+      <entry key="W1" value="11067.549855208425" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0000799800661535" />
-      <entry key="MS500" value="1.1515641023827172" />
-      <entry key="S2" value="1.6239489927316422" />
-      <entry key="S5" value="1.8280558604603345" />
-      <entry key="S10" value="1.9099757523407774" />
-      <entry key="S30" value="1.9782308869662786" />
-      <entry key="S60" value="2.42291717073655" />
-      <entry key="M2" value="5.277682476399691" />
-      <entry key="M5" value="17.8004479263766" />
-      <entry key="M10" value="41.70978284038066" />
-      <entry key="M15" value="63.4181303502759" />
-      <entry key="M30" value="111.17687297572121" />
-      <entry key="H1" value="167.8490500148517" />
-      <entry key="H2" value="235.83674982839273" />
-      <entry key="H4" value="318.1755934466704" />
-      <entry key="D1" value="842.7292537943731" />
-      <entry key="W1" value="4322.4110976537" />
+      <entry key="MS100" value="1.3260676177387555E-6" />
+      <entry key="MS500" value="0.08868272738407948" />
+      <entry key="S2" value="0.8971234935011652" />
+      <entry key="S5" value="1.6893747987118246" />
+      <entry key="S10" value="2.688591404134685" />
+      <entry key="S30" value="5.462542808872653" />
+      <entry key="S60" value="10.124189608789964" />
+      <entry key="M2" value="19.47986332550962" />
+      <entry key="M5" value="44.813445237579714" />
+      <entry key="M10" value="70.79553677283037" />
+      <entry key="M15" value="85.71269998875789" />
+      <entry key="M30" value="108.68038617453747" />
+      <entry key="H1" value="127.83213067282539" />
+      <entry key="H2" value="152.16695423895322" />
+      <entry key="H4" value="197.51400293342095" />
+      <entry key="D1" value="727.9771007787475" />
+      <entry key="W1" value="4256.33528064861" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.1310889517693933E-4" />
-      <entry key="MS500" value="0.16634322134638713" />
-      <entry key="S2" value="0.8847688006272251" />
-      <entry key="S5" value="1.4080850057629106" />
-      <entry key="S10" value="1.670942001205421" />
-      <entry key="S30" value="1.9181513309134095" />
-      <entry key="S60" value="2.940901844398289" />
-      <entry key="M2" value="8.843371955992609" />
-      <entry key="M5" value="36.15413195943986" />
-      <entry key="M10" value="89.46648769023119" />
-      <entry key="M15" value="139.60097695438353" />
-      <entry key="M30" value="259.8269270461688" />
-      <entry key="H1" value="419.0990507676384" />
-      <entry key="H2" value="631.323849720179" />
-      <entry key="H4" value="911.295076162036" />
-      <entry key="D1" value="2778.5721115092106" />
-      <entry key="W1" value="15914.515528344487" />
+      <entry key="MS100" value="0.08133387222138534" />
+      <entry key="MS500" value="0.6376035595957079" />
+      <entry key="S2" value="1.7643269643279589" />
+      <entry key="S5" value="3.1417334074855097" />
+      <entry key="S10" value="5.006982059475138" />
+      <entry key="S30" value="10.122060535540331" />
+      <entry key="S60" value="17.546894820133907" />
+      <entry key="M2" value="33.06698076360649" />
+      <entry key="M5" value="77.84486258125781" />
+      <entry key="M10" value="124.89237391742493" />
+      <entry key="M15" value="153.99378756391368" />
+      <entry key="M30" value="205.268118322091" />
+      <entry key="H1" value="254.56784623280893" />
+      <entry key="H2" value="322.6679648479781" />
+      <entry key="H4" value="453.1902185885421" />
+      <entry key="D1" value="2175.5712576342717" />
+      <entry key="W1" value="15323.875398971848" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -516,15 +510,8 @@
       <workItem from="1796212510066" duration="5000" />
       <workItem from="1796215256372" duration="5615000" />
       <workItem from="1796256227118" duration="14705000" />
-      <workItem from="1796394101538" duration="2296000" />
-    </task>
-    <task id="LOCAL-00056" summary="feat(core): buff icons and the armour-tier seam member&#10;BuffIndicator carries every constant from the Java. Buff.Icon() returns NONE unless a buff overrides it, and Amok, Terror, Cripple and Bleeding now do. ICharView gains UpdateArmor(int tier) for Armor's equip hooks: the null view ignores it, the test fake records each tier, and the Godot CharView stubs it until later.">
-      <option name="closed" value="true" />
-      <created>1792442659916</created>
-      <option name="number" value="00056" />
-      <option name="presentableId" value="LOCAL-00056" />
-      <option name="project" value="LOCAL" />
-      <updated>1792442659916</updated>
+      <workItem from="1796394101538" duration="2965000" />
+      <workItem from="1796432246703" duration="5815000" />
     </task>
     <task id="LOCAL-00057" summary="feat(buffs): Poison, Paralysis, Slow and Roots&#10;The four afflictions port whole. Poison deals (int)(left / 3) + 1 a turn and records its death cause. Paralysis and Roots set and clear their Char flags, and Roots will not take hold of a flyer. Slow halves Char.Spend's time scale, so every action takes twice as long. Ring of Elements and the Frost check stay TODO.">
       <option name="closed" value="true" />
@@ -910,7 +897,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796314994476</updated>
     </task>
-    <option name="localTasksCounter" value="105" />
+    <task id="LOCAL-00105" summary="feat(wands): magic missile, firebolt, poison, slowness, amok, teleportation and blink">
+      <option name="closed" value="true" />
+      <created>1796396736070</created>
+      <option name="number" value="00105" />
+      <option name="presentableId" value="LOCAL-00105" />
+      <option name="project" value="LOCAL" />
+      <updated>1796396736070</updated>
+    </task>
+    <option name="localTasksCounter" value="106" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -931,7 +926,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="feat(core): seam members for sprite states, reading, gases, flash and splash&#10;ICharView gains Read, Add(CharState), Remove(CharState) and FadeIn; IGameView gains SelectItem, AddBlob, Flash and Splash, with GameScene statics for each, and GameScene.Add(Blob) schedules the gas before the view draws it. EffectKind gains Discover and WindowRequest gains IgnoresBack." />
     <MESSAGE value="feat(core): ItemStatusHandler assigns and remembers labels and images&#10;One Random.Int draw per class in table order picks a label and the image at the same index. Knowing all but one class knows the last, and the tables save and restore per class, rolling any class missing from the save. Known() and Unknown() return table-ordered lists." />
     <MESSAGE value="feat(core): the gas Blob base, toxic gas and paralytic gas&#10;Blob spreads each turn by averaging open cells with their open neighbours, seeds and clears cells, finds or creates a level's gas by class, and bundles the trimmed cells. Toxic gas damages by HT and depth, can kill with the gas cause, and cancels against paralytic gas exactly as the Java does. paralytic gas prolongs Paralysis." />
     <MESSAGE value="feat(core): invisibility, levitation, mind vision, gas immunity, rage, blindness&#10;Invisibility counts on Char.Invisible, which mobs already check, and an attack dispels it while enemies are in view. Levitation flies, frees a rooted char and presses its cell when it ends. Mind Vision and Blindness reshape the field of view, Rage paths through cells to avoid, and gas immunity shields the hero from paralysis and toxic gas. Char shows the new texts and sprite states, and the hero warns when blinded." />
@@ -956,7 +950,8 @@
     <MESSAGE value="feat(rings): the ring base, gem identification, two ring slots and the twelve rings" />
     <MESSAGE value="feat(rings): accuracy, evasion, haste, thorns, shadows, detection, satiety, mending, herbalism and elements take effect" />
     <MESSAGE value="feat(wands): the wand base, charging, zapping, and charge and discharge" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat(wands): the wand base, charging, zapping, and charge and discharge" />
+    <MESSAGE value="feat(wands): magic missile, firebolt, poison, slowness, amok, teleportation and blink" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat(wands): magic missile, firebolt, poison, slowness, amok, teleportation and blink" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
