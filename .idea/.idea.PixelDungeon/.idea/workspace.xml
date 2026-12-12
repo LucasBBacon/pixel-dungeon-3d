@@ -14,6 +14,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="612435e0-6997-40ad-a5c7-10f01a6e1401" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Actors/Blobs/Regrowth.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfFlock.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfRegrowth.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.PixelDungeon/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.PixelDungeon/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/Wands/AreaWandTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/Wands/AreaWandTests.cs" afterDir="false" />
     </list>
@@ -104,6 +107,7 @@
     <setting file="file://$PROJECT_DIR$/src/PixelDungeon.Core/Items/Scrolls/ScrollOfTerror.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfBlink.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfMagicMissile.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfRegrowth.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/src/PixelDungeon.Core/Levels/Features/Chasm.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/src/PixelDungeon.Core/Levels/Features/Door.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/src/PixelDungeon.Core/Levels/Features/HighGrass.cs" root0="FORCE_HIGHLIGHTING" />
@@ -248,61 +252,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.2253126202390778" />
-      <entry key="MS500" value="1.7638444305292018" />
-      <entry key="S2" value="2.5208229078373536" />
-      <entry key="S5" value="3.829056853129877" />
-      <entry key="S10" value="5.377623512901848" />
-      <entry key="S30" value="11.41200922567276" />
-      <entry key="S60" value="18.580969834417388" />
-      <entry key="M2" value="38.69063562526905" />
-      <entry key="M5" value="110.80521630972552" />
-      <entry key="M10" value="186.17637805553125" />
-      <entry key="M15" value="229.58780657928048" />
-      <entry key="M30" value="297.12948031602446" />
-      <entry key="H1" value="353.68340908973295" />
-      <entry key="H2" value="412.90620347939046" />
-      <entry key="H4" value="506.22141576909235" />
-      <entry key="D1" value="1703.0800162012272" />
-      <entry key="W1" value="11322.999302113514" />
+      <entry key="MS100" value="0.0042452778171083415" />
+      <entry key="MS500" value="1.200104858930411" />
+      <entry key="S2" value="5.37155466698359" />
+      <entry key="S5" value="7.975839145824013" />
+      <entry key="S10" value="9.63719742896822" />
+      <entry key="S30" value="14.939312827200661" />
+      <entry key="S60" value="21.68489388259533" />
+      <entry key="M2" value="35.826195882928715" />
+      <entry key="M5" value="73.89764113516928" />
+      <entry key="M10" value="117.31427796341131" />
+      <entry key="M15" value="149.00644917010285" />
+      <entry key="M30" value="206.75150814108503" />
+      <entry key="H1" value="255.10518175289278" />
+      <entry key="H2" value="287.4756410621736" />
+      <entry key="H4" value="314.4795976107942" />
+      <entry key="D1" value="1182.3979996435626" />
+      <entry key="W1" value="10594.82318169673" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="3.7795182939054906E-25" />
-      <entry key="MS500" value="1.3135875849843158E-5" />
-      <entry key="S2" value="0.08943971454752347" />
-      <entry key="S5" value="0.881604935559798" />
-      <entry key="S10" value="2.2300510519320973" />
-      <entry key="S30" value="5.516895523036237" />
-      <entry key="S60" value="8.248197769179725" />
-      <entry key="M2" value="11.831260564346556" />
-      <entry key="M5" value="28.704696163216237" />
-      <entry key="M10" value="59.644679231203376" />
-      <entry key="M15" value="82.5583852100005" />
-      <entry key="M30" value="121.521110941175" />
-      <entry key="H1" value="154.03460166822862" />
-      <entry key="H2" value="186.73116692609153" />
-      <entry key="H4" value="236.59576378847893" />
-      <entry key="D1" value="770.486294683008" />
-      <entry key="W1" value="4299.689514761194" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.000000000000001" />
+      <entry key="S2" value="1.000180578309278" />
+      <entry key="S5" value="1.0472859235989294" />
+      <entry key="S10" value="1.512232794904552" />
+      <entry key="S30" value="4.534886775577884" />
+      <entry key="S60" value="8.220170530784785" />
+      <entry key="M2" value="16.134866953273395" />
+      <entry key="M5" value="37.04405789252994" />
+      <entry key="M10" value="63.32323137010851" />
+      <entry key="M15" value="84.63320181308873" />
+      <entry key="M30" value="125.88585993840374" />
+      <entry key="H1" value="161.49071031719393" />
+      <entry key="H2" value="185.5097399985126" />
+      <entry key="H4" value="203.3449112265153" />
+      <entry key="D1" value="600.9231054932296" />
+      <entry key="W1" value="4113.815466876777" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.0947404355047687" />
-      <entry key="MS500" value="1.7131154713186367" />
-      <entry key="S2" value="2.46283461953776" />
-      <entry key="S5" value="4.467455389451184" />
-      <entry key="S10" value="7.337643159815262" />
-      <entry key="S30" value="16.682173853982242" />
-      <entry key="S60" value="26.633927724175663" />
-      <entry key="M2" value="50.38062892949292" />
-      <entry key="M5" value="139.3901667903561" />
-      <entry key="M10" value="245.70747424944543" />
-      <entry key="M15" value="312.0443769433904" />
-      <entry key="M30" value="418.57741568682593" />
-      <entry key="H1" value="507.6719737260829" />
-      <entry key="H2" value="599.609464912052" />
-      <entry key="H4" value="742.79930920459" />
-      <entry key="D1" value="2473.554813532518" />
-      <entry key="W1" value="15622.678991991204" />
+      <entry key="MS100" value="0.03349277667462989" />
+      <entry key="MS500" value="1.6708944922183262" />
+      <entry key="S2" value="6.123076645172353" />
+      <entry key="S5" value="8.85464769331507" />
+      <entry key="S10" value="10.999992080350875" />
+      <entry key="S30" value="19.316755262611924" />
+      <entry key="S60" value="29.757541620836758" />
+      <entry key="M2" value="51.809864595614975" />
+      <entry key="M5" value="110.7965428233218" />
+      <entry key="M10" value="180.5099907968321" />
+      <entry key="M15" value="233.5248267724377" />
+      <entry key="M30" value="332.5513165846309" />
+      <entry key="H1" value="416.5406058839359" />
+      <entry key="H2" value="472.9536221174618" />
+      <entry key="H4" value="517.8071426075795" />
+      <entry key="D1" value="1783.3122777882434" />
+      <entry key="W1" value="14708.62930150693" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -486,15 +490,7 @@
       <workItem from="1796394101538" duration="2965000" />
       <workItem from="1796432246703" duration="6570000" />
       <workItem from="1796516651830" duration="43000" />
-      <workItem from="1797032798713" duration="739000" />
-    </task>
-    <task id="LOCAL-00059" summary="feat(buffs): hunger&#10;Hunger ports whole:&#10;- a 10-point step every 12 turns for a Rogue, and every 10 turns otherwise&#10;- &quot;You are hungry.&quot; on crossing 260, and &quot;You are starving!&quot; with an interrupt on reaching 360&#10;- a 30% chance of 1 damage per starving turn, unless a paralysed hero is at 1 HP &#10;- the hunger death cause&#10;&#10;Hero.Live() attaches it, each stair adds 36 unless the hero is starving, and IsStarving reads it. Heroes without Live() report not starving. The two Dungeon.Init actor counts grow by the new buff. Ring of Satiety and Shadows stay TODO.&#10;HungerTests.Act_WhileStarving_TakesOneDamageWhenTheRollIsUnderThreeTenths releases the hero with hero.Next() at the end of each loop iteration, per the controller's ruling: Hero.Act idles and stays Actor._current until Next() is called, as ActorTests.cs already documents, so the original loop only ever ran the first of its 30 iterations.">
-      <option name="closed" value="true" />
-      <created>1792599239829</created>
-      <option name="number" value="00059" />
-      <option name="presentableId" value="LOCAL-00059" />
-      <option name="project" value="LOCAL" />
-      <updated>1792599239829</updated>
+      <workItem from="1797032798713" duration="5014000" />
     </task>
     <task id="LOCAL-00060" summary="feat(items): equip and unequip weapons&#10;EquipableItem and KindOfWeapon port whole:&#10;&#10;- equipping a weapon spends 1 turn, and replacing one spends 2, because the old weapon's unequip and the new weapon's equip each SpendAndNext&#10;- a cursed weapon still equips, with a shadow burst, SND_CURSED and the wince warning, and then refuses to come off.&#10;- dropping or throwing a wielded weapon unequips it with a Spend and no Next, so the drop or throw ends the turn&#10;&#10;Belongings.Weapon is now a KindOfWeapon, and restoring or resurrecting activates it. Weapon starts as its fields, TODO: rest.">
       <option name="closed" value="true" />
@@ -880,7 +876,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797033267895</updated>
     </task>
-    <option name="localTasksCounter" value="108" />
+    <task id="LOCAL-00108" summary="fix(wands): disintegration and avalanche use the spec's colors">
+      <option name="closed" value="true" />
+      <created>1797033664110</created>
+      <option name="number" value="00108" />
+      <option name="presentableId" value="LOCAL-00108" />
+      <option name="project" value="LOCAL" />
+      <updated>1797033664110</updated>
+    </task>
+    <option name="localTasksCounter" value="109" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -901,7 +905,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="feat(core): invisibility, levitation, mind vision, gas immunity, rage, blindness&#10;Invisibility counts on Char.Invisible, which mobs already check, and an attack dispels it while enemies are in view. Levitation flies, frees a rooted char and presses its cell when it ends. Mind Vision and Blindness reshape the field of view, Rage paths through cells to avoid, and gas immunity shields the hero from paralysis and toxic gas. Char shows the new texts and sprite states, and the hero warns when blinded." />
     <MESSAGE value="feat(core): potions - the colour table, drinking, throwing and shattering&#10;Potion assigns each class a random colour through ItemStatusHandler, hides unknown potions behind their colour, asks before drinking a known harmful potion or throwing a known beneficial one, and applies, drops or shatters by where it lands. Ten potions work in full, Liquid Flame and Frost keep their fire and freezing. Dungeon.Init and Reset build the table, landed potions shatter, and a dying Swarm can drop Healing." />
     <MESSAGE value="feat(core): challenge, terror, lullaby, psionic blast and mirror image&#10;Challenge beckons every mob and enrages the visible ones; Terror frightens and Lullaby lulls the mobs in view, each naming a lone target; Psionic Blast flashes, blinds and hurts the mobs in view and blinds the reader; Mirror Image summons up to three images beside the reader and is learnt only when one appears." />
     <MESSAGE value="feat(core): reforge a Short Sword into another melee weapon's upgrade&#10;A Short Sword above level 0 offers REFORGE: it leaves the hand or pack, the player picks a melee weapon, and that weapon takes a safe upgrade for two turns while the sword is used up. Cancelling returns the sword to where it was." />
@@ -926,7 +929,8 @@
     <MESSAGE value="feat(wands): magic missile, firebolt, poison, slowness, amok, teleportation and blink" />
     <MESSAGE value="feat(wands): lightning, disintegration and avalanche" />
     <MESSAGE value="fix(solution): removed tracking from /bin/ and /obj/ directories for solution projects." />
-    <option name="LAST_COMMIT_MESSAGE" value="fix(solution): removed tracking from /bin/ and /obj/ directories for solution projects." />
+    <MESSAGE value="fix(wands): disintegration and avalanche use the spec's colors" />
+    <option name="LAST_COMMIT_MESSAGE" value="fix(wands): disintegration and avalanche use the spec's colors" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

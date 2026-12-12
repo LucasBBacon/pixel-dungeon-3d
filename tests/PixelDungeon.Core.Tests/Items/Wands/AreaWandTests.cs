@@ -1,4 +1,5 @@
 using System.Reflection;
+using PixelDungeon.Core.Actors;
 using PixelDungeon.Core.Actors.Blobs;
 using PixelDungeon.Core.Actors.Buffs;
 using PixelDungeon.Core.Actors.Hero;
@@ -16,11 +17,19 @@ namespace PixelDungeon.Core.Tests.Items.Wands;
 public class AreaWandTests : DungeonFixture
 {
     private static readonly string[] Corridor =
-    {
+    [
         "###############",
         "#.............#",
+        "###############"
+    ];
+
+    // The bolt flies on to the last open cell, so these walls stop it at C(8).
+    private static string[] Short(char end = '.') =>
+    [
         "###############",
-    };
+        "#......." + end + "#....#",
+        "###############"
+    ];
 
     private static int C(int x) => TestLevel.At(x, 1);
 
@@ -79,6 +88,10 @@ public class AreaWandTests : DungeonFixture
         "This wand emits a beam of destructive energy, which pierces all creatures in its way. The more targets it hits, the more damage it inflicts to each of them.")]
     [InlineData("WandOfAvalanche", "Wand of Avalanche",
         "When a discharge of this wand hits a wall (or any other solid obstacle) it causes an avalanche of stones, damaging and stunning all creatures in the affected area.")]
+    [InlineData("WandOfRegrowth", "Wand of Regrowth",
+        "\"When life ceases new life always begins to grow... The eternal cycle always remains!\"")]
+    [InlineData("WandOfFlock", "Wand of Flock",
+        "A flick of this wand summons a flock of magic sheep, creating temporary impenetrable obstacle.")]
     public void EveryAreaWand_NameAndDesc(string type, string name, string desc)
     {
         var wand = Make(type);
@@ -386,5 +399,185 @@ public class AreaWandTests : DungeonFixture
         Assert.Equal(TextUtils.Format(ResultDescriptions.Wand, "Wand of Avalanche", Dungeon.Depth),
             Dungeon.ResultDescription);
         Assert.True(View.Logged("You killed yourself with your own Wand of Avalanche..."));
+    }
+
+    // ---- Regrowth ----
+
+    private static void Act(Actor actor) =>
+        typeof(Actor)
+            .GetMethod("Act", BindingFlags.NonPublic | BindingFlags.Instance)
+            .Invoke(actor, null);
+
+    [Fact]
+    public void Regrowth_PathFloorBecomesGrass_AndTHeTargetSeedsTheBlob()
+    {
+        var hero = Place(Short());
+        var wand = Upgraded(new WandOfRegrowth(), 0);
+
+        Zap(wand, hero, C(8));
+
+        foreach (var x in new[] { 2, 3, 4, 5, 6, 7 })
+        {
+            Assert.Equal(Terrain.Grass, Dungeon.Level.Map[C(x)]);
+            Assert.Contains(C(x), View.UpdatedCells);
+        }
+
+        Assert.Equal(Terrain.Empty, Dungeon.Level.Map[C(8)]);
+        var blob = (Regrowth)Dungeon.Level.Blobs[typeof(Regrowth)];
+        Assert.Equal((0 + 2) * 20, blob.Cur[C(8)]);
+        Assert.Contains(View.AddedBlobs, b => b is Regrowth);
+    }
+
+    [Fact]
+    public void Regrowth_OnAWall_LogsNothingHappened()
+    {
+        var hero = Place(Short('~'));
+        var wand = Upgraded(new WandOfRegrowth(), 0);
+
+        Zap(wand, hero, C(8)); // water: not a cell regrowth takes
+
+        Assert.True(View.Logged("nothing happened"));
+        Assert.DoesNotContain(View.AddedBlobs, b => b is Regrowth);
+    }
+
+    [Fact]
+    public void RegrowthBlob_AlwaysGrowsHighGrass_EvenBelowTen()
+    {
+        Place();
+        GameScene.Add(Blob.Seed<Regrowth>(C(5), 6)); // 6 is not above 9, so the Java's c1 is GRASS
+
+        Act((Regrowth)Dungeon.Level.Blobs[typeof(Regrowth)]);
+
+        Assert.Equal(Terrain.HighGrass, Dungeon.Level.Map[C(5)]);
+        Assert.Equal(Terrain.HighGrass, Dungeon.Level.Map[C(4)]);
+    }
+
+    [Fact]
+    public void RegrowthBlob_RootsACharacterEachTurn()
+    {
+        Place();
+        var rat = AddRat(5);
+        GameScene.Add(Blob.Seed<Regrowth>(C(5), 30));
+
+        Act((Regrowth)Dungeon.Level.Blobs[typeof(Regrowth)]);
+
+        Assert.NotNull(rat.GetBuff<Roots>());
+        Assert.True(rat.Rooted);
+    }
+
+    [Fact]
+    public void Regrowth_Bundle_RoundTrips()
+    {
+        Place();
+        var blob = new Regrowth();
+        blob.Seed(C(3), 9);
+        var bundle = new Bundle();
+
+        bundle.Put("gas", blob);
+        var restored = (Regrowth)bundle.Get("gas");
+
+        Assert.Equal(9, restored.Cur[C(3)]);
+        Assert.Equal(9, restored.Volume);
+        Assert.Null(restored.TileDesc());
+    }
+
+    // ---- Flock ----
+
+    private static List<WandOfFlock.Sheep> Sheep() =>
+        Dungeon.Level.Mobs
+            .OfType<WandOfFlock.Sheep>()
+            .OrderBy(s => s.Pos)
+            .ToList();
+
+    [Fact]
+    public void Flock_PlacesPowerPlusTwoSheep_NearestFirst()
+    {
+        var hero = Place(Short());
+        var wand = Upgraded(new WandOfFlock(), 1); // n = 3, lifespan 4
+
+        Zap(wand, hero, C(8));
+
+        Assert.Equal(new[] { C(6), C(7), C(8) }, Sheep().Select(s => s.Pos).ToArray());
+        Assert.All(Sheep(), s => Assert.Equal(4f, s.Lifespan));
+        Assert.Equal(3, View.AddedMobs.Count(m => m is WandOfFlock.Sheep));
+        Assert.Contains((C(8), 0xFFEEEEEEu, 4), View.Splashes);
+        Assert.Contains((C(7), 0xFFEEEEEEu, 4), View.Splashes);
+    }
+
+    [Fact]
+    public void Flock_AtAMob_StartsOneRingOut()
+    {
+        var hero = Place();
+        var wand = Upgraded(new WandOfFlock(), 1); // n = 3
+        AddRat(2);
+
+        Zap(wand, hero, C(2)); // too close to step back, so the sheep start one cell out
+
+        Assert.Equal(new[] { C(3), C(4) }, Sheep().Select(s => s.Pos).ToArray());
+    }
+
+    [Fact]
+    public void Sheep_CannotBeHurt_AndFadesAfterItsLifespan()
+    {
+        var hero = Place(Short());
+        var wand = Upgraded(new WandOfFlock(), 0); // lifespan 3
+        Zap(wand, hero, C(8));
+        var sheep = Sheep()[0];
+        sheep.Sprite = new FakeCharView();
+
+        sheep.Damage(50, this);
+        Assert.Equal(1, sheep.HP);
+
+        Act(sheep);
+        Assert.InRange(CooldownOf(sheep), 3f, 5f);
+        Assert.Equal(1, sheep.HP);
+
+        Act(sheep);
+
+        Assert.Equal(0, sheep.HP);
+        Assert.DoesNotContain(sheep, Dungeon.Level.Mobs);
+        Assert.True(((FakeCharView)sheep.Sprite).Died);
+    }
+
+    [Fact]
+    public void Sheep_Interact_Baas()
+    {
+        Place();
+        var sheep = new WandOfFlock.Sheep();
+
+        sheep.Interact();
+
+        Assert.Contains(["Baa!", "Baa?", "Baa.", "Baa..."], q => View.Logged("sheep: \"" + q + "\""));
+        Assert.StartsWith("This is a magic sheep.", sheep.Description());
+        Assert.Equal("sheep", sheep.Name);
+    }
+
+    [Fact]
+    public void Flock_SheepOnAFireTrap_SpringsItAndSurvives()
+    {
+        var hero = Place([
+            "###############",
+            "#.......F#....#",
+            "###############"
+        ]);
+        var wand = Upgraded(new WandOfFlock(), 0); // the first sheep stands on the trap
+
+        Zap(wand, hero, C(8));
+
+        Assert.Equal(Terrain.InactiveTrap, Dungeon.Level.Map[C(8)]);
+        Assert.Contains(View.AddedBlobs, b => b is Fire);
+        var fire = (Fire)Dungeon.Level.Blobs[typeof(Fire)];
+        Assert.True(fire.Cur[C(8)] > 0);
+        var sheep = Sheep().Single(s => s.Pos == C(8));
+        sheep.Sprite = new FakeCharView();
+        Assert.Equal(1, sheep.HP);
+
+        Act(fire);
+        Assert.Equal(1, sheep.HP);
+
+        Act(sheep);
+        Act(sheep);
+        Assert.Equal(0, sheep.HP);
+        Assert.DoesNotContain(sheep, Dungeon.Level.Mobs);
     }
 }
