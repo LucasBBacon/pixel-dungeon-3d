@@ -218,6 +218,12 @@ public class AreaWandTests : DungeonFixture
         Assert.Equal(100 - db, b.HP);
         Assert.Equal(100, beyond.HP);
         Assert.Equal(1, ((FakeCharView)a.Sprite).Flashes);
+        foreach (var x in new[] { 2, 3, 4 })
+        {
+            Assert.Contains(View.Splashes, s => s.Cell == C(x) && s is { Color: 0xFF900055u, N: >= 1 and <= 2 });
+        }
+
+        Assert.Contains(((FakeCharView)a.Sprite).BurstLog, b => b.Item1 == 0xFF900055u);
     }
 
     [Fact]
@@ -361,8 +367,8 @@ public class AreaWandTests : DungeonFixture
 
         Assert.Single(View.Shakes);
         Assert.Equal((3f, 0.07f * (3 + 2)), View.Shakes[0]);
-        Assert.Contains((C(13), 0xFF8B7D6Bu, 3 + 2), View.Splashes);
-        Assert.Contains((C(11), 0xFF8B7D6Bu, 3 + 0), View.Splashes);
+        Assert.Contains((C(13), 0xFF888877u, 3 + 2), View.Splashes);
+        Assert.Contains((C(11), 0xFF888877u, 3 + 0), View.Splashes);
         Assert.Contains(C(12), View.Ripples);
         Assert.DoesNotContain(C(10), View.Ripples);
     }

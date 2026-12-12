@@ -64,7 +64,7 @@ public class WandOfAvalanche : Wand
 
             if (!Dungeon.Visible[i]) continue;
 
-            GameScene.Splash(i, 0xFF8B7D6B, 3 + (size - d));
+            GameScene.Splash(i, 0xFF888877, 3 + (size - d));
             if (Levels.Level.Water[i])
             {
                 GameScene.Ripple(i);

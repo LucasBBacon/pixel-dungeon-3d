@@ -49,7 +49,7 @@ public class WandOfDisintegration : Wand
                     break;
             }
 
-            GameScene.Splash(c, 0xFFCC33FF, Utils.Random.IntRange(1, 2));
+            GameScene.Splash(c, 0xFF900055, Utils.Random.IntRange(1, 2));
         }
 
         if (terrainAffected)
@@ -63,7 +63,7 @@ public class WandOfDisintegration : Wand
         foreach (var ch in chars)
         {
             ch.Damage(Utils.Random.NormalIntRange(dmgMin, dmgMax), this);
-            ch.Sprite.Burst(0xFFCC33FF, Utils.Random.IntRange(1, 2));
+            ch.Sprite.Burst(0xFF900055, Utils.Random.IntRange(1, 2));
             ch.Sprite.Flash();
         }
     }
