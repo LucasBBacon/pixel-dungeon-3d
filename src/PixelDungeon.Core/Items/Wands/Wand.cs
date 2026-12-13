@@ -41,35 +41,21 @@ public abstract class Wand : KindOfWeapon
 
     protected bool HitChars = true;
 
-    private static readonly string[] KindNames =
+    private static readonly Type[] Kinds =
     [
-        "WandOfTeleportation",
-        "WandOfSlowness",
-        "WandOfFirebolt",
-        "WandOfPoison",
-        "WandOfRegrowth",
-        "WandOfBlink",
-        "WandOfLightning",
-        "WandOfAmok",
-        "WandOfReach",
-        "WandOfFlock",
-        "WandOfDisintegration",
-        "WandOfAvalanche"
+        typeof(WandOfTeleportation),
+        typeof(WandOfSlowness),
+        typeof(WandOfFirebolt),
+        typeof(WandOfPoison),
+        typeof(WandOfRegrowth),
+        typeof(WandOfBlink),
+        typeof(WandOfLightning),
+        typeof(WandOfAmok),
+        typeof(WandOfReach),
+        typeof(WandOfFlock),
+        typeof(WandOfDisintegration),
+        typeof(WandOfAvalanche)
     ];
-
-    private static readonly Type[] Kinds = ResolveKinds();
-
-    private static Type[] ResolveKinds()
-    {
-        var kinds = new Type[KindNames.Length];
-        for (var i = 0; i < kinds.Length; i++)
-        {
-            kinds[i] = typeof(Wand).Assembly.GetType("PixelDungeon.Core.Items.Wands." + KindNames[i]) ??
-                       typeof(int).MakeArrayType(i + 1);
-        }
-
-        return kinds;
-    }
 
     private static readonly string[] Woods =
     [
@@ -201,7 +187,7 @@ public abstract class Wand : KindOfWeapon
 
     protected override void OnDetach() => StopCharging();
 
-    private void StopCharging()
+    public void StopCharging()
     {
         if (CurCharger == null) return;
         CurCharger.Detach();
@@ -413,7 +399,7 @@ public abstract class Wand : KindOfWeapon
             }
 
             var curWand = (Wand)CurItem;
-            
+
             curWand.SetKnown();
 
             var cell = Ballistica.Cast(CurUser.Pos, target.Value, true, curWand.HitChars);

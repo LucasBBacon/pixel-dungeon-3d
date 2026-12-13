@@ -63,28 +63,48 @@ public class WandTests : DungeonFixture
         View.Answer(cell);
     }
 
-    private static IDictionary HandlerDictionary(string name)
-    {
-        var handler = typeof(Wand)
-            .GetField("_handler", BindingFlags.NonPublic | BindingFlags.Static)
-            .GetValue(null);
-        return (IDictionary)handler.GetType()
-            .GetField(name, BindingFlags.NonPublic | BindingFlags.Instance)
-            .GetValue(handler);
-    }
-
     [Fact]
     public void InitWoods_GivesTheTwelveWandsDistinctWoods_AndLeavesMagicMissileOut()
     {
         Wand.InitWoods();
-        var labels = HandlerDictionary("_labels");
-        var images = HandlerDictionary("_images");
+        var wands = new Wand[]
+        {
+            new WandOfTeleportation(),
+            new WandOfSlowness(),
+            new WandOfFirebolt(),
+            new WandOfPoison(),
+            new WandOfRegrowth(),
+            new WandOfBlink(),
+            new WandOfLightning(),
+            new WandOfAmok(),
+            new WandOfReach(),
+            new WandOfFlock(),
+            new WandOfDisintegration(),
+            new WandOfAvalanche(),
+        };
 
-        Assert.Equal(12, labels.Count);
-        Assert.Equal(Woods.OrderBy(w => w), labels.Values.Cast<string>().OrderBy(w => w));
-        Assert.Equal(12, images.Values.Cast<int>().Distinct().Count());
-        Assert.DoesNotContain(labels.Keys.Cast<Type>(), t => t.Name == "WandOfMagicMissile");
+        var labels = wands.Select(w => w.Name().Replace(" wand", "")).ToList();
+        Assert.Equal(Woods.OrderBy(w => w), labels.OrderBy(w => w));
+        Assert.Equal(12, wands.Select(w => w.Image()).Distinct().Count());
+        Assert.Equal("Wand of Magic Missile", new WandOfMagicMissile().Name());
         Assert.Equal(0, new ProbeWand().Image()); // not in the handler, image left alone
+    }
+
+    [Fact]
+    public void Kinds_AreTwelveDistinctConcreteWandSubclasses()
+    {
+        var kinds = (Type[])typeof(Wand)
+            .GetField("Kinds", BindingFlags.NonPublic | BindingFlags.Static)
+            .GetValue(null);
+
+        Assert.NotNull(kinds);
+        Assert.Equal(12, kinds.Distinct().Count());
+        Assert.All(kinds, t =>
+        {
+            Assert.True(t.IsSubclassOf(typeof(Wand)));
+            Assert.False(t.IsAbstract);
+        });
+        Assert.DoesNotContain(typeof(WandOfMagicMissile), kinds);
     }
 
     [Fact]
@@ -409,7 +429,7 @@ public class WandTests : DungeonFixture
         Assert.Equal(7, third.GetInt("unfamiliarity"));
         Assert.True(third.GetBoolean("curChargeKnown"));
     }
-    
+
     [Fact]
     public void HeroRoundTrip_WithWands_EndsWithOneChargerPerWand()
     {
@@ -430,7 +450,7 @@ public class WandTests : DungeonFixture
         Assert.Single(restored.Belongings.Backpack.Items.OfType<ProbeWand>());
         Assert.Equal(2, Chargers(restored).Count);
     }
-    
+
     [Fact]
     public void Charge_FalseAddsOne_TrueFills_DischargeTakesOne_CountingTheEquippedWand()
     {
@@ -454,7 +474,7 @@ public class WandTests : DungeonFixture
         Assert.Equal(3, hero.Belongings.Discharge());
         Assert.Equal((1, 1, 1), (equipped.CurCharges, empty.CurCharges, full.CurCharges));
     }
-    
+
     [Fact]
     public void Discharge_AtZeroCharges_StaysAtZero()
     {
