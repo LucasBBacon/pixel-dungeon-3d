@@ -6,6 +6,7 @@ using PixelDungeon.Core;
 using PixelDungeon.Core.Actors;
 using PixelDungeon.Core.Actors.Blobs;
 using PixelDungeon.Core.Actors.Buffs;
+using PixelDungeon.Core.Actors.Hero;
 using PixelDungeon.Core.Actors.Mobs;
 using PixelDungeon.Core.Items;
 using PixelDungeon.Core.Items.Bags;
@@ -235,7 +236,7 @@ public partial class DebugConsole : CanvasLayer
         });
 
         Register("give",
-            "give <item> [n] [cursed] [+n|-n]: add to the hero's belongings; <item> is gold, dewdrop, dewvial, ironkey, goldenkey, skeletonkey, keyring, seedpouch, chargrilledmeat, frozencarpaccio, a seed such as firebloomseed, or any registered item class such as dart, tomahawk, sword, platearmor, food, mysterymeat, potionofhealing or scrollofidentif",
+            "give <item> [n] [cursed] [+n|-n]: add to the hero's belongings; <item> is gold, dewdrop, dewvial, ironkey, goldenkey, skeletonkey, keyring, seedpouch, wandholster, chargrilledmeat, frozencarpaccio, a seed such as firebloomseed, or any registered item class such as dart, tomahawk, sword, platearmor, food, mysterymeat, potionofhealing or scrollofidentify",
             args =>
             {
                 const string usage = "usage: give <item> [n] [cursed] [+n|-n]";
@@ -580,6 +581,28 @@ public partial class DebugConsole : CanvasLayer
             Print($"strength now {Dungeon.Hero.STR}");
         });
 
+        Register("class", "class <warrior|mage|rogue|huntress>: set the hero's class; nothing else changes", args =>
+        {
+            HeroClass? heroClass = args.Length != 1
+                ? null
+                : args[0].ToLowerInvariant() switch
+                {
+                    "warrior" => HeroClass.Warrior,
+                    "mage" => HeroClass.Mage,
+                    "rogue" => HeroClass.Rogue,
+                    "huntress" => HeroClass.Huntress,
+                    _ => (HeroClass?)null,
+                };
+            if (heroClass == null)
+            {
+                Print("usage: class <warrior|mage|rogue|huntress>");
+                return;
+            }
+
+            Dungeon.Hero.HeroClass = heroClass.Value;
+            Print($"class: {heroClass.Value.Title()}");
+        });
+
         Register("know", "know [potions|scrolls]: make every potion and scroll class known, or one table's", args =>
         {
             var table = args.Length == 1 ? args[0].ToLowerInvariant() : null;
@@ -651,6 +674,8 @@ public partial class DebugConsole : CanvasLayer
                 return new Keyring();
             case "seedpouch":
                 return new SeedPouch();
+            case "wandholster":
+                return new WandHolster();
             case "chargrilledmeat":
                 return new ChargrilledMeat();
             case "frozencarpaccio":
