@@ -435,7 +435,7 @@ public class AreaWandTests : DungeonFixture
     }
 
     [Fact]
-    public void Regrowth_OnAWall_LogsNothingHappened()
+    public void Regrowth_OnWater_LogsNothingHappened()
     {
         var hero = Place(Short('~'));
         var wand = Upgraded(new WandOfRegrowth(), 0);

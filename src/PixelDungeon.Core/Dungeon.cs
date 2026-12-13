@@ -72,8 +72,8 @@ public static class Dungeon
         // deviation: reset builds both tables too, so no test or registry lookup constructs a potion against an empty one
         Scroll.InitLabels();
         Potion.InitColors();
-        Ring.InitGems();
         Wand.InitWoods();
+        Ring.InitGems();
         PotionOfStrength = 0;
         ScrollsOfUpgrade = 0;
         ScrollsOfEnchantment = 0;
@@ -97,8 +97,8 @@ public static class Dungeon
 
         Scroll.InitLabels();
         Potion.InitColors();
-        Ring.InitGems();
         Wand.InitWoods();
+        Ring.InitGems();
 
         Statistics.Reset();
         // TODO: Journal.Reset()

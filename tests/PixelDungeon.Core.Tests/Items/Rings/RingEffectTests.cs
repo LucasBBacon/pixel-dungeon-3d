@@ -340,7 +340,7 @@ public class RingEffectTests : DungeonFixture
     [Theory]
     [InlineData(-1)]
     [InlineData(0)]
-    public void Elements_LevelBelowThree_NeverRollsFull(int level)
+    public void Elements_LevelZeroOrBelow_NeverRollsFull(int level)
     {
         Hero hero = Place();
         Wear<RingOfElements>(hero, level);

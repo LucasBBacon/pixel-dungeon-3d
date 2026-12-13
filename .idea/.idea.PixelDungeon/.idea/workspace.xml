@@ -14,8 +14,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="612435e0-6997-40ad-a5c7-10f01a6e1401" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/WandsAndRingsIntegrationTests.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.PixelDungeon/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.PixelDungeon/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/MagicMissileView.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/MagicMissileView.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/Dungeon.cs" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Dungeon.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -254,61 +254,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000000000002" />
-      <entry key="MS500" value="1.000794315777641" />
-      <entry key="S2" value="1.1717234125182954" />
-      <entry key="S5" value="1.7884454626720345" />
-      <entry key="S10" value="4.038444779069437" />
-      <entry key="S30" value="16.535625892936075" />
-      <entry key="S60" value="36.0752399314654" />
-      <entry key="M2" value="69.74081473373784" />
-      <entry key="M5" value="140.19358294857787" />
-      <entry key="M10" value="204.188663020725" />
-      <entry key="M15" value="237.88301652016537" />
-      <entry key="M30" value="292.1241434457056" />
-      <entry key="H1" value="399.0621348225581" />
-      <entry key="H2" value="640.5239731739734" />
-      <entry key="H4" value="1009.9651124887858" />
-      <entry key="D1" value="2446.511380251416" />
-      <entry key="W1" value="11885.626075071068" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000000002076153" />
+      <entry key="S5" value="1.0002248274990018" />
+      <entry key="S10" value="1.0452794364422044" />
+      <entry key="S30" value="4.700975920587295" />
+      <entry key="S60" value="18.06699412109264" />
+      <entry key="M2" value="48.96902839314322" />
+      <entry key="M5" value="121.70289799844501" />
+      <entry key="M10" value="190.46387112181944" />
+      <entry key="M15" value="227.30455273307692" />
+      <entry key="M30" value="285.9261953894045" />
+      <entry key="H1" value="395.11501871898264" />
+      <entry key="H2" value="637.5413497211165" />
+      <entry key="H4" value="1007.8203568937138" />
+      <entry key="D1" value="2446.2401018401447" />
+      <entry key="W1" value="11885.743576132585" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="5.716838009694033E-39" />
-      <entry key="MS500" value="2.4898457058267356E-8" />
-      <entry key="S2" value="0.019296804090047102" />
-      <entry key="S5" value="0.32477233639277864" />
-      <entry key="S10" value="0.9402891964909602" />
-      <entry key="S30" value="3.899670313850413" />
-      <entry key="S60" value="9.69828329771214" />
-      <entry key="M2" value="21.839704390739584" />
-      <entry key="M5" value="50.284622737918255" />
-      <entry key="M10" value="73.91224729125756" />
-      <entry key="M15" value="85.52722454591706" />
-      <entry key="M30" value="105.34426960980356" />
-      <entry key="H1" value="151.80079689020278" />
-      <entry key="H2" value="256.20565988393304" />
-      <entry key="H4" value="416.1084337025168" />
-      <entry key="D1" value="1065.1789957365033" />
-      <entry key="W1" value="4624.791753437727" />
+      <entry key="MS100" value="4.6244472984086517E-10" />
+      <entry key="MS500" value="0.013583508751406589" />
+      <entry key="S2" value="0.34139172633052867" />
+      <entry key="S5" value="0.6506215593264189" />
+      <entry key="S10" value="0.8171284631236199" />
+      <entry key="S30" value="1.803675846159565" />
+      <entry key="S60" value="5.55301348679209" />
+      <entry key="M2" value="16.00400192456401" />
+      <entry key="M5" value="44.28656624675032" />
+      <entry key="M10" value="69.5785885855518" />
+      <entry key="M15" value="82.36197836992724" />
+      <entry key="M30" value="103.74739007687867" />
+      <entry key="H1" value="150.91834727170038" />
+      <entry key="H2" value="255.61233644467896" />
+      <entry key="H4" value="415.8126363998233" />
+      <entry key="D1" value="1065.6254728975637" />
+      <entry key="W1" value="4625.448362519268" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.0026131397554419056" />
-      <entry key="MS500" value="0.30516733271314794" />
-      <entry key="S2" value="0.9287596935321686" />
-      <entry key="S5" value="1.9555041653360916" />
-      <entry key="S10" value="4.81774215211376" />
-      <entry key="S30" value="20.238505006705534" />
-      <entry key="S60" value="45.56815859573175" />
-      <entry key="M2" value="91.3804560486105" />
-      <entry key="M5" value="190.30488249311855" />
-      <entry key="M10" value="277.97210794476683" />
-      <entry key="M15" value="323.3098956585075" />
-      <entry key="M30" value="397.4049449966708" />
-      <entry key="H1" value="550.814421123609" />
-      <entry key="H2" value="896.686586634333" />
-      <entry key="H4" value="1426.0378534374975" />
-      <entry key="D1" value="3511.674866663108" />
-      <entry key="W1" value="16510.40746001119" />
+      <entry key="MS100" value="0.002455104249415344" />
+      <entry key="MS500" value="0.3053209738699796" />
+      <entry key="S2" value="1.0023472614748823" />
+      <entry key="S5" value="1.4721144407921651" />
+      <entry key="S10" value="1.7606214476041269" />
+      <entry key="S30" value="6.424465044466633" />
+      <entry key="S60" value="23.50439570213388" />
+      <entry key="M2" value="64.82609695469085" />
+      <entry key="M5" value="165.83648309831722" />
+      <entry key="M10" value="259.9210644407698" />
+      <entry key="M15" value="309.5698146951323" />
+      <entry key="M30" value="389.61105325959176" />
+      <entry key="H1" value="545.9851426663233" />
+      <entry key="H2" value="893.1107503093094" />
+      <entry key="H4" value="1423.597333127586" />
+      <entry key="D1" value="3511.850060379408" />
+      <entry key="W1" value="16511.181569053708" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -493,15 +493,7 @@
       <workItem from="1796432246703" duration="6570000" />
       <workItem from="1796516651830" duration="43000" />
       <workItem from="1797032798713" duration="5014000" />
-      <workItem from="1797163302217" duration="11519000" />
-    </task>
-    <task id="LOCAL-00065" summary="feat(items): armour info and price&#10;Armor.info() ports the Java text:&#10;&#10;- the damage absorption when the level is known, or the typical absorption and strength with the too-heavy warning when it is not&#10;- the strength penalty, worded by whether the armour is worn&#10;- the worn and cursed lines, and the malevolent magic line&#10;&#10;The price doubles per tier through considerState. TODO: inscribed text and price.">
-      <option name="closed" value="true" />
-      <created>1792763478872</created>
-      <option name="number" value="00065" />
-      <option name="presentableId" value="LOCAL-00065" />
-      <option name="project" value="LOCAL" />
-      <updated>1792763478872</updated>
+      <workItem from="1797163302217" duration="11851000" />
     </task>
     <task id="LOCAL-00066" summary="feat(hero): weapons and armour change the hero's combat numbers&#10;The hero's stat hooks read its equipment, as Hero.java's do:&#10;&#10;- accuracy and attack delay take the weapon's factors, and damage rolls the weapon instead of bare hands&#10;- armour heavier than STR divides defence by 1.5 and multiplies speed by 1.3^-1 per point lighter armour adds to a Rogue's defence&#10;- damage reduction is the armour's DR, floored at 0&#10;- attacks proc the weapon and hits taken proc the armour, which identifies armour on the tenth hit&#10;&#10;A swap to heavier armour spends the new armour's time at its own speed. Ranged weapons stay marked for the missile task; Barkskin, Fury, the sprint, TODO: the rings and the subclass procs stay.">
       <option name="closed" value="true" />
@@ -887,7 +879,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797194910439</updated>
     </task>
-    <option name="localTasksCounter" value="114" />
+    <task id="LOCAL-00114" summary="feat: sub-project 4b complete, wands and rings">
+      <option name="closed" value="true" />
+      <created>1797202361016</created>
+      <option name="number" value="00114" />
+      <option name="presentableId" value="LOCAL-00114" />
+      <option name="project" value="LOCAL" />
+      <updated>1797202361017</updated>
+    </task>
+    <option name="localTasksCounter" value="115" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -908,7 +908,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="feat(view): potion and scroll swatches, selection modes, gas descriptions&#10;Potions draw as flasks in their splash colours and scrolls as parchment tinted by rune. The bag window enables slots for the upgradeable, unidentified, weapon, armour and enchantable selections, and tints unidentified items. Examining a cell adds the description of each gas on it." />
     <MESSAGE value="feat(view): the catalogue of potions and scrolls&#10;WndCatalogus lists each table's known classes, then the unknown ones in grey under their true names, and opens a known item's info as its own child window. It remembers the tab chosen last. The hero window's Catalogus button and a right-click on the backpack button open it." />
     <MESSAGE value="feat(seam): plants, lightning, falls, burning and frozen states, wounds, midpoint colors" />
     <MESSAGE value="feat(items): burning and freezing heaps, Liquid Flame and Frost, the bomb and the incendiary dart" />
@@ -933,7 +932,8 @@
     <MESSAGE value="feat(generator): register every wand and ring; a random item rolls over 181" />
     <MESSAGE value="feat(view): magic missile bolts, death ray, ripples, slides, sheep, regrowth, holster tab, wand and ring swatches" />
     <MESSAGE value="feat(console): give the wand holster, set the hero's class" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat(console): give the wand holster, set the hero's class" />
+    <MESSAGE value="feat: sub-project 4b complete, wands and rings" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: sub-project 4b complete, wands and rings" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

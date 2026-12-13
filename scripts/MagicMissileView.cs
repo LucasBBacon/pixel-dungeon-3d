@@ -132,12 +132,6 @@ public partial class MagicMissileView : Node3D
         QueueFree();
     }
 
-    public override void _ExitTree()
-    {
-        _flying = false;
-        Complete();
-    }
-
     private void Complete()
     {
         var done = _onComplete;

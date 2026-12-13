@@ -88,7 +88,7 @@ public sealed class NullCharView : ICharView
     {
     }
 
-    public void Slide(int from, int to, float duration, Action onComplete) => onComplete();
+    public void Slide(int from, int to, float duration, Action onComplete) => onComplete?.Invoke();
     public bool Visible { get; set; } = true;
     public bool IsMoving => false;
 }

@@ -207,10 +207,11 @@ public class WandsAndRingsIntegrationTests : DungeonFixture
         Assert.True(View.ReadyCount > ready);
         Assert.True(hero.IsAlive());
     }
-    
+
     [Fact]
     public void GeneratedSewerLevelsWithWandsAndRings_BuildCleanly()
     {
+        var sawWandOrRing = false;
         for (var depth = 1; depth <= 4; depth++)
         {
             for (var seed = 1; seed <= 20; seed++)
@@ -227,8 +228,11 @@ public class WandsAndRingsIntegrationTests : DungeonFixture
                 foreach (var heap in level.Heaps.Values)
                 {
                     Assert.True(heap.Items.Count > 0, $"{where} has an empty heap");
+                    sawWandOrRing |= heap.Items.Any(i => i is Wand or Ring);
                 }
             }
         }
+
+        Assert.True(sawWandOrRing, "no seed or depth generated a wand or a ring");
     }
 }

@@ -87,7 +87,8 @@ public class WandOfFlock : Wand
             Name = "sheep";
         }
 
-        // TODO: a restored sheep has Lifespan 0 and fades within two turns
+        // // Faithful to the Java: Lifespan and initialized are not bundled,
+        // so a restored sheep fades within two turns
         public float Lifespan;
 
         private bool _initialized = false;
