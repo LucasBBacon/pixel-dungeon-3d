@@ -14,16 +14,19 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="612435e0-6997-40ad-a5c7-10f01a6e1401" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Actors/Blobs/Regrowth.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfFlock.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfRegrowth.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Effects/Swap.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfReach.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.PixelDungeon/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.PixelDungeon/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PixelDungeon.sln.DotSettings.user" beforeDir="false" afterPath="$PROJECT_DIR$/PixelDungeon.sln.DotSettings.user" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/Wands/AreaWandTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/Wands/AreaWandTests.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ContinuousTesting.UiSettings">
+    <option name="tabHidden" value="true" />
   </component>
   <component name="CopilotPersistence">
     <persistenceIdMap>
@@ -252,61 +255,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="0.0042452778171083415" />
-      <entry key="MS500" value="1.200104858930411" />
-      <entry key="S2" value="5.37155466698359" />
-      <entry key="S5" value="7.975839145824013" />
-      <entry key="S10" value="9.63719742896822" />
-      <entry key="S30" value="14.939312827200661" />
-      <entry key="S60" value="21.68489388259533" />
-      <entry key="M2" value="35.826195882928715" />
-      <entry key="M5" value="73.89764113516928" />
-      <entry key="M10" value="117.31427796341131" />
-      <entry key="M15" value="149.00644917010285" />
-      <entry key="M30" value="206.75150814108503" />
-      <entry key="H1" value="255.10518175289278" />
-      <entry key="H2" value="287.4756410621736" />
-      <entry key="H4" value="314.4795976107942" />
-      <entry key="D1" value="1182.3979996435626" />
-      <entry key="W1" value="10594.82318169673" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0000000000037188" />
+      <entry key="S10" value="1.0000055257050873" />
+      <entry key="S30" value="1.0888337443487692" />
+      <entry key="S60" value="2.172007043148204" />
+      <entry key="M2" value="6.490019660569536" />
+      <entry key="M5" value="22.54180720930097" />
+      <entry key="M10" value="40.714145978621055" />
+      <entry key="M15" value="50.67899285178614" />
+      <entry key="M30" value="64.38818717476784" />
+      <entry key="H1" value="90.27686019968978" />
+      <entry key="H2" value="177.7292644140622" />
+      <entry key="H4" value="321.15867764320063" />
+      <entry key="D1" value="1317.058781518676" />
+      <entry key="W1" value="10700.028578632573" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.000000000000001" />
-      <entry key="S2" value="1.000180578309278" />
-      <entry key="S5" value="1.0472859235989294" />
-      <entry key="S10" value="1.512232794904552" />
-      <entry key="S30" value="4.534886775577884" />
-      <entry key="S60" value="8.220170530784785" />
-      <entry key="M2" value="16.134866953273395" />
-      <entry key="M5" value="37.04405789252994" />
-      <entry key="M10" value="63.32323137010851" />
-      <entry key="M15" value="84.63320181308873" />
-      <entry key="M30" value="125.88585993840374" />
-      <entry key="H1" value="161.49071031719393" />
-      <entry key="H2" value="185.5097399985126" />
-      <entry key="H4" value="203.3449112265153" />
-      <entry key="D1" value="600.9231054932296" />
-      <entry key="W1" value="4113.815466876777" />
+      <entry key="MS100" value="1.4206614789192022E-29" />
+      <entry key="MS500" value="2.0837133067483484E-6" />
+      <entry key="S2" value="0.08262379410819584" />
+      <entry key="S5" value="1.0811108908593943" />
+      <entry key="S10" value="3.114612505064334" />
+      <entry key="S30" value="7.09760110830613" />
+      <entry key="S60" value="9.766209336900586" />
+      <entry key="M2" value="15.425389341079477" />
+      <entry key="M5" value="32.024673038808125" />
+      <entry key="M10" value="47.59405711316012" />
+      <entry key="M15" value="55.48536471065924" />
+      <entry key="M30" value="65.70191396333539" />
+      <entry key="H1" value="80.30047747250222" />
+      <entry key="H2" value="125.7672849095785" />
+      <entry key="H4" value="200.99016244568034" />
+      <entry key="D1" value="672.05453579648" />
+      <entry key="W1" value="4190.982902881959" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.03349277667462989" />
-      <entry key="MS500" value="1.6708944922183262" />
-      <entry key="S2" value="6.123076645172353" />
-      <entry key="S5" value="8.85464769331507" />
-      <entry key="S10" value="10.999992080350875" />
-      <entry key="S30" value="19.316755262611924" />
-      <entry key="S60" value="29.757541620836758" />
-      <entry key="M2" value="51.809864595614975" />
-      <entry key="M5" value="110.7965428233218" />
-      <entry key="M10" value="180.5099907968321" />
-      <entry key="M15" value="233.5248267724377" />
-      <entry key="M30" value="332.5513165846309" />
-      <entry key="H1" value="416.5406058839359" />
-      <entry key="H2" value="472.9536221174618" />
-      <entry key="H4" value="517.8071426075795" />
-      <entry key="D1" value="1783.3122777882434" />
-      <entry key="W1" value="14708.62930150693" />
+      <entry key="MS100" value="0.002064488360471445" />
+      <entry key="MS500" value="0.29037766895322764" />
+      <entry key="S2" value="0.7882889814961498" />
+      <entry key="S5" value="1.7863552879973752" />
+      <entry key="S10" value="3.7734494921604034" />
+      <entry key="S30" value="7.937525877330004" />
+      <entry key="S60" value="11.765647338004039" />
+      <entry key="M2" value="21.777492630071492" />
+      <entry key="M5" value="54.449111012102506" />
+      <entry key="M10" value="88.21935113654976" />
+      <entry key="M15" value="106.09477978553777" />
+      <entry key="M30" value="130.04856113999583" />
+      <entry key="H1" value="170.5516471754083" />
+      <entry key="H2" value="303.4759510189517" />
+      <entry key="H4" value="522.1321268632754" />
+      <entry key="D1" value="1989.1035873143605" />
+      <entry key="W1" value="14891.002007440602" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -491,6 +494,7 @@
       <workItem from="1796432246703" duration="6570000" />
       <workItem from="1796516651830" duration="43000" />
       <workItem from="1797032798713" duration="5014000" />
+      <workItem from="1797163302217" duration="2463000" />
     </task>
     <task id="LOCAL-00060" summary="feat(items): equip and unequip weapons&#10;EquipableItem and KindOfWeapon port whole:&#10;&#10;- equipping a weapon spends 1 turn, and replacing one spends 2, because the old weapon's unequip and the new weapon's equip each SpendAndNext&#10;- a cursed weapon still equips, with a shadow burst, SND_CURSED and the wince warning, and then refuses to come off.&#10;- dropping or throwing a wielded weapon unequips it with a Spend and no Next, so the drop or throw ends the turn&#10;&#10;Belongings.Weapon is now a KindOfWeapon, and restoring or resurrecting activates it. Weapon starts as its fields, TODO: rest.">
       <option name="closed" value="true" />

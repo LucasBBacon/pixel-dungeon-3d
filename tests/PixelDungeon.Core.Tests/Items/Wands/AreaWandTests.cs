@@ -4,13 +4,17 @@ using PixelDungeon.Core.Actors.Blobs;
 using PixelDungeon.Core.Actors.Buffs;
 using PixelDungeon.Core.Actors.Hero;
 using PixelDungeon.Core.Actors.Mobs;
+using PixelDungeon.Core.Effects;
+using PixelDungeon.Core.Items;
 using PixelDungeon.Core.Items.Rings;
+using PixelDungeon.Core.Items.Scrolls;
 using PixelDungeon.Core.Items.Wands;
 using PixelDungeon.Core.Levels;
 using PixelDungeon.Core.Scenes;
 using PixelDungeon.Core.Tests.Levels;
 using PixelDungeon.Core.Tests.View;
 using PixelDungeon.Core.Utils;
+using PixelDungeon.Core.View;
 
 namespace PixelDungeon.Core.Tests.Items.Wands;
 
@@ -92,6 +96,8 @@ public class AreaWandTests : DungeonFixture
         "\"When life ceases new life always begins to grow... The eternal cycle always remains!\"")]
     [InlineData("WandOfFlock", "Wand of Flock",
         "A flick of this wand summons a flock of magic sheep, creating temporary impenetrable obstacle.")]
+    [InlineData("WandOfReach", "Wand of Reach",
+        "This utility wand can be used to grab objects from a distance and to switch places with enemies. Waves of magic force radiated from it will affect all cells on their way triggering traps, trampling high vegetation, opening closed doors and closing open ones.")]
     public void EveryAreaWand_NameAndDesc(string type, string name, string desc)
     {
         var wand = Make(type);
@@ -579,5 +585,213 @@ public class AreaWandTests : DungeonFixture
         Act(sheep);
         Assert.Equal(0, sheep.HP);
         Assert.DoesNotContain(sheep, Dungeon.Level.Mobs);
+    }
+
+    // ---- Swap ----
+
+    [Fact]
+    public void Swap_NullView_SwapsAndTheSchedulerMovesOn()
+    {
+        var hero = Place();
+        var rat = AddRat(5);
+        var ready = View.ReadyCount;
+
+        Actor.AddDelayed(new Swap(hero, rat), -1);
+        Actor.Process();
+
+        Assert.Equal(C(5), hero.Pos);
+        Assert.Equal(C(1), rat.Pos);
+        Assert.Equal(ready, View.ReadyCount);
+
+        Actor.Process();
+
+        Assert.True(View.ReadyCount > ready);
+    }
+
+    [Fact]
+    public void Swap_HeldSlides_WaitsUntilBothFinish()
+    {
+        var hero = Place();
+        var rat = AddRat(5);
+        var heroView = (FakeCharView)hero.Sprite;
+        var ratView = (FakeCharView)rat.Sprite;
+        heroView.HoldSlides = ratView.HoldSlides = true;
+
+        Actor.AddDelayed(new Swap(hero, rat), -1);
+        Actor.Process();
+
+        Assert.Equal((C(1), C(5), 0.4f), heroView.Slides.Single());
+        Assert.Equal((C(5), C(1), 0.4f), ratView.Slides.Single());
+        Assert.Equal(C(1), hero.Pos);
+        Actor.Process();
+        Assert.Equal(C(1), hero.Pos);
+        Assert.Single(heroView.Slides);
+
+        heroView.CompleteSlides();
+        Assert.Equal(C(1), hero.Pos);
+        ratView.CompleteSlides();
+
+        Assert.Equal(C(5), hero.Pos);
+        Assert.Equal(C(1), rat.Pos);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Swap_BothPressTheirNewCells_UnlessFlying(bool ratFlies)
+    {
+        var hero = Place([
+            "###############",
+            "#T...F........#",
+            "###############"
+        ]);
+        var rat = AddRat(5);
+        rat.Flying = ratFlies;
+
+        Actor.AddDelayed(new Swap(hero, rat), -1);
+        Actor.Process();
+
+        Assert.Equal(Terrain.InactiveTrap, Dungeon.Level.Map[C(5)]); // the hero pressed the fire trap
+        Assert.Equal(ratFlies ? Terrain.ToxicTrap : Terrain.InactiveTrap, Dungeon.Level.Map[C(1)]);
+        Assert.Contains(View.AddedBlobs, b => b is Fire);
+    }
+
+    // ---- Reach ----
+
+    private static Heap HeapAt(int cell, Item item) => Dungeon.Level.Drop(item, cell);
+
+    [Fact]
+    public void Reach_PullsAHeapIntoPack_LoggingKnownUpgradesPositively()
+    {
+        var hero = Place();
+        var wand = Upgraded(new WandOfReach(), 0);
+        new ScrollOfUpgrade().SetKnown();
+        HeapAt(C(3), new ScrollOfUpgrade());
+
+        Zap(wand, hero, C(12));
+
+        Assert.False(Dungeon.Level.Heaps.ContainsKey(C(3)));
+        Assert.Contains(hero.Belongings.Backpack.Items, i => i is ScrollOfUpgrade);
+        Assert.Contains(View.Logs, l => l is
+        {
+            Kind: LogKind.Positive,
+            Text: "You have magically transported Scroll of Upgrade into your backpack"
+        });
+
+        HeapAt(C(4), new Gold(7));
+        Zap(wand, hero, C(12));
+
+        Assert.Contains(View.Logs, l => l.Kind == LogKind.Info && l.Text.StartsWith("You have magically transported"));
+    }
+
+    [Fact]
+    public void Reach_ADewdrop_LogsNothingAboutTheTransport()
+    {
+        var hero = Place();
+        var wand = Upgraded(new WandOfReach(), 0);
+        HeapAt(C(3), new Dewdrop());
+
+        Zap(wand, hero, C(12));
+
+        Assert.False(Dungeon.Level.Heaps.ContainsKey(C(3)));
+        Assert.False(View.Logged("magically transported"));
+    }
+
+    [Fact]
+    public void Reach_FullPack_DropsTheItemAtTheUser()
+    {
+        var hero = Place();
+        var wand = Upgraded(new WandOfReach(), 0);
+        hero.Belongings.Backpack.Size = hero.Belongings.Backpack.Items.Count;
+        var scroll = new ScrollOfUpgrade();
+        HeapAt(C(3), scroll);
+
+        Zap(wand, hero, C(12));
+
+        Assert.False(Dungeon.Level.Heaps.ContainsKey(C(3)));
+        Assert.Contains(scroll, Dungeon.Level.Heaps[hero.Pos].Items);
+        Assert.False(View.Logged("magically transported"));
+    }
+
+    [Fact]
+    public void Reach_OpensAChest()
+    {
+        var hero = Place();
+        var wand = Upgraded(new WandOfReach(), 0);
+        var chest = HeapAt(C(3), new Gold(5));
+        chest.Type = HeapType.Chest;
+
+        Zap(wand, hero, C(12));
+
+        Assert.Equal(HeapType.Heap, chest.Type);
+        Assert.Equal(C(3), chest.Pos);
+    }
+
+    [Fact]
+    public void Reach_ClosesAnOpenDoor_AndOpensAClosedOne()
+    {
+        var hero = Place([
+            "###############",
+            // A closed door is solid, so the beam ends on the one it opens.
+            "#./+..........#",
+            "###############"
+        ]);
+        var wand = Upgraded(new WandOfReach(), 0);
+        var observed = View.ObserveCount;
+
+        Zap(wand, hero, C(12));
+
+        Assert.Equal(Terrain.Door, Dungeon.Level.Map[C(2)]);
+        Assert.Equal(Terrain.OpenDoor, Dungeon.Level.Map[C(3)]);
+        Assert.Contains(C(3), View.UpdatedCells);
+        Assert.True(View.ObserveCount > observed);
+    }
+    
+    [Fact]
+    public void Reach_OnWater_Ripples()
+    {
+        var hero = Place([
+            "###############",
+            "#.~...........#",
+            "###############"
+        ]);
+        var wand = Upgraded(new WandOfReach(), 0);
+
+        Zap(wand, hero, C(12));
+
+        Assert.Equal(new[] { C(2) }, View.Ripples.Take(1).ToArray());
+    }
+    
+    [Fact]
+    public void Reach_AtAMob_SwapsPlaces()
+    {
+        var hero = Place();
+        var wand = Upgraded(new WandOfReach(), 0);
+        var rat = AddRat(4);
+
+        Zap(wand, hero, C(12));
+        Actor.Process();
+
+        Assert.Equal(C(4), hero.Pos);
+        Assert.Equal(C(1), rat.Pos);
+    }
+    
+    [Theory]
+    [InlineData(4, 0, true)]
+    [InlineData(5, 0, false)]
+    [InlineData(5, 1, true)]
+    [InlineData(6, 1, false)]
+    [InlineData(6, 2, true)]
+    public void Reach_RangeIsPowerPlusFour(int heapX, int upgrades, bool pulled)
+    {
+        var hero = Place(heroX: 1);
+        var wand = Upgraded(new WandOfReach(), upgrades);
+        HeapAt(C(heapX), new ScrollOfUpgrade());
+
+        Zap(wand, hero, C(12));
+
+        // hero stands at index 0, so heap at x = 1 + i is index i
+        // reach = power + 4 covers indices below it
+        Assert.Equal(pulled, !Dungeon.Level.Heaps.ContainsKey(C(heapX)));
     }
 }
