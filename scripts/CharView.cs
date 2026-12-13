@@ -497,8 +497,24 @@ public partial class CharView : Node3D, ICharView
         }), 0f, 1f, AlphaTime + 0.1);
     }
 
-    // TODO: ease-out tween of the cube;s position
-    public void Slide(int from, int to, float duration, Action onComplete) => onComplete();
+    public void Slide(int from, int to, float duration, Action onComplete)
+    {
+        Position = LevelRenderer.CellToWorld(from);
+        var slide = CreateTween();
+        if (duration > 0f)
+        {
+            slide
+                .TweenProperty(this, "position", LevelRenderer.CellToWorld(to), duration)
+                .SetTrans(Tween.TransitionType.Quad)
+                .SetEase(Tween.EaseType.Out);
+        }
+        else
+        {
+            Position = LevelRenderer.CellToWorld(to);
+        }
+
+        slide.TweenCallback(Callable.From(() => onComplete?.Invoke()));
+    }
 
     public void FadeIn()
     {

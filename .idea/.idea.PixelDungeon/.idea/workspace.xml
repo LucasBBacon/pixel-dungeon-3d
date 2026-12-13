@@ -14,9 +14,15 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="612435e0-6997-40ad-a5c7-10f01a6e1401" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/scripts/DeathRayView.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/MagicMissileView.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/RippleView.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.PixelDungeon/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.PixelDungeon/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Generator.cs" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Generator.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/GeneratorTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/GeneratorTests.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/BlobView.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/BlobView.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/CharView.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/CharView.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/GameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/GameScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/ItemVisuals.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/ItemVisuals.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/WndBag.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/WndBag.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -254,61 +260,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="5.080669694258729E-221" />
-      <entry key="S2" value="1.540600158825222E-55" />
-      <entry key="S5" value="2.5676847717483413E-22" />
-      <entry key="S10" value="3.3140744946746434E-11" />
-      <entry key="S30" value="0.0012437406806854734" />
-      <entry key="S60" value="0.1325733684512243" />
-      <entry key="M2" value="1.7088998825426152" />
-      <entry key="M5" value="15.87757356514457" />
-      <entry key="M10" value="53.85570104419177" />
-      <entry key="M15" value="91.59893288199498" />
-      <entry key="M30" value="193.65400681467733" />
-      <entry key="H1" value="337.59821577881667" />
-      <entry key="H2" value="515.194572540181" />
-      <entry key="H4" value="728.3580464757682" />
-      <entry key="D1" value="1817.5150581543894" />
-      <entry key="W1" value="11202.23736546193" />
+      <entry key="MS100" value="1.000040830333152" />
+      <entry key="MS500" value="1.1400436921657962" />
+      <entry key="S2" value="1.9404646644557149" />
+      <entry key="S5" value="2.7326917864484237" />
+      <entry key="S10" value="3.3696107471382377" />
+      <entry key="S30" value="5.355705672321019" />
+      <entry key="S60" value="9.667889615981498" />
+      <entry key="M2" value="19.383623513188766" />
+      <entry key="M5" value="54.441772003945424" />
+      <entry key="M10" value="113.07826904919513" />
+      <entry key="M15" value="162.27956731140972" />
+      <entry key="M30" value="275.06181863255136" />
+      <entry key="H1" value="452.1250469370285" />
+      <entry key="H2" value="706.2147196801445" />
+      <entry key="H4" value="1011.9040778302447" />
+      <entry key="D1" value="2252.4648096093224" />
+      <entry key="W1" value="11655.42012188385" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0000000004552618" />
-      <entry key="S30" value="1.0025358075237618" />
-      <entry key="S60" value="1.1681005221328171" />
-      <entry key="M2" value="2.6496295232288016" />
-      <entry key="M5" value="10.176952822791693" />
-      <entry key="M10" value="24.404124424730274" />
-      <entry key="M15" value="36.538947742750665" />
-      <entry key="M30" value="65.69151034996621" />
-      <entry key="H1" value="108.51051346657644" />
-      <entry key="H2" value="173.24627406534657" />
-      <entry key="H4" value="266.3499920619005" />
-      <entry key="D1" value="770.3946716654973" />
-      <entry key="W1" value="4294.847913746727" />
+      <entry key="MS100" value="3.700506000882104E-18" />
+      <entry key="MS500" value="4.2117106119827287E-4" />
+      <entry key="S2" value="0.23327022875299072" />
+      <entry key="S5" value="0.9008914795805366" />
+      <entry key="S10" value="1.7558833632088486" />
+      <entry key="S30" value="5.07399840373065" />
+      <entry key="S60" value="9.850184365446905" />
+      <entry key="M2" value="18.59157250008211" />
+      <entry key="M5" value="41.815752701818475" />
+      <entry key="M10" value="71.10677867321726" />
+      <entry key="M15" value="93.62048317815896" />
+      <entry key="M30" value="144.17986402662947" />
+      <entry key="H1" value="218.43133609660146" />
+      <entry key="H2" value="320.5907864671944" />
+      <entry key="H4" value="449.9592333432982" />
+      <entry key="D1" value="1014.0359238754256" />
+      <entry key="W1" value="4551.022978252546" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.179121495269587E-4" />
-      <entry key="MS500" value="0.1637991754822954" />
-      <entry key="S2" value="0.6361769472982373" />
-      <entry key="S5" value="0.834509281155409" />
-      <entry key="S10" value="0.9135147957132691" />
-      <entry key="S30" value="0.9739882199854101" />
-      <entry key="S60" value="1.2823540072192752" />
-      <entry key="M2" value="4.333869217233836" />
-      <entry key="M5" value="26.012585852668163" />
-      <entry key="M10" value="78.20943249140176" />
-      <entry key="M15" value="128.0876188285748" />
-      <entry key="M30" value="259.2998746455407" />
-      <entry key="H1" value="446.0707174652184" />
-      <entry key="H2" value="688.4105316333529" />
-      <entry key="H4" value="994.684853638955" />
-      <entry key="D1" value="2587.8984506643365" />
-      <entry key="W1" value="15497.075577586405" />
+      <entry key="MS100" value="0.005548381876142461" />
+      <entry key="MS500" value="0.4766021330784535" />
+      <entry key="S2" value="1.7920497443103232" />
+      <entry key="S5" value="3.310444479123721" />
+      <entry key="S10" value="4.870911627750745" />
+      <entry key="S30" value="10.23753515399882" />
+      <entry key="S60" value="19.333243285805448" />
+      <entry key="M2" value="37.7969780521724" />
+      <entry key="M5" value="96.08689220327896" />
+      <entry key="M10" value="184.03277434603592" />
+      <entry key="M15" value="255.76405099276016" />
+      <entry key="M30" value="419.1359331653399" />
+      <entry key="H1" value="670.4768128566283" />
+      <entry key="H2" value="1026.7477301273411" />
+      <entry key="H4" value="1461.8231792888216" />
+      <entry key="D1" value="3266.4857629744274" />
+      <entry key="W1" value="16206.432850415647" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -396,7 +402,7 @@
       <method v="2" />
     </configuration>
     <configuration name="Player (Current Scene)" type="GodotCurrentScene" factoryName="Godot Current Scene" launchSource="FROM_GODOT_EDITOR">
-      <option name="EXE_PATH" value="C:\Users\Lucas\Documents\Godot\Godot_v4.7.2-stable_mono_win64.exe" />
+      <option name="EXE_PATH" value="$PROJECT_DIR$/../../Godot_v4.7.2-stable_mono_win64.exe" />
       <option name="PROGRAM_PARAMETERS" value="" />
       <option name="WORKING_DIRECTORY" value="C:\Users\Lucas\Documents\Godot\projects\pixel-dungeon-3d" />
       <option name="PASS_PARENT_ENVS" value="1" />
@@ -412,7 +418,7 @@
       </method>
     </configuration>
     <configuration name="Editor" type="RunExe" factoryName=".NET Executable">
-      <option name="EXE_PATH" value="C:\Users\Lucas\Documents\Godot\Godot_v4.7.2-stable_mono_win64.exe" />
+      <option name="EXE_PATH" value="$PROJECT_DIR$/../../Godot_v4.7.2-stable_mono_win64.exe" />
       <option name="PROGRAM_PARAMETERS" value="--path &quot;./&quot; --editor" />
       <option name="WORKING_DIRECTORY" value="C:\Users\Lucas\Documents\Godot\projects\pixel-dungeon-3d" />
       <option name="PASS_PARENT_ENVS" value="1" />
@@ -428,7 +434,7 @@
       </method>
     </configuration>
     <configuration name="Player" type="RunExe" factoryName=".NET Executable">
-      <option name="EXE_PATH" value="C:\Users\Lucas\Documents\Godot\Godot_v4.7.2-stable_mono_win64.exe" />
+      <option name="EXE_PATH" value="$PROJECT_DIR$/../../Godot_v4.7.2-stable_mono_win64.exe" />
       <option name="PROGRAM_PARAMETERS" value="--path &quot;./&quot;" />
       <option name="WORKING_DIRECTORY" value="C:\Users\Lucas\Documents\Godot\projects\pixel-dungeon-3d" />
       <option name="PASS_PARENT_ENVS" value="1" />
@@ -493,15 +499,7 @@
       <workItem from="1796432246703" duration="6570000" />
       <workItem from="1796516651830" duration="43000" />
       <workItem from="1797032798713" duration="5014000" />
-      <workItem from="1797163302217" duration="5794000" />
-    </task>
-    <task id="LOCAL-00062" summary="feat(items): melee weapons&#10;MeleeWeapon and its eleven weapons port with their Java stats:&#10;- STR is 8 + 2 * tier, min is tier, and max is (tier^2 - tier + 10) / ACU * DLY in float, so the War Hammer's is 24&#10;- each upgrade lowers STR by 1 and adds 1 to min and tier to max, and a degrade does the reverse&#10;- a broken weapon falls back to its base range&#10;- random() keeps the enchant roll, and Enchantment.random()'s roll behind it, so seeded streams match the Java&#10;&#10;The Short Sword starts at STR 11 with a max of 12. TODO: reforge.">
-      <option name="closed" value="true" />
-      <created>1792705268771</created>
-      <option name="number" value="00062" />
-      <option name="presentableId" value="LOCAL-00062" />
-      <option name="project" value="LOCAL" />
-      <updated>1792705268771</updated>
+      <workItem from="1797163302217" duration="9968000" />
     </task>
     <task id="LOCAL-00063" summary="feat(items): melee weapon info and price&#10;MeleeWeapon.info() ports the Java text:&#10;&#10;- the quality and tier&#10;- the average damage when the level is known, or the typical damage and strength with the too-heavy warning when it is not&#10;- the fast, slow, accurate and inaccurate sentence with its &quot;and&quot; or &quot;but&quot;&#10;- the balancing lines&#10;- the strength penalty and bonus for a known weapon in the pack&#10;- the held and cursed lines, and the malevolent magic line&#10;&#10;The price doubles per tier through considerState. TODO: enchanted text and price.">
       <option name="closed" value="true" />
@@ -887,7 +885,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797186645716</updated>
     </task>
-    <option name="localTasksCounter" value="111" />
+    <task id="LOCAL-00111" summary="feat(generator): register every wand and ring; a random item rolls over 181">
+      <option name="closed" value="true" />
+      <created>1797187583602</created>
+      <option name="number" value="00111" />
+      <option name="presentableId" value="LOCAL-00111" />
+      <option name="project" value="LOCAL" />
+      <updated>1797187583602</updated>
+    </task>
+    <option name="localTasksCounter" value="112" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -908,7 +914,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="feat(core): reforge a Short Sword into another melee weapon's upgrade&#10;A Short Sword above level 0 offers REFORGE: it leaves the hand or pack, the player picks a melee weapon, and that weapon takes a safe upgrade for two turns while the sword is used up. Cancelling returns the sword to where it was." />
     <MESSAGE value="feat(core): potions and scrolls spawn, with the strength, upgrade and enchantment quotas&#10;Ten potions and all twelve scrolls join the Generator registry, so a random item can now be a potion or a scroll; Liquid Flame and Frost stay out. Level.create adds the Strength, Upgrade and Enchantment quota items it was already counting, and a Scroll of Upgrade never lands on a fire trap. GeneratorTests, LevelPipelineTests and ItemIntegrationTests follow the new item mix.&#10;RegularLevel_CreateItems_NeverDropsAScrollOfUpgradeOntoAnArmedFireTrap also sets Dungeon.Level before Create(), a plan correction: Level.Drop only presses a cell (springing an armed trap into INACTIVE_TRAP) when Dungeon.Level is set, so the invariant it checks was otherwise never exercised." />
     <MESSAGE value="feat(view): sprite states, reading, fading in, flash, splash, sparkle and gases&#10;CharView fades an invisible char to 0.4 alpha, floats a levitating one, lifts and settles while reading, and fades a teleported char in. GameScene draws each gas as translucent per-cell boxes, flashes the screen, splashes shattered potions, sparkles revealed cells, colours and armours mirror images, re-adds sprite states when a view is linked, and cancels a pending cell selection before any window. Dialogs that ignore Back stay up until one of their options is chosen." />
     <MESSAGE value="feat(view): potion and scroll swatches, selection modes, gas descriptions&#10;Potions draw as flasks in their splash colours and scrolls as parchment tinted by rune. The bag window enables slots for the upgradeable, unidentified, weapon, armour and enchantable selections, and tints unidentified items. Examining a cell adds the description of each gas on it." />
@@ -933,7 +938,8 @@
     <MESSAGE value="fix(wands): disintegration and avalanche use the spec's colors" />
     <MESSAGE value="feat(wands): reach and the swap effect" />
     <MESSAGE value="feat(wands): the wand holster and magic missile's disenchant" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat(wands): the wand holster and magic missile's disenchant" />
+    <MESSAGE value="feat(generator): register every wand and ring; a random item rolls over 181" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat(generator): register every wand and ring; a random item rolls over 181" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

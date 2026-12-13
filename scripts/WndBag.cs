@@ -5,6 +5,7 @@ using PixelDungeon.Core.Actors.Hero;
 using PixelDungeon.Core.Items;
 using PixelDungeon.Core.Items.Armor;
 using PixelDungeon.Core.Items.Bags;
+using PixelDungeon.Core.Items.Wands;
 using PixelDungeon.Core.Items.Weapon.Melee;
 using PixelDungeon.Core.Plants;
 using PixelDungeon.Core.Sprites;
@@ -144,7 +145,7 @@ public partial class WndBag : Window
             stuff.Backpack,
             stuff.GetItem<SeedPouch>(),
             // TODO: ScrollHolder tab
-            // TODO: WandHolster tab,
+            stuff.GetItem<WandHolster>(),
             stuff.GetItem<Keyring>()
         ];
         foreach (var bag in bags)
@@ -262,8 +263,10 @@ public partial class WndBag : Window
                 return item is MeleeWeapon or Armor;
             case BagMode.Seed:
                 return item is Plant.Seed;
+            case BagMode.Wand:
+                return item is Wand;
             default:
-                // TODO: WAND, FOR_SALE
+                // TODO: FOR_SALE
                 return false;
         }
     }

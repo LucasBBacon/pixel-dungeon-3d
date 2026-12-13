@@ -10,6 +10,7 @@ using PixelDungeon.Core.Actors.Mobs;
 using PixelDungeon.Core.Actors.Mobs.Npcs;
 using PixelDungeon.Core.Items;
 using PixelDungeon.Core.Items.Bags;
+using PixelDungeon.Core.Items.Wands;
 using PixelDungeon.Core.Levels;
 using PixelDungeon.Core.Levels.Features;
 using PixelDungeon.Core.Plants;
@@ -56,7 +57,8 @@ public partial class GameScene : Node3D, IGameView
         [typeof(Albino)] = new Color(0.92f, 0.90f, 0.88f),
         [typeof(Gnoll)] = new Color(0.45f, 0.30f, 0.15f),
         [typeof(Crab)] = new Color(0.85f, 0.35f, 0.12f),
-        [typeof(Rat)] = new Color(0.40f, 0.35f, 0.45f),
+        [typeof(Swarm)] = new Color(0.40f, 0.35f, 0.45f),
+        [typeof(WandOfFlock.Sheep)] = new Color(0.93f, 0.93f, 0.93f),
         [typeof(MirrorImage)] = new Color(0.55f, 0.70f, 1.00f),
     };
 
@@ -814,18 +816,12 @@ public partial class GameScene : Node3D, IGameView
     public void Missile(int from, int to, Item item, Action onComplete) =>
         MissileView.Launch(this, from, to, item, onComplete);
 
-    // TODO: a glowing cube with a fading trail
-    public void MagicMissile(MagicMissileKind kind, int from, int to, Action onComplete) => onComplete();
+    public void MagicMissile(MagicMissileKind kind, int from, int to, Action onComplete) =>
+        MagicMissileView.Launch(this, kind, from, to, onComplete);
 
-    // TODO: a fading beam
-    public void DeathRay(int from, int to)
-    {
-    }
+    public void DeathRay(int from, int to) => DeathRayView.Launch(this, from, to);
 
-    // TODO: a ring spreading on water
-    public void Ripple(int cell)
-    {
-    }
+    public void Ripple(int cell) => RippleView.Launch(this, cell);
 
     public void RefreshQuickSlots()
     {

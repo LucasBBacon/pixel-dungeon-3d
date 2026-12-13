@@ -115,6 +115,38 @@ public static class ItemVisuals
         [ItemSpriteSheet.Bomb] = new Style(new Color(0.08f, 0.08f, 0.09f), new Vector3(0.2f, 0.2f, 0.2f)),
         [ItemSpriteSheet.IncendiaryDart] = new Style(new Color(0.95f, 0.35f, 0.15f), DartSize),
 
+        // Wands: thin rods in the wood's color, Magic Missile is blue.
+        [ItemSpriteSheet.WandHolly] = Wand(0xE8E0C8),
+        [ItemSpriteSheet.WandYew] = Wand(0xA0522D),
+        [ItemSpriteSheet.WandEbony] = Wand(0x2A2420),
+        [ItemSpriteSheet.WandCherry] = Wand(0x9B3B2B),
+        [ItemSpriteSheet.WandTeak] = Wand(0xB8864B),
+        [ItemSpriteSheet.WandRowan] = Wand(0xC06040),
+        [ItemSpriteSheet.WandWillow] = Wand(0xC8B878),
+        [ItemSpriteSheet.WandMahogany] = Wand(0x6B2E1E),
+        [ItemSpriteSheet.WandBamboo] = Wand(0xC8C060),
+        [ItemSpriteSheet.WandPurpleheart] = Wand(0x7A3A7A),
+        [ItemSpriteSheet.WandOak] = Wand(0xA07840),
+        [ItemSpriteSheet.WandBirch] = Wand(0xE0D8C0),
+        [ItemSpriteSheet.WandMagicMissile] = Wand(0x6699FF),
+
+        // Rings: small flat squares in the gem's color
+        [ItemSpriteSheet.RingDiamond] = Gem(0xF0F8FF),
+        [ItemSpriteSheet.RingOpal] = Gem(0xC8E0E8),
+        [ItemSpriteSheet.RingGarnet] = Gem(0x7B1E2B),
+        [ItemSpriteSheet.RingRuby] = Gem(0xCC1133),
+        [ItemSpriteSheet.RingAmethyst] = Gem(0x9966CC),
+        [ItemSpriteSheet.RingTopaz] = Gem(0xFFC040),
+        [ItemSpriteSheet.RingOnyx] = Gem(0x202020),
+        [ItemSpriteSheet.RingTourmaline] = Gem(0x2E8B57),
+        [ItemSpriteSheet.RingEmerald] = Gem(0x22AA55),
+        [ItemSpriteSheet.RingSapphire] = Gem(0x2244AA),
+        [ItemSpriteSheet.RingQuartz] = Gem(0xE8E8E8),
+        [ItemSpriteSheet.RingAgate] = Gem(0xB0704A),
+
+        // The wand holster: a leather box.
+        [ItemSpriteSheet.Holster] = new Style(CharView.FromArgb(0xFF7A4A2A), new Vector3(0.25f, 0.2f, 0.25f)),
+
         // The catalogue's unknown rows (WndCatalogus)
         [ItemSpriteSheet.Smth] = new Style(CharView.FromArgb(0xFF808080), new Vector3(0.25f, 0.25f, 0.25f)),
     };
@@ -122,6 +154,10 @@ public static class ItemVisuals
     private static Style Flask(int image) => new(CharView.FromArgb(Potion.SplashColor(image)), PotionSize);
 
     private static Style Seed(uint rgb) => new(CharView.FromArgb(0xFF000000 | rgb), new Vector3(0.14f, 0.05f, 0.14f));
+
+    private static Style Wand(uint rgb) => new(CharView.FromArgb(0xFF000000 | rgb), new Vector3(0.4f, 0.04f, 0.04f));
+    
+    private static Style Gem(uint rgb) => new(CharView.FromArgb(0xFF000000 | rgb), new Vector3(0.12f, 0.03f, 0.12f));
 
     private static Style Rune(uint argb) => new(Parchment.Lerp(CharView.FromArgb(argb), RuneBlend), ScrollSize);
 

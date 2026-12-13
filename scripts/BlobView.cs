@@ -4,6 +4,7 @@ using Godot;
 using PixelDungeon.Core;
 using PixelDungeon.Core.Actors.Blobs;
 using PixelDungeon.Core.Levels;
+using PixelDungeon.Core.Utils;
 
 namespace PixelDungeon.Client;
 
@@ -41,6 +42,13 @@ public partial class BlobView : Node3D
     {
         var view = new BlobView { Name = blob.GetType().Name, _blob = blob };
         view._tint = Tints.TryGetValue(blob.GetType(), out var tint) ? tint : Colors.White;
+        if (blob is Regrowth && Dungeon.Level != null)
+        {
+            // Regrowth pours LeafParticle.LEVEL_SPECIFIC: the level's leaf midpoint, drawn at the gas alpha formula
+            view._tint =
+                CharView.FromArgb(ColorMath.Midpoint(Dungeon.Level.Color1, Dungeon.Level.Color2) | 0xFF000000u);
+        }
+
         view._fire = blob is Fire;
         view._confusion = blob is ConfusionGas;
         view._alchemy = blob is Alchemy;
