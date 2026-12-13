@@ -245,6 +245,33 @@ public static class Generator
 
         [typeof(Bomb)] = () => new Bomb(),
 
+        [typeof(Wands.WandOfTeleportation)] = () => new Wands.WandOfTeleportation(),
+        [typeof(Wands.WandOfSlowness)] = () => new Wands.WandOfSlowness(),
+        [typeof(Wands.WandOfFirebolt)] = () => new Wands.WandOfFirebolt(),
+        [typeof(Wands.WandOfRegrowth)] = () => new Wands.WandOfRegrowth(),
+        [typeof(Wands.WandOfPoison)] = () => new Wands.WandOfPoison(),
+        [typeof(Wands.WandOfBlink)] = () => new Wands.WandOfBlink(),
+        [typeof(Wands.WandOfLightning)] = () => new Wands.WandOfLightning(),
+        [typeof(Wands.WandOfAmok)] = () => new Wands.WandOfAmok(),
+        [typeof(Wands.WandOfReach)] = () => new Wands.WandOfReach(),
+        [typeof(Wands.WandOfFlock)] = () => new Wands.WandOfFlock(),
+        [typeof(Wands.WandOfMagicMissile)] = () => new Wands.WandOfMagicMissile(), // weight 0: never rolls
+        [typeof(Wands.WandOfDisintegration)] = () => new Wands.WandOfDisintegration(),
+        [typeof(Wands.WandOfAvalanche)] = () => new Wands.WandOfAvalanche(),
+
+        [typeof(Rings.RingOfMending)] = () => new Rings.RingOfMending(),
+        [typeof(Rings.RingOfDetection)] = () => new Rings.RingOfDetection(),
+        [typeof(Rings.RingOfShadows)] = () => new Rings.RingOfShadows(),
+        [typeof(Rings.RingOfPower)] = () => new Rings.RingOfPower(),
+        [typeof(Rings.RingOfHerbalism)] = () => new Rings.RingOfHerbalism(),
+        [typeof(Rings.RingOfAccuracy)] = () => new Rings.RingOfAccuracy(),
+        [typeof(Rings.RingOfEvasion)] = () => new Rings.RingOfEvasion(),
+        [typeof(Rings.RingOfSatiety)] = () => new Rings.RingOfSatiety(),
+        [typeof(Rings.RingOfHaste)] = () => new Rings.RingOfHaste(),
+        [typeof(Rings.RingOfElements)] = () => new Rings.RingOfElements(),
+        [typeof(Rings.RingOfHaggler)] = () => new Rings.RingOfHaggler(), // weight 0: never rolls
+        [typeof(Rings.RingOfThorns)] = () => new Rings.RingOfThorns(), // weight 0: never rolls
+
         [typeof(Plants.Firebloom.Seed)] = () => new Plants.Firebloom.Seed(),
         [typeof(Plants.Icecap.Seed)] = () => new Plants.Icecap.Seed(),
         [typeof(Plants.Sorrowmoss.Seed)] = () => new Plants.Sorrowmoss.Seed(),

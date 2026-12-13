@@ -6,7 +6,9 @@ using PixelDungeon.Core.Items.Bags;
 using PixelDungeon.Core.Items.Food;
 using PixelDungeon.Core.Items.Keys;
 using PixelDungeon.Core.Items.Potions;
+using PixelDungeon.Core.Items.Rings;
 using PixelDungeon.Core.Items.Scrolls;
+using PixelDungeon.Core.Items.Wands;
 using PixelDungeon.Core.Items.Weapon;
 using PixelDungeon.Core.Items.Weapon.Melee;
 using PixelDungeon.Core.Items.Weapon.Missiles;
@@ -126,12 +128,49 @@ public class GeneratorTests : DungeonFixture
 
     private static readonly float[] ScrollChances = [30, 10, 15, 10, 15, 12, 8, 8, 4, 6, 0, 1];
 
+    private static readonly Type[] WandClasses =
+    [
+        typeof(WandOfTeleportation),
+        typeof(WandOfSlowness),
+        typeof(WandOfFirebolt),
+        typeof(WandOfRegrowth),
+        typeof(WandOfPoison),
+        typeof(WandOfBlink),
+        typeof(WandOfLightning),
+        typeof(WandOfAmok),
+        typeof(WandOfReach),
+        typeof(WandOfFlock),
+        typeof(WandOfMagicMissile),
+        typeof(WandOfDisintegration),
+        typeof(WandOfAvalanche)
+    ];
+
+    private static readonly float[] WandChances = [10, 10, 15, 6, 10, 11, 15, 10, 6, 10, 0, 5, 5];
+
+    private static readonly Type[] RingClasses =
+    [
+        typeof(RingOfMending),
+        typeof(RingOfDetection),
+        typeof(RingOfShadows),
+        typeof(RingOfPower),
+        typeof(RingOfHerbalism),
+        typeof(RingOfAccuracy),
+        typeof(RingOfEvasion),
+        typeof(RingOfSatiety),
+        typeof(RingOfHaste),
+        typeof(RingOfElements),
+        typeof(RingOfHaggler),
+        typeof(RingOfThorns)
+    ];
+
+    private static readonly float[] RingChances = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0];
+
     [Fact]
     public void Random_OverManySeeds_ReturnsGoldWeaponsArmourPotionsScrollsBombsAndSeeds()
     {
         Dungeon.Depth = 1;
         var seen = new HashSet<Generator.Category>();
-        for (var seed = 1; seed <= 400; seed++)
+        for (var seed = 1; seed <= 1500; seed++)
         {
             Random.Seed(seed);
             Generator.Reset();
@@ -160,14 +199,20 @@ public class GeneratorTests : DungeonFixture
                 case Plant.Seed:
                     seen.Add(Generator.Category.Seed);
                     break;
+                case Wand:
+                    seen.Add(Generator.Category.Wand);
+                    break;
+                case Ring:
+                    seen.Add(Generator.Category.Ring);
+                    break;
                 default:
                     Assert.Fail($"seed {seed}: {item?.GetType().Name ?? "null"}");
                     break;
             }
         }
 
-        // Each category is at least a 10-in-175 draw, so 400 seeds miss one with a chance below 1e-10
-        Assert.Equal(7, seen.Count);
+        // Each category is at least a 2-in-181 draw, so 1500 seeds miss one with a chance below 1e-10
+        Assert.Equal(9, seen.Count);
     }
 
     [Fact]
@@ -193,10 +238,62 @@ public class GeneratorTests : DungeonFixture
     }
 
     [Fact]
-    public void RandomCategory_WithRegisteredClass_ReturnsNull()
+    public void RandomCategory_WandAndRing_RollOnlyTheirWeightedClasses()
     {
-        Assert.Null(Generator.Random(Generator.Category.Wand));
-        Assert.Null(Generator.Random(Generator.Category.Ring));
+        var wands = new HashSet<Type>();
+        var rings = new HashSet<Type>();
+        for (var seed = 1; seed <= 2000; seed++)
+        {
+            Random.Seed(seed);
+            Generator.Reset();
+            wands.Add(Generator.Random(Generator.Category.Wand).GetType());
+            Generator.Reset();
+            rings.Add(Generator.Random(Generator.Category.Ring).GetType());
+        }
+
+        Assert.DoesNotContain(typeof(WandOfMagicMissile), wands);
+        Assert.DoesNotContain(typeof(RingOfHaggler), rings);
+        Assert.DoesNotContain(typeof(RingOfThorns), rings);
+        Assert.Equal(
+            WandClasses.Where(t => t != typeof(WandOfMagicMissile)).OrderBy(t => t.Name),
+            wands.OrderBy(t => t.Name));
+        Assert.Equal(
+            RingClasses.Where(t => t != typeof(RingOfHaggler) && t != typeof(RingOfThorns)).OrderBy(t => t.Name),
+            rings.OrderBy(t => t.Name));
+    }
+
+    [Fact]
+    public void RandomWand_UsesWandRandom_AndRingUsesRingRandom()
+    {
+        Assert.Equal(113f, WandChances.Sum());
+        Assert.Equal(10f, RingChances.Sum());
+        for (var seed = 1; seed <= 200; seed++)
+        {
+            Random.Seed(seed);
+            Generator.Reset();
+            var wand = Assert.IsType<Wand>(Generator.Random(Generator.Category.Wand), exactMatch: false);
+            var afterWand = Random.Float();
+            Random.Seed(seed);
+            var expectedWand = (Wand)Activator.CreateInstance(WandClasses[Random.Chances(WandChances)]);
+            Assert.NotNull(expectedWand);
+            expectedWand.Random(); // upgrade on a 50 % roll, twice on a further 15 %
+            Assert.Equal(expectedWand.GetType(), wand.GetType());
+            Assert.Equal(expectedWand.Level(), wand.Level());
+            Assert.Equal(Random.Float(), afterWand);
+
+            Random.Seed(seed);
+            Generator.Reset();
+            var ring = Assert.IsType<Ring>(Generator.Random(Generator.Category.Ring), exactMatch: false);
+            var afterRing = Random.Float();
+            Random.Seed(seed);
+            var expectedRing = (Ring)Activator.CreateInstance(RingClasses[Random.Chances(RingChances)]);
+            Assert.NotNull(expectedRing);
+            expectedRing.Random(); // a level of 1 to 3, cursed and degraded on a 30 % roll
+            Assert.Equal(expectedRing.GetType(), ring.GetType());
+            Assert.Equal(expectedRing.Level(), ring.Level());
+            Assert.Equal(expectedRing.Cursed, ring.Cursed);
+            Assert.Equal(Random.Float(), afterRing);
+        }
     }
 
     [Fact]
@@ -240,9 +337,9 @@ public class GeneratorTests : DungeonFixture
     }
 
     [Fact]
-    public void Registry_HoldsGold_AndEveryPortedWeaponsArmorFoodPotionAndScroll()
+    public void Registry_HoldsEveryWandAndRing_AlongsideTheOtherPortedClasses()
     {
-        // 1 + 17 + 5 + 3 + 2 + 12 + 12 + 1 = 53
+        // 1 + 17 + 5 + 3 + 2 + 12 + 12 + 1 + 8 + 13 + 12 = 86
         // TODO: boomerang
         var expected = new[] { typeof(Gold) }
             .Concat(WeaponClasses)
@@ -257,6 +354,8 @@ public class GeneratorTests : DungeonFixture
             .Concat(PotionClasses)
             .Concat(ScrollClasses)
             .Concat([typeof(Bomb)])
+            .Concat(WandClasses)
+            .Concat(RingClasses)
             .Concat([
                 typeof(Firebloom.Seed),
                 typeof(Icecap.Seed),
@@ -281,6 +380,9 @@ public class GeneratorTests : DungeonFixture
         Assert.IsType<MysteryMeat>(Generator.Random(typeof(MysteryMeat)));
         var darts = Assert.IsType<Dart>(Generator.Random(typeof(Dart)));
         Assert.InRange(darts.Quantity(), 5, 14);
+        Assert.IsType<WandOfMagicMissile>(Generator.Random(typeof(WandOfMagicMissile)));
+        Assert.IsType<RingOfHaggler>(Generator.Random(typeof(RingOfHaggler)));
+        Assert.IsType<RingOfThorns>(Generator.Random(typeof(RingOfThorns)));
     }
 
     [Theory]
