@@ -98,6 +98,39 @@ public class FakeCharView : ICharView
         }
     }
 
+    public readonly List<bool> Sprints = new();
+
+    public bool Sprint(bool on)
+    {
+        Sprints.Add(on);
+        return on;
+    }
+
+    public readonly List<(int From, int To)> Jumps = new();
+    public bool HoldJumps;
+    private readonly Queue<Action> _heldJumps = new();
+
+    public void Jump(int from, int to, Action onComplete)
+    {
+        Jumps.Add((from, to));
+        if (HoldJumps)
+        {
+            _heldJumps.Enqueue(onComplete);
+        }
+        else
+        {
+            onComplete?.Invoke();
+        }
+    }
+
+    public void CompleteJumps()
+    {
+        while (_heldJumps.Count > 0)
+        {
+            _heldJumps.Dequeue()?.Invoke();
+        }
+    }
+
     public bool Visible { get; set; } = true;
 
     public bool IsMoving => IsMovingFlag;

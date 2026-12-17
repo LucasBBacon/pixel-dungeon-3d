@@ -7,6 +7,7 @@ public sealed class WindowRequest
     public readonly string[] Options;
     public readonly Action<int> OnSelect;
     public readonly bool IgnoresBack;
+    public bool Highlighted { get; init; }
 
     public WindowRequest(string title,
         string body,

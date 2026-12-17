@@ -79,7 +79,7 @@ public sealed class NullGameView : IGameView
     }
 
     // no flight to wait for, so the throw resolves at once, tests and headless Core need this
-    public void Missile(int from, int to, Item item, Action onComplete) => onComplete();
+    public void Missile(int from, int to, Item item, Action onComplete) => onComplete?.Invoke();
 
     public void RefreshQuickSlots()
     {

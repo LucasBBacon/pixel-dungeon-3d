@@ -29,6 +29,7 @@ public abstract class DungeonFixture : IDisposable
     protected DungeonFixture()
     {
         Dungeon.Reset();
+        StartScene.CurClass = HeroClass.Rogue;
         PathFinder.SetMapSize(Level.Width, Level.Height);
         Random.Seed(1);
         View = new RecordingGameView();
@@ -39,6 +40,7 @@ public abstract class DungeonFixture : IDisposable
     public void Dispose()
     {
         GameScene.Instance = NullGameView.Instance;
+        StartScene.CurClass = HeroClass.Rogue;
         Dungeon.Reset();
     }
 

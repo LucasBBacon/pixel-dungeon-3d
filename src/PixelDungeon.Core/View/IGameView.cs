@@ -25,7 +25,7 @@ public interface IGameView
     void GameOver();
     void PickUp(Item item); // Toolbar.pickup, fly the item into the backpack button
     void SelectCell(ICellListener listener); // next cell selection goes to the listener
-    void Missile(int from, int to, Item item, Action onComplete); // MissileSprite.reset, call onComplete exactly once
+    void Missile(int from, int to, Item item, Action onComplete); // MissileSprite.reset, calls onComplete exactly once if non-null
     void RefreshQuickSlots(); // QuickSlot.Refresh()
     void ShowBag(Bag bag); // GameScene.show(new WndBag(bag, null, ALL, null))
     void SelectItem(Action<Item> listener, BagMode mode, string title); // GameScene.selectItem: choose from the last bag, null on cancel

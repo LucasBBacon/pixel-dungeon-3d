@@ -103,7 +103,7 @@ public class RecordingGameView : IGameView
         }
         else
         {
-            onComplete();
+            onComplete?.Invoke();
         }
     }
 
@@ -178,7 +178,7 @@ public class RecordingGameView : IGameView
     // what a click on a cell does to the listener the core installed last
     public void Answer(int? cell) => Listeners[^1].OnSelect(cell);
 
-    public void CompleteMissile() => _heldMissiles.Dequeue()();
+    public void CompleteMissile() => _heldMissiles.Dequeue()?.Invoke();
 
     public void CompleteMagicMissile() => _heldMagicMissiles.Dequeue()();
 

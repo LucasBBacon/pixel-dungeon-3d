@@ -1,8 +1,10 @@
 using PixelDungeon.Core;
 using PixelDungeon.Core.Actors;
 using PixelDungeon.Core.Actors.Blobs;
+using PixelDungeon.Core.Actors.Hero;
 using PixelDungeon.Core.Actors.Mobs;
 using PixelDungeon.Core.Items;
+using PixelDungeon.Core.Items.Weapon.Missiles;
 using PixelDungeon.Core.Plants;
 using PixelDungeon.Core.Scenes;
 using PixelDungeon.Core.Tests.Levels;
@@ -11,8 +13,75 @@ using PixelDungeon.Core.View;
 
 namespace PixelDungeon.Core.Tests.View;
 
-public class SeamTest : DungeonFixture
+public class SeamTests : DungeonFixture
 {
+    [Fact]
+    public void NullCharView_Sprint_ReturnsItsArgument()
+    {
+        Assert.True(NullCharView.Instance.Sprint(true));
+        Assert.False(NullCharView.Instance.Sprint(false));
+    }
+
+    [Fact]
+    public void NullCharView_Jump_CallsBackAtOnce()
+    {
+        int calls = 0;
+        NullCharView.Instance.Jump(1, 2, () => calls++);
+        NullCharView.Instance.Jump(1, 2, null);
+        Assert.Equal(1, calls);
+    }
+
+    [Fact]
+    public void NullGameView_Missile_AcceptsANullCallback()
+    {
+        NullGameView.Instance.Missile(1, 2, new Dart(), null);
+    }
+
+    [Fact]
+    public void RecordingGameView_UnheldMissileWithNullCallback_IsRecordedSafely()
+    {
+        View.Missile(1, 2, new Dart(), null);
+        Assert.Single(View.Missiles);
+    }
+
+    [Fact]
+    public void RecordingGameView_HeldMissileWithNullCallback_CompletesSafely()
+    {
+        View.HoldMissiles = true;
+        View.Missile(1, 2, new Dart(), null);
+        View.CompleteMissile();
+        Assert.Single(View.Missiles);
+    }
+
+    [Fact]
+    public void FakeCharView_HeldJump_CompletesOnRequest()
+    {
+        var view = new FakeCharView { HoldJumps = true };
+        int calls = 0;
+        view.Jump(3, 9, () => calls++);
+        Assert.Equal(0, calls);
+        view.CompleteJumps();
+        Assert.Equal(1, calls);
+        Assert.Equal((3, 9), view.Jumps[0]);
+    }
+
+    [Fact]
+    public void WindowRequest_Highlighted_DefaultsToFalse()
+    {
+        Assert.False(WindowRequest.Message("x").Highlighted);
+        Assert.True(new WindowRequest("t", "b", ["a"], null) { Highlighted = true }.Highlighted);
+    }
+
+    [Fact]
+    public void DungeonFixture_ResetsStartSceneCurClassToRogue()
+    {
+        StartScene.CurClass = HeroClass.Mage;
+        Assert.Equal(HeroClass.Rogue, new SeamTests().CurClassAfterSetup());
+    }
+
+    private HeroClass CurClassAfterSetup() => StartScene.CurClass;
+
+
     [Fact]
     public void GameScene_DefaultsToNullView_AndCanBeReplaced()
     {
@@ -386,7 +455,7 @@ public class SeamTest : DungeonFixture
         NullGameView.Instance.Ripple(1);
         Assert.True(a == 1 && b == 1);
     }
-    
+
     [Fact]
     public void FakeCharView_HeldSlides_CompleteInOrder()
     {

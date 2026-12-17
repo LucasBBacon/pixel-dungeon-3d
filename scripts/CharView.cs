@@ -516,6 +516,19 @@ public partial class CharView : Node3D, ICharView
         slide.TweenCallback(Callable.From(() => onComplete?.Invoke()));
     }
 
+    // WandOfBlink.appear: sprite.alpha(0), then AlphaTweener to 1 over 0.4 s
+
+    // TODO: add sprint hop
+    public bool Sprint(bool on) => on;
+
+    // TODO: animate jump
+    public void Jump(int from, int to, Action onComplete)
+    {
+        KillMotion();
+        Position = LevelRenderer.CellToWorld(to);
+        onComplete?.Invoke();
+    }
+
     public void FadeIn()
     {
         var c = _material.AlbedoColor;
