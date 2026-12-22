@@ -1,3 +1,5 @@
+using PixelDungeon.Core.Actors.Buffs;
+using PixelDungeon.Core.Actors.Hero;
 using PixelDungeon.Core.Items;
 using PixelDungeon.Core.Items.Rings;
 using PixelDungeon.Core.Scenes;
@@ -34,9 +36,14 @@ public static class HighGrass
             }
         }
 
-        // TODO: warden gains barkskin and doubles leaf burst 4 -> 8
-
         var leaves = 4;
+
+        if (ch is Hero { SubClass: HeroSubClass.Warden })
+        {
+            Buff.Affect<Barkskin>(ch).Level(ch.HT / 3);
+            leaves = 8;
+        }
+
         GameScene.Splash(pos, ColorMath.Midpoint(Dungeon.Level.Color1, Dungeon.Level.Color2), leaves);
 
         Dungeon.Observe();

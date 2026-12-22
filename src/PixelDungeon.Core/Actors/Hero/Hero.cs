@@ -6,6 +6,8 @@ using PixelDungeon.Core.Items.Keys;
 using PixelDungeon.Core.Items.Potions;
 using PixelDungeon.Core.Items.Rings;
 using PixelDungeon.Core.Items.Scrolls;
+using PixelDungeon.Core.Items.Wands;
+using PixelDungeon.Core.Items.Weapon.Melee;
 using PixelDungeon.Core.Items.Weapon.Missiles;
 using PixelDungeon.Core.Levels;
 using PixelDungeon.Core.Levels.Features;
@@ -206,7 +208,12 @@ public class Hero : Char
         var dr = Belongings.Armor != null
             ? Math.Max(Belongings.Armor.Dr(), 0)
             : 0;
-        // TODO: barkskin level adds to dr
+        var barkskin = GetBuff<Barkskin>();
+        if (barkskin != null)
+        {
+            dr += barkskin.Level();
+        }
+
         return dr;
     }
 
@@ -223,8 +230,9 @@ public class Hero : Char
             dmg = Str() > 10 ? Random.IntRange(1, Str() - 9) : 1;
         }
 
-        // TODO: Fury multiplier x 1.5
-        return dmg;
+        return GetBuff<Fury>() != null
+            ? (int)(dmg * 1.5f)
+            : dmg;
     }
 
     public override float Speed()
@@ -239,8 +247,9 @@ public class Hero : Char
         else
         {
             var speed = base.Speed();
-            // TODO: sprinting freerunner
-            return speed;
+            return Sprite.Sprint(SubClass == HeroSubClass.Freerunner && !IsStarving())
+                ? 1.6f * speed
+                : speed;
         }
     }
 
@@ -678,11 +687,48 @@ public class Hero : Char
     public override int AttackProc(Char enemy, int damage)
     {
         var wep = RangedWeapon ?? Belongings.Weapon;
-        if (wep != null)
-        {
-            wep.Proc(this, enemy, damage);
+        if (wep == null) return damage;
+        wep.Proc(this, enemy, damage);
 
-            // TODO: gladiator combo, battlemage wand charges, etc...
+        switch (SubClass)
+        {
+            case HeroSubClass.Gladiator:
+                if (wep is MeleeWeapon)
+                {
+                    damage += Buff.Affect<Combo>(this).Hit(enemy, damage);
+                }
+
+                break;
+            case HeroSubClass.Battlemage:
+                if (wep is Wand)
+                {
+                    var wand = (Wand)wep;
+                    if (wand.CurCharges >= wand.MaxCharges)
+                    {
+                        wand.Use();
+                    }
+                    else if (damage > 0)
+                    {
+                        wand.CurCharges++;
+                        wand.UpdateQuickslot();
+
+                        ScrollOfRecharging.Charge(this);
+                    }
+
+                    damage += wand.CurCharges;
+                }
+
+                goto case HeroSubClass.Sniper;
+            case HeroSubClass.Sniper:
+                if (RangedWeapon != null)
+                {
+                    Buff.Prolong<SnipersMark>(this, AttackDelay() * 1.1f).Object = enemy.Id();
+                }
+
+                break;
+
+            default:
+                break;
         }
 
         return damage;
@@ -719,7 +765,10 @@ public class Hero : Char
         RestoreHealth = false;
         base.Damage(dmg, src);
 
-        // TODO: beserker gains fury below HT * Fury.Level
+        if (SubClass == HeroSubClass.Beserker && 0 < HP && HP <= HT * Fury.Level)
+        {
+            Buff.Affect<Fury>(this);
+        }
     }
 
     private void CheckVisibleMobs()
@@ -901,7 +950,18 @@ public class Hero : Char
             // TODO: Badges.ValidateLevelReached()
         }
 
-        // TODO: warlock heals min(HT - HP, 1 + (depth - 1) / 5) and satisfies hunger by 10
+        if (SubClass == HeroSubClass.Warlock)
+        {
+            var value = Math.Min(HT - HP, 1 + (Dungeon.Depth - 1) / 5);
+            if (value > 0)
+            {
+                HP += value;
+                Sprite.Burst(0xFF33FF33, 1);
+            }
+
+            // unchecked, as in the Java, a hero without a Hunger (never Live()d) would throw here
+            ((Hunger)GetBuff<Hunger>()).Satisfy(10);
+        }
     }
 
     public int MaxExp() => 5 + Lvl * 5;
@@ -947,6 +1007,15 @@ public class Hero : Char
         {
             GLog.W("You are blinded!");
         }
+        else if (buff is Fury)
+        {
+            GLog.W("You become furious!");
+            Sprite.ShowStatus(StatusColor.Positive, "furious");
+        }
+        else if (buff is Charm)
+        {
+            GLog.W("You are charmed!");
+        }
         else if (buff is Cripple)
         {
             GLog.W("You are crippled!");
@@ -961,7 +1030,7 @@ public class Hero : Char
             Interrupt();
         }
 
-        // TODO: Ooze, Weakness, Fury, Charm warnings and interrupts
+        // TODO: Ooze, Weakness warnings and interrupts
         // TODO: BuffIndicator.RefreshHero()
     }
 

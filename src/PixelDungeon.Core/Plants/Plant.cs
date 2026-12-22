@@ -1,3 +1,4 @@
+using PixelDungeon.Core.Actors.Buffs;
 using PixelDungeon.Core.Actors.Hero;
 using PixelDungeon.Core.Items;
 using PixelDungeon.Core.Levels;
@@ -17,7 +18,10 @@ public class Plant : IBundlable
 
     public virtual void Activate(Char ch)
     {
-        // TODO: Warden gains Barkskin at level HT / 3
+        if (ch is Hero { SubClass: HeroSubClass.Warden })
+        {
+            Buff.Affect<Barkskin>(ch).Level(ch.HT / 3);
+        }
 
         Wither();
     }
@@ -32,7 +36,17 @@ public class Plant : IBundlable
             GameScene.Splash(Pos, 0xFF448822, 6);
         }
 
-        // TODO: Warden, Random.Int(5) == 0 drops a random seed and Random.Int(5) == 0 drops a dewdrop
+        if (Dungeon.Hero.SubClass != HeroSubClass.Warden) return;
+        
+        if (Random.Int(5) == 0)
+        {
+            Dungeon.Level.Drop(Generator.Random(Generator.Category.Seed), Pos).Sprite.Drop();
+        }
+
+        if (Random.Int(5) == 0)
+        {
+            Dungeon.Level.Drop(new Dewdrop(), Pos).Sprite.Drop();
+        }
     }
 
     private const string TagPos = "pos";

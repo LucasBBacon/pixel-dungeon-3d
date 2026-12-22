@@ -85,7 +85,9 @@ public abstract class Char : Actor
                 GLog.I(TxtHit, Name, enemy.Name);
             }
 
-            var dr = Random.IntRange(0, enemy.Dr());
+            var dr = this is Hero.Hero { RangedWeapon: not null, SubClass: Hero.HeroSubClass.Sniper }
+                ? 0
+                : Random.IntRange(0, enemy.Dr());
             var dmg = DamageRoll();
             var effectiveDamage = Math.Max(dmg - dr, 0);
 
@@ -112,50 +114,38 @@ public abstract class Char : Actor
             enemy.Sprite.BloodBurst(effectiveDamage);
             enemy.Sprite.Flash();
 
-            if (!enemy.IsAlive() && visibleFight)
+            if (enemy.IsAlive() || !visibleFight) return true;
+            if (enemy == Dungeon.Hero)
             {
-                if (enemy == Dungeon.Hero)
-                {
-                    if (Bestiary.IsBoss(this))
-                    {
-                        Dungeon.Fail(TextUtils.Format(ResultDescriptions.Boss, Name, Dungeon.Depth));
-                    }
-                    else
-                    {
-                        Dungeon.Fail(
-                            TextUtils.Format(ResultDescriptions.Mob, TextUtils.Indefinite(Name), Dungeon.Depth));
-                    }
+                Dungeon.Fail(Bestiary.IsBoss(this)
+                    ? TextUtils.Format(ResultDescriptions.Boss, Name, Dungeon.Depth)
+                    : TextUtils.Format(ResultDescriptions.Mob, TextUtils.Indefinite(Name), Dungeon.Depth));
 
-                    GLog.N(TxtKill, Name);
-                }
-                else
-                {
-                    GLog.I(TxtDefeat, Name, enemy.Name);
-                }
+                GLog.N(TxtKill, Name);
+            }
+            else
+            {
+                GLog.I(TxtDefeat, Name, enemy.Name);
             }
 
             return true;
         }
+
+        if (!visibleFight) return false;
+        var defense = enemy.DefenseVerb();
+        enemy.Sprite.ShowStatus(StatusColor.Neutral, defense);
+        if (this == Dungeon.Hero)
+        {
+            GLog.I(TxtYouMissed, enemy.Name, defense);
+        }
         else
         {
-            if (visibleFight)
-            {
-                var defense = enemy.DefenseVerb();
-                enemy.Sprite.ShowStatus(StatusColor.Neutral, defense);
-                if (this == Dungeon.Hero)
-                {
-                    GLog.I(TxtYouMissed, enemy.Name, defense);
-                }
-                else
-                {
-                    GLog.I(TxtSmbMissed, enemy.Name, defense, Name);
-                }
-
-                Sample.Play(Assets.SndMiss);
-            }
-
-            return false;
+            GLog.I(TxtSmbMissed, enemy.Name, defense, Name);
         }
+
+        Sample.Play(Assets.SndMiss);
+
+        return false;
     }
 
     public static bool Hit(Char attacker, Char defender, bool magic)
@@ -231,7 +221,7 @@ public abstract class Char : Actor
     {
         HP = 0;
         Actor.Remove(this);
-        Actor.FreeCell(Pos);
+        FreeCell(Pos);
     }
 
     public virtual void Die(object src)
@@ -282,7 +272,19 @@ public abstract class Char : Actor
         return null;
     }
 
-    public bool IsCharmedBy(Char ch) => false;
+    public bool IsCharmedBy(Char ch)
+    {
+        var chId = ch.Id();
+        foreach (var b in _buffs)
+        {
+            if (b is Charm c && c.Object == chId)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
 
     public virtual void Add(Buff buff)
     {
@@ -363,22 +365,21 @@ public abstract class Char : Actor
         _buffs.Remove(buff);
         Actor.Remove(buff);
 
-        if (buff is Burning)
+        switch (buff)
         {
-            Sprite.Remove(CharState.Burning);
-        }
-        else if (buff is Levitation)
-        {
-            Sprite.Remove(CharState.Levitating);
-        }
-        else if (buff is Invisibility && Invisible <= 0)
-        {
-            Sprite.Remove(CharState.Invisible);
-        }
-        // Paralysis removes CharSprite.State.PARALYSED in the Java; the port draws no paralysed state (see Add).
-        else if (buff is Frost)
-        {
-            Sprite.Remove(CharState.Frozen);
+            case Burning:
+                Sprite.Remove(CharState.Burning);
+                break;
+            case Levitation:
+                Sprite.Remove(CharState.Levitating);
+                break;
+            case Invisibility when Invisible <= 0:
+                Sprite.Remove(CharState.Invisible);
+                break;
+            // Paralysis removes CharSprite.State.PARALYSED in the Java; the port draws no paralysed state (see Add).
+            case Frost:
+                Sprite.Remove(CharState.Frozen);
+                break;
         }
     }
 

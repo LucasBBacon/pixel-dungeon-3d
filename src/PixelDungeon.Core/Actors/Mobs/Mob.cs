@@ -1,6 +1,8 @@
 using PixelDungeon.Core.Actors.Buffs;
+using PixelDungeon.Core.Actors.Hero;
 using PixelDungeon.Core.Items;
 using PixelDungeon.Core.Levels;
+using PixelDungeon.Core.Scenes;
 using PixelDungeon.Core.Utils;
 using PixelDungeon.Core.View;
 
@@ -262,7 +264,11 @@ public abstract class Mob : Char
 
     public override int DefenseProc(Char enemy, int damage)
     {
-        // TODO: assassin hero striking unaware mob adds Random.Int(1, damage) and shows a Wound
+        if (!EnemySeen && enemy == Dungeon.Hero && ((Hero.Hero)enemy).SubClass == HeroSubClass.Assassin)
+        {
+            damage += Random.Int(1, damage);
+            GameScene.Effect(EffectKind.Wound, Pos); // Wound.hit(this)
+        }
         return damage;
     }
 

@@ -1,4 +1,5 @@
 using PixelDungeon.Core.Actors;
+using PixelDungeon.Core.Actors.Buffs;
 using PixelDungeon.Core.Actors.Hero;
 using PixelDungeon.Core.Items.Bags;
 using PixelDungeon.Core.Items.Weapon.Missiles;
@@ -54,6 +55,11 @@ public class Item : IBundlable
     public Item()
     {
         _durability = MaxDurability(); // copying java's field initializer
+    }
+
+    static Item()
+    {
+        CurItem = null;
     }
 
     public virtual List<string> Actions(Hero hero)
@@ -506,7 +512,19 @@ public class Item : IBundlable
         if (this is MissileWeapon)
         {
             delay *= ((MissileWeapon)this).SpeedFactor(user);
-            // TODO: a SnipersMark on that enemy halves it and is removed
+            if (enemy != null)
+            {
+                var mark = user.GetBuff<SnipersMark>();
+                if (mark != null)
+                {
+                    if (mark.Object == enemy.Id())
+                    {
+                        delay *= 0.5f;
+                    }
+
+                    user.Remove(mark);
+                }
+            }
         }
 
         var finalDelay = delay;
@@ -519,11 +537,11 @@ public class Item : IBundlable
         });
     }
 
-    protected static Hero CurUser = null;
-    protected static Item CurItem = null;
+    protected static Hero CurUser;
+    protected static Item CurItem;
 
     protected static readonly ICellListener Thrower = new ThrowListener();
-    
+
     private sealed class ThrowListener : ICellListener
     {
         public void OnSelect(int? target)
