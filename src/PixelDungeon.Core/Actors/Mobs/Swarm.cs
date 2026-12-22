@@ -1,4 +1,5 @@
 using PixelDungeon.Core.Actors.Buffs;
+using PixelDungeon.Core.Effects;
 using PixelDungeon.Core.Items.Potions;
 using PixelDungeon.Core.Levels;
 using PixelDungeon.Core.Levels.Features;
@@ -45,7 +46,6 @@ public class Swarm : Mob
     {
         if (HP >= damage + 2)
         {
-            var candidates = new List<int>();
             var passable = Level.Passable;
 
             int[] neighbours =
@@ -55,31 +55,25 @@ public class Swarm : Mob
                 Pos + Level.Width,
                 Pos - Level.Width
             ];
-            foreach (var neighbour in neighbours)
+            var candidates = neighbours
+                .Where(neighbour => passable[neighbour] && FindChar(neighbour) == null)
+                .ToList();
+
+            if (candidates.Count <= 0) return damage;
+            var clone = Split();
+            clone.HP = (HP - damage) / 2;
+            clone.Pos = Random.Element(candidates);
+            clone.State = clone.HuntingState;
+
+            if (Dungeon.Level.Map[clone.Pos] == Terrain.Door)
             {
-                if (passable[neighbour] && Actor.FindChar(neighbour) == null)
-                {
-                    candidates.Add(neighbour);
-                }
+                Door.Enter(clone.Pos);
             }
 
-            if (candidates.Count > 0)
-            {
-                var clone = Split();
-                clone.HP = (HP - damage) / 2;
-                clone.Pos = Random.Element(candidates);
-                clone.State = clone.HuntingState;
+            GameScene.Add(clone, SplitDelay);
+            AddDelayed(new Pushing(clone, Pos, clone.Pos), -1);
 
-                if (Dungeon.Level.Map[clone.Pos] == Terrain.Door)
-                {
-                    Door.Enter(clone.Pos);
-                }
-
-                GameScene.Add(clone, SplitDelay);
-                // TODO: Actor.AddDelayed(new Pushing(clone, pos, clone.pos), -1) slide clone out
-
-                HP -= clone.HP;
-            }
+            HP -= clone.HP;
         }
 
         return damage;
@@ -96,6 +90,7 @@ public class Swarm : Mob
         {
             Buff.Affect<Burning>(clone).Reignite(clone);
         }
+
         if (GetBuff<Poison>() != null)
         {
             Buff.Affect<Poison>(clone).Set(2);

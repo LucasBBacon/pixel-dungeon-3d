@@ -13,7 +13,12 @@
     <configurations />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="612435e0-6997-40ad-a5c7-10f01a6e1401" name="Changes" comment="" />
+    <list default="true" id="612435e0-6997-40ad-a5c7-10f01a6e1401" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Effects/Pushing.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Effects/PushingTests.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.PixelDungeon/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.PixelDungeon/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/Actors/Mobs/Swarm.cs" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Actors/Mobs/Swarm.cs" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -190,6 +195,7 @@
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/DungeonFixture.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/DungeonPathTests.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/DungeonTests.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Effects/PushingTests.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/ElementsIntegrationTests.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/EquipmentIntegrationTests.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/GlobalUsing.cs" root0="FORCE_HIGHLIGHTING" />
@@ -254,7 +260,6 @@
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/View/FakeCharView.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/View/FakeHeapView.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/View/RecordingGameView.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/View/SeamTest.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/WandsAndRingsIntegrationTests.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="JsbtTreeLayoutManager">
@@ -265,61 +270,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.1321272550701842" />
-      <entry key="MS500" value="1.6690904650604312" />
-      <entry key="S2" value="2.3186813001011224" />
-      <entry key="S5" value="3.8159787514629557" />
-      <entry key="S10" value="6.167352333845066" />
-      <entry key="S30" value="11.175586797509151" />
-      <entry key="S60" value="13.911967099619334" />
-      <entry key="M2" value="18.21205743846839" />
-      <entry key="M5" value="38.349641736496096" />
-      <entry key="M10" value="77.10909199097507" />
-      <entry key="M15" value="114.92554958976005" />
-      <entry key="M30" value="233.0185479489963" />
-      <entry key="H1" value="464.9210194255544" />
-      <entry key="H2" value="844.2690186352651" />
-      <entry key="H4" value="1372.1920892133762" />
-      <entry key="D1" value="3169.359694612181" />
-      <entry key="W1" value="12694.159657109401" />
+      <entry key="MS100" value="1.0000000039926673" />
+      <entry key="MS500" value="1.0210026341466152" />
+      <entry key="S2" value="1.4796178446873558" />
+      <entry key="S5" value="2.0765131249208952" />
+      <entry key="S10" value="2.5019212577639447" />
+      <entry key="S30" value="5.29514296748567" />
+      <entry key="S60" value="11.762570690523601" />
+      <entry key="M2" value="27.723914312047583" />
+      <entry key="M5" value="64.46910240140537" />
+      <entry key="M10" value="90.94622658438179" />
+      <entry key="M15" value="102.66097044156291" />
+      <entry key="M30" value="116.34166644397551" />
+      <entry key="H1" value="133.53054553790028" />
+      <entry key="H2" value="249.89850684421674" />
+      <entry key="H4" value="652.6005475598137" />
+      <entry key="D1" value="2837.8408137849974" />
+      <entry key="W1" value="12549.066879278942" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0021896950608387097" />
-      <entry key="MS500" value="0.4316711224523044" />
-      <entry key="S2" value="1.3505481659446157" />
-      <entry key="S5" value="1.9394376399198214" />
-      <entry key="S10" value="2.8719524217743815" />
-      <entry key="S30" value="4.859442666431469" />
-      <entry key="S60" value="5.856924249016055" />
-      <entry key="M2" value="7.546610135069822" />
-      <entry key="M5" value="17.929404726595152" />
-      <entry key="M10" value="37.895692280034446" />
-      <entry key="M15" value="56.63899226223385" />
-      <entry key="M30" value="109.65281916933563" />
-      <entry key="H1" value="201.7994691419668" />
-      <entry key="H2" value="348.99533900751493" />
-      <entry key="H4" value="560.9862238628367" />
-      <entry key="D1" value="1343.3432165139138" />
-      <entry key="W1" value="4943.410024636922" />
+      <entry key="MS100" value="1.5283838547321105E-4" />
+      <entry key="MS500" value="0.23486929654027228" />
+      <entry key="S2" value="1.7050558493294132" />
+      <entry key="S5" value="3.331963253232414" />
+      <entry key="S10" value="4.406400350866563" />
+      <entry key="S30" value="6.355868277470968" />
+      <entry key="S60" value="9.912829274050354" />
+      <entry key="M2" value="18.161533840848993" />
+      <entry key="M5" value="34.3358943411148" />
+      <entry key="M10" value="44.80827119633796" />
+      <entry key="M15" value="49.251120597330996" />
+      <entry key="M30" value="54.332468155800804" />
+      <entry key="H1" value="61.18480092181982" />
+      <entry key="H2" value="108.47533222125148" />
+      <entry key="H4" value="271.72035846038966" />
+      <entry key="D1" value="1204.0332071958169" />
+      <entry key="W1" value="4892.726824813263" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8937651417789914" />
-      <entry key="MS500" value="1.7771807663564991" />
-      <entry key="S2" value="3.2242238287697136" />
-      <entry key="S5" value="5.381397802497831" />
-      <entry key="S10" value="8.717098317775994" />
-      <entry key="S30" value="15.837124336558183" />
-      <entry key="S60" value="19.64651379688693" />
-      <entry key="M2" value="25.67755180713288" />
-      <entry key="M5" value="56.20458932238495" />
-      <entry key="M10" value="114.92745146475767" />
-      <entry key="M15" value="171.48711783173306" />
-      <entry key="M30" value="342.59470408223063" />
-      <entry key="H1" value="666.6483914386573" />
-      <entry key="H2" value="1193.201439669543" />
-      <entry key="H4" value="1933.1277854809637" />
-      <entry key="D1" value="4512.682908659629" />
-      <entry key="W1" value="17637.55859216286" />
+      <entry key="MS100" value="2.1894757687149636E-4" />
+      <entry key="MS500" value="0.3036638439921575" />
+      <entry key="S2" value="2.431061309053842" />
+      <entry key="S5" value="4.862524612953315" />
+      <entry key="S10" value="6.549202205307497" />
+      <entry key="S30" value="11.470626730699582" />
+      <entry key="S60" value="21.528492051277418" />
+      <entry key="M2" value="45.746545710119946" />
+      <entry key="M5" value="98.69619353076575" />
+      <entry key="M10" value="135.68231728016033" />
+      <entry key="M15" value="151.8588748624678" />
+      <entry key="M30" value="170.64458543668005" />
+      <entry key="H1" value="194.6983119131461" />
+      <entry key="H2" value="358.3568508930222" />
+      <entry key="H4" value="924.2977351229052" />
+      <entry key="D1" value="4041.8563074848535" />
+      <entry key="W1" value="17441.78276633733" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -506,15 +511,7 @@
       <workItem from="1797032798713" duration="5014000" />
       <workItem from="1797163302217" duration="12219000" />
       <workItem from="1797513203935" duration="7303000" />
-      <workItem from="1797950652241" duration="3438000" />
-    </task>
-    <task id="LOCAL-00069" summary="feat(items): food rations and pasties&#10;Food and Pasty port from the Java:&#10;&#10;- eating detaches one from the stack, satisfies Hunger by the food's energy (260 for a ration, 360 for a pasty) and logs its message&#10;- a hurt Warrior heals 5, capped at HT&#10;- the hero operates, busies itself, plays the eat sound and spends 3 turns, and the turn ends when the operate animation completes&#10;- Statistics.FoodEaten counts every meal&#10;- info, prices and identification are verbatim&#10;&#10;TODO: The Mage's wand recharge, ScrollOfRecharging's burst and the food badge.">
-      <option name="closed" value="true" />
-      <created>1792922150835</created>
-      <option name="number" value="00069" />
-      <option name="presentableId" value="LOCAL-00069" />
-      <option name="project" value="LOCAL" />
-      <updated>1792922150835</updated>
+      <workItem from="1797950652241" duration="4274000" />
     </task>
     <task id="LOCAL-00070" summary="feat(items): mystery meat, and the sewer crab drops it&#10;Mystery Meat is food worth 100 that tastes strange, then rolls Random.Int(5) as MysteryMeat.java does:&#10;&#10;- 1 roots the hero for Paralysis.duration: &quot;You can't feel your legs!&quot;&#10;- 2 poisons it for HT / 5: &quot;You are not feeling well.&quot;&#10;- 3 slows it for Slow.duration: &quot;You are stuffed.&quot;&#10;- 4 does nothing.&#10;&#10;A roll of 0 would ignite Burning, which is sp4: the roll still draws so the random stream matches the Java, but nothing happens yet.&#10;A sewer crab now carries Mystery Meat and drops it on a 0.167 loot roll, through the existing Mob.DropLoot.">
       <option name="closed" value="true" />
@@ -900,7 +897,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797953832859</updated>
     </task>
-    <option name="localTasksCounter" value="118" />
+    <task id="LOCAL-00118" summary="test(subclasses): pin Fury, Warlock potion and Assassin bonus values">
+      <option name="closed" value="true" />
+      <created>1797954285432</created>
+      <option name="number" value="00118" />
+      <option name="presentableId" value="LOCAL-00118" />
+      <option name="project" value="LOCAL" />
+      <updated>1797954285432</updated>
+    </task>
+    <option name="localTasksCounter" value="119" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -921,7 +926,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="feat(buffs): confusion gas, vertigo and weakness" />
     <MESSAGE value="feat(plants): the eight plants, their seeds and buffs, and the seed pouch" />
     <MESSAGE value="feat(traps): the eight traps" />
     <MESSAGE value="feat(effects): flares, rattle, degradation, embers and the chasm fall" />
@@ -946,7 +950,8 @@
     <MESSAGE value="fix: final-review corrections. init order, bolt exit callback, flock notes, test names, spec wording" />
     <MESSAGE value="feat(seam): sprint, jump, null-safe missiles, highlighted windows and the start class" />
     <MESSAGE value="feat(subclasses): combo, fury, sniper's mark, barkskin, charm and every subclass branch" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat(subclasses): combo, fury, sniper's mark, barkskin, charm and every subclass branch" />
+    <MESSAGE value="test(subclasses): pin Fury, Warlock potion and Assassin bonus values" />
+    <option name="LAST_COMMIT_MESSAGE" value="test(subclasses): pin Fury, Warlock potion and Assassin bonus values" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
