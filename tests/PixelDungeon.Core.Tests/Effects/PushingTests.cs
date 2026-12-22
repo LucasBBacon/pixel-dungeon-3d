@@ -16,6 +16,19 @@ public class PushingTests : DungeonFixture
         return rat;
     }
 
+    private sealed class CountingActor : Actor
+    {
+        public int Acts;
+
+        protected override bool Act()
+        {
+            Acts++;
+            Remove(this);
+            Next();
+            return false;
+        }
+    }
+
     [Fact]
     public void Pushing_act_SlidesForPointOneFiveAndHoldsTheScheduler()
     {
@@ -47,12 +60,18 @@ public class PushingTests : DungeonFixture
         var view = new FakeCharView { HoldSlides = true };
         var rat = PlaceRat(TestLevel.At(3, 1), view);
         Actor.AddDelayed(new Pushing(rat, TestLevel.At(2, 1), TestLevel.At(3, 1)), -1);
+        var after = new CountingActor();
+        Actor.AddDelayed(after, -0.5f);
 
         Actor.Process();
-        view.CompleteSlides();
-        Actor.Process(); // released: the next actor runs, and Pushing never slides again
+        Actor.Process();
+        Assert.Equal(0, after.Acts); // held while the slide runs
 
-        Assert.Single(view.Slides);
+        view.CompleteSlides();
+        Actor.Process();
+
+        Assert.Equal(1, after.Acts); // released: Next() let the following actor run
+        Assert.Single(view.Slides); // and Pushing was removed, not re-run
     }
 
     [Fact]

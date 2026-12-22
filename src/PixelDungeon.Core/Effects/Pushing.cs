@@ -19,8 +19,10 @@ public sealed class Pushing : Actor
 
     protected override bool Act()
     {
-        // deviation, java starts its effect only for a non-null sprite
-        // port's sprite is never null
+        // deviation, Javas null-sprite branch removed the actor and returned true
+        // port's Sprite is never null (NullCharView completes at once), it always slides
+        // It also reads the sprite here in Act rather than capturing it in the constructor,
+        // as sprite may be assigned after construction
         _ch.Sprite.Slide(_from, _to, Delay, () =>
         {
             Remove(this);

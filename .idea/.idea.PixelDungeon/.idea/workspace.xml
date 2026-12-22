@@ -14,10 +14,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="612435e0-6997-40ad-a5c7-10f01a6e1401" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Effects/Pushing.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Effects/PushingTests.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.PixelDungeon/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.PixelDungeon/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/Actors/Mobs/Swarm.cs" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Actors/Mobs/Swarm.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Effects/PushingTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Effects/PushingTests.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -270,61 +267,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000039926673" />
-      <entry key="MS500" value="1.0210026341466152" />
-      <entry key="S2" value="1.4796178446873558" />
-      <entry key="S5" value="2.0765131249208952" />
-      <entry key="S10" value="2.5019212577639447" />
-      <entry key="S30" value="5.29514296748567" />
-      <entry key="S60" value="11.762570690523601" />
-      <entry key="M2" value="27.723914312047583" />
-      <entry key="M5" value="64.46910240140537" />
-      <entry key="M10" value="90.94622658438179" />
-      <entry key="M15" value="102.66097044156291" />
-      <entry key="M30" value="116.34166644397551" />
-      <entry key="H1" value="133.53054553790028" />
-      <entry key="H2" value="249.89850684421674" />
-      <entry key="H4" value="652.6005475598137" />
-      <entry key="D1" value="2837.8408137849974" />
-      <entry key="W1" value="12549.066879278942" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0006141321321538" />
+      <entry key="S2" value="1.4723156248722151" />
+      <entry key="S5" value="3.292671237309845" />
+      <entry key="S10" value="6.332997318609134" />
+      <entry key="S30" value="13.729101360847224" />
+      <entry key="S60" value="17.587200078100793" />
+      <entry key="M2" value="20.062495732447747" />
+      <entry key="M5" value="22.276692321043022" />
+      <entry key="M10" value="30.482576034621314" />
+      <entry key="M15" value="43.0716332257261" />
+      <entry key="M30" value="74.76815238353039" />
+      <entry key="H1" value="112.14853171188027" />
+      <entry key="H2" value="227.25658707047066" />
+      <entry key="H4" value="613.0524501457598" />
+      <entry key="D1" value="2813.6013741931038" />
+      <entry key="W1" value="12542.011824358915" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.5283838547321105E-4" />
-      <entry key="MS500" value="0.23486929654027228" />
-      <entry key="S2" value="1.7050558493294132" />
-      <entry key="S5" value="3.331963253232414" />
-      <entry key="S10" value="4.406400350866563" />
-      <entry key="S30" value="6.355868277470968" />
-      <entry key="S60" value="9.912829274050354" />
-      <entry key="M2" value="18.161533840848993" />
-      <entry key="M5" value="34.3358943411148" />
-      <entry key="M10" value="44.80827119633796" />
-      <entry key="M15" value="49.251120597330996" />
-      <entry key="M30" value="54.332468155800804" />
-      <entry key="H1" value="61.18480092181982" />
-      <entry key="H2" value="108.47533222125148" />
-      <entry key="H4" value="271.72035846038966" />
-      <entry key="D1" value="1204.0332071958169" />
-      <entry key="W1" value="4892.726824813263" />
+      <entry key="MS100" value="2.5117625654701916E-46" />
+      <entry key="MS500" value="8.272451669175116E-10" />
+      <entry key="S2" value="0.009997055472363332" />
+      <entry key="S5" value="0.3553435802940589" />
+      <entry key="S10" value="1.274671833418811" />
+      <entry key="S30" value="3.130291457868678" />
+      <entry key="S60" value="3.949125511463388" />
+      <entry key="M2" value="4.4416551561417625" />
+      <entry key="M5" value="5.041242808815874" />
+      <entry key="M10" value="8.878954216989541" />
+      <entry key="M15" value="14.752917246285474" />
+      <entry key="M30" value="29.235671369527886" />
+      <entry key="H1" value="45.87753023626876" />
+      <entry key="H2" value="93.6764072441235" />
+      <entry key="H4" value="250.683626002634" />
+      <entry key="D1" value="1188.9916147416604" />
+      <entry key="W1" value="4886.008858034678" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="2.1894757687149636E-4" />
-      <entry key="MS500" value="0.3036638439921575" />
-      <entry key="S2" value="2.431061309053842" />
-      <entry key="S5" value="4.862524612953315" />
-      <entry key="S10" value="6.549202205307497" />
-      <entry key="S30" value="11.470626730699582" />
-      <entry key="S60" value="21.528492051277418" />
-      <entry key="M2" value="45.746545710119946" />
-      <entry key="M5" value="98.69619353076575" />
-      <entry key="M10" value="135.68231728016033" />
-      <entry key="M15" value="151.8588748624678" />
-      <entry key="M30" value="170.64458543668005" />
-      <entry key="H1" value="194.6983119131461" />
-      <entry key="H2" value="358.3568508930222" />
-      <entry key="H4" value="924.2977351229052" />
-      <entry key="D1" value="4041.8563074848535" />
-      <entry key="W1" value="17441.78276633733" />
+      <entry key="MS100" value="0.8950250709279725" />
+      <entry key="MS500" value="0.9786595588597395" />
+      <entry key="S2" value="1.466441488029064" />
+      <entry key="S5" value="3.582184775865505" />
+      <entry key="S10" value="7.489450884345608" />
+      <entry key="S30" value="16.7503114939246" />
+      <entry key="S60" value="21.46439625471585" />
+      <entry key="M2" value="24.46270967911166" />
+      <entry key="M5" value="27.299003054096953" />
+      <entry key="M10" value="39.34579465625469" />
+      <entry key="M15" value="57.807668733266986" />
+      <entry key="M30" value="103.98746180090731" />
+      <entry key="H1" value="158.01308816237466" />
+      <entry key="H2" value="320.9183095993228" />
+      <entry key="H4" value="863.7147267872094" />
+      <entry key="D1" value="4002.575503821232" />
+      <entry key="W1" value="17428.00976133915" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -511,15 +508,7 @@
       <workItem from="1797032798713" duration="5014000" />
       <workItem from="1797163302217" duration="12219000" />
       <workItem from="1797513203935" duration="7303000" />
-      <workItem from="1797950652241" duration="4274000" />
-    </task>
-    <task id="LOCAL-00070" summary="feat(items): mystery meat, and the sewer crab drops it&#10;Mystery Meat is food worth 100 that tastes strange, then rolls Random.Int(5) as MysteryMeat.java does:&#10;&#10;- 1 roots the hero for Paralysis.duration: &quot;You can't feel your legs!&quot;&#10;- 2 poisons it for HT / 5: &quot;You are not feeling well.&quot;&#10;- 3 slows it for Slow.duration: &quot;You are stuffed.&quot;&#10;- 4 does nothing.&#10;&#10;A roll of 0 would ignite Burning, which is sp4: the roll still draws so the random stream matches the Java, but nothing happens yet.&#10;A sewer crab now carries Mystery Meat and drops it on a 0.167 loot roll, through the existing Mob.DropLoot.">
-      <option name="closed" value="true" />
-      <created>1792944636638</created>
-      <option name="number" value="00070" />
-      <option name="presentableId" value="LOCAL-00070" />
-      <option name="project" value="LOCAL" />
-      <updated>1792944636638</updated>
+      <workItem from="1797950652241" duration="4554000" />
     </task>
     <task id="LOCAL-00071" summary="feat(items): the generator spawns weapons, armour and food Registers the eleven melee weapons, five missiles, five armours and three foods. TODO: Incendiary Dart and Boomerang. &#10;RandomWeapon and RandomArmor roll two classes, then both items, and keep the one whose strength is strictly closer to STARTING_STR plus the potions of strength found, as the Java does. A random item is now gold, a weapon or armour, and every level carries one ration or pasty. The tests that assumed gold-only heaps now assert registered classes; a replay pins the roll order.">
       <option name="closed" value="true" />
@@ -905,7 +894,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797954285432</updated>
     </task>
-    <option name="localTasksCounter" value="119" />
+    <task id="LOCAL-00119" summary="feat(effects): pushing, and the swarm clone slides out">
+      <option name="closed" value="true" />
+      <created>1797975659775</created>
+      <option name="number" value="00119" />
+      <option name="presentableId" value="LOCAL-00119" />
+      <option name="project" value="LOCAL" />
+      <updated>1797975659775</updated>
+    </task>
+    <option name="localTasksCounter" value="120" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -926,7 +923,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="feat(plants): the eight plants, their seeds and buffs, and the seed pouch" />
     <MESSAGE value="feat(traps): the eight traps" />
     <MESSAGE value="feat(effects): flares, rattle, degradation, embers and the chasm fall" />
     <MESSAGE value="feat(view): burning and frozen looks, falls, fire, confusion and bubbles, lightning, wounds, trap and pot tiles" />
@@ -951,7 +947,8 @@
     <MESSAGE value="feat(seam): sprint, jump, null-safe missiles, highlighted windows and the start class" />
     <MESSAGE value="feat(subclasses): combo, fury, sniper's mark, barkskin, charm and every subclass branch" />
     <MESSAGE value="test(subclasses): pin Fury, Warlock potion and Assassin bonus values" />
-    <option name="LAST_COMMIT_MESSAGE" value="test(subclasses): pin Fury, Warlock potion and Assassin bonus values" />
+    <MESSAGE value="feat(effects): pushing, and the swarm clone slides out" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat(effects): pushing, and the swarm clone slides out" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
