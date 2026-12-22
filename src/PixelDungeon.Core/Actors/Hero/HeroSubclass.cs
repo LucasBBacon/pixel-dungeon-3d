@@ -6,7 +6,7 @@ public enum HeroSubClass
 {
     None,
     Gladiator,
-    Beserker,
+    Berserker,
     Warlock,
     Battlemage,
     Assassin,
@@ -22,7 +22,7 @@ public static class HeroSubClasses
         return subClass switch
         {
             HeroSubClass.Gladiator => "gladiator",
-            HeroSubClass.Beserker => "berserker",
+            HeroSubClass.Berserker => "berserker",
             HeroSubClass.Warlock => "warlock",
             HeroSubClass.Battlemage => "battlemage",
             HeroSubClass.Assassin => "assassin",
@@ -40,7 +40,7 @@ public static class HeroSubClasses
             HeroSubClass.Gladiator =>
                 "A successful attack with a melee weapon allows the _Gladiator_ to start a combo, " +
                 "in which every next successful hit inflicts more damage.",
-            HeroSubClass.Beserker => "When severely wounded, the _Berserker_ enters a state of wild fury " +
+            HeroSubClass.Berserker => "When severely wounded, the _Berserker_ enters a state of wild fury " +
                                      "significantly increasing his damage output.",
             HeroSubClass.Warlock => "After killing an enemy the _Warlock_ consumes its soul. " +
                                     "It heals his wounds and satisfies his hunger.",

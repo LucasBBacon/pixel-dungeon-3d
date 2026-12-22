@@ -251,7 +251,7 @@ public class SubclassBranchTests : DungeonFixture
     [Fact]
     public void Berserker_DamageBelowFortyPercent_GainsFury_NeverAtZeroHp()
     {
-        var hero = Place(HeroSubClass.Beserker);
+        var hero = Place(HeroSubClass.Berserker);
         hero.HP = hero.HT = 20;
 
         hero.Damage(5, this); // 15 left: above 8
@@ -269,13 +269,27 @@ public class SubclassBranchTests : DungeonFixture
     [Fact]
     public void Fury_MultipliesDamageByOneAndAHalf()
     {
-        var hero = Place(HeroSubClass.Beserker);
-        Random.Seed(7);
-        var plain = hero.DamageRoll();
+        var hero = Place(HeroSubClass.Berserker);
+        hero.STR = 20; // bare hands then roll IntRange(1, 11); the STR 10 fixture always rolls 1
+        var seed = 1;
+        int plain;
+        while (true)
+        {
+            Random.Seed(seed);
+            plain = hero.DamageRoll();
+            if (plain >= 4)
+            {
+                break;
+            }
+
+            seed++;
+        }
+
         Buff.Affect<Fury>(hero);
-        Random.Seed(7);
+        Random.Seed(seed);
 
         Assert.Equal((int)(plain * 1.5f), hero.DamageRoll());
+        Assert.True((int)(plain * 1.5f) > plain);
     }
 
     [Fact]
@@ -318,10 +332,16 @@ public class SubclassBranchTests : DungeonFixture
         Dungeon.Depth = 1;
         hero.HT = 20;
         hero.HP = 10;
+        hero.GetBuff<Hunger>().Satisfy(-100);
+        var hunger = hero.GetBuff<Hunger>().HungerLevel;
 
         new PotionOfExperience().Execute(hero, Potion.AcDrink);
 
-        Assert.True(hero.HP > 10);
+        // level-up gives HT 25, HP 15; the Warlock then heals min(25 - 15, 1 + 0) = 1
+        Assert.Equal(25, hero.HT);
+        Assert.Equal(16, hero.HP);
+        Assert.Equal(hunger - 10, hero.GetBuff<Hunger>().HungerLevel);
+        Assert.Contains((0xFF33FF33u, 1), ((FakeCharView)hero.Sprite).BurstLog);
     }
 
     [Fact]
@@ -329,10 +349,23 @@ public class SubclassBranchTests : DungeonFixture
     {
         var hero = Place(HeroSubClass.Assassin);
         var rat = PlaceRat(C(2));
-        Random.Seed(3);
-        var bonus = Random.Int(1, 10);
-        Random.Seed(3);
+        // Pick a seed where Int(1, 10), IntRange(1, 10) and IntRange(0, 10) disagree, exact call is pinned
+        var seed = 1;
+        int bonus;
+        while (true)
+        {
+            Random.Seed(seed);
+            double r = Random.Float();
+            bonus = 1 + (int)(r * 9);
+            if (bonus != 1 + (int)(r * 10) && bonus != (int)(r * 11))
+            {
+                break;
+            }
 
+            seed++;
+        }
+
+        Random.Seed(seed);
         var damage = rat.DefenseProc(hero, 10);
 
         Assert.Equal(10 + bonus, damage);

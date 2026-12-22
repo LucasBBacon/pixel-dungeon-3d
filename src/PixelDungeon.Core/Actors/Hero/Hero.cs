@@ -765,7 +765,7 @@ public class Hero : Char
         RestoreHealth = false;
         base.Damage(dmg, src);
 
-        if (SubClass == HeroSubClass.Beserker && 0 < HP && HP <= HT * Fury.Level)
+        if (SubClass == HeroSubClass.Berserker && 0 < HP && HP <= HT * Fury.Level)
         {
             Buff.Affect<Fury>(this);
         }
