@@ -14,7 +14,23 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="612435e0-6997-40ad-a5c7-10f01a6e1401" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Effects/PushingTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Effects/PushingTests.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Enchantments/Death.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Enchantments/Fire.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Enchantments/Horror.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Enchantments/Instability.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Enchantments/Leech.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Enchantments/Luck.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Enchantments/Paralysis.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Enchantments/Poison.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Enchantments/Shock.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Enchantments/Slow.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Enchantments/Tempering.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/Enchant/EnchantmentTests.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/Enchant/WeaponEnchantTests.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.PixelDungeon/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.PixelDungeon/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Melee/MeleeWeapon.cs" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Melee/MeleeWeapon.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Weapon.cs" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Weapon.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/InventoryScrollTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/InventoryScrollTests.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -118,6 +134,8 @@
     <setting file="file://$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfBlink.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfMagicMissile.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/src/PixelDungeon.Core/Items/Wands/WandOfRegrowth.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Enchantments/Horror.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Enchantments/Leech.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/src/PixelDungeon.Core/Levels/Features/Chasm.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/src/PixelDungeon.Core/Levels/Features/Door.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/src/PixelDungeon.Core/Levels/Features/HighGrass.cs" root0="FORCE_HIGHLIGHTING" />
@@ -203,6 +221,8 @@
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/BombTests.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/ContainerTests.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/DewTests.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/Enchant/EnchantmentTests.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/Enchant/WeaponEnchantTests.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/EquipmentTests.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/FoodTests.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/GasPotionTests.cs" root0="FORCE_HIGHLIGHTING" />
@@ -268,60 +288,60 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0006141321321538" />
-      <entry key="S2" value="1.4723156248722151" />
-      <entry key="S5" value="3.292671237309845" />
-      <entry key="S10" value="6.332997318609134" />
-      <entry key="S30" value="13.729101360847224" />
-      <entry key="S60" value="17.587200078100793" />
-      <entry key="M2" value="20.062495732447747" />
-      <entry key="M5" value="22.276692321043022" />
-      <entry key="M10" value="30.482576034621314" />
-      <entry key="M15" value="43.0716332257261" />
-      <entry key="M30" value="74.76815238353039" />
-      <entry key="H1" value="112.14853171188027" />
-      <entry key="H2" value="227.25658707047066" />
-      <entry key="H4" value="613.0524501457598" />
-      <entry key="D1" value="2813.6013741931038" />
-      <entry key="W1" value="12542.011824358915" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000016464317663" />
+      <entry key="S5" value="1.0224103955327002" />
+      <entry key="S10" value="1.799964912398417" />
+      <entry key="S30" value="12.022729248251121" />
+      <entry key="S60" value="24.12991822632597" />
+      <entry key="M2" value="36.53689933594233" />
+      <entry key="M5" value="48.913064997601104" />
+      <entry key="M10" value="54.45811660203249" />
+      <entry key="M15" value="56.521990997426386" />
+      <entry key="M30" value="59.7997957728982" />
+      <entry key="H1" value="78.74811077660813" />
+      <entry key="H2" value="155.92437082325847" />
+      <entry key="H4" value="324.85099596296936" />
+      <entry key="D1" value="2346.845595468733" />
+      <entry key="W1" value="12574.156036980123" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="2.5117625654701916E-46" />
-      <entry key="MS500" value="8.272451669175116E-10" />
-      <entry key="S2" value="0.009997055472363332" />
-      <entry key="S5" value="0.3553435802940589" />
-      <entry key="S10" value="1.274671833418811" />
-      <entry key="S30" value="3.130291457868678" />
-      <entry key="S60" value="3.949125511463388" />
-      <entry key="M2" value="4.4416551561417625" />
-      <entry key="M5" value="5.041242808815874" />
-      <entry key="M10" value="8.878954216989541" />
-      <entry key="M15" value="14.752917246285474" />
-      <entry key="M30" value="29.235671369527886" />
-      <entry key="H1" value="45.87753023626876" />
-      <entry key="H2" value="93.6764072441235" />
-      <entry key="H4" value="250.683626002634" />
-      <entry key="D1" value="1188.9916147416604" />
-      <entry key="W1" value="4886.008858034678" />
+      <entry key="MS100" value="8.116815403267466E-182" />
+      <entry key="MS500" value="6.462123131582906E-37" />
+      <entry key="S2" value="1.6230877304867588E-9" />
+      <entry key="S5" value="6.247088151739481E-4" />
+      <entry key="S10" value="0.05189549391357957" />
+      <entry key="S30" value="1.1633448271629576" />
+      <entry key="S60" value="2.8615145938089532" />
+      <entry key="M2" value="4.971816237027349" />
+      <entry key="M5" value="7.396604590719382" />
+      <entry key="M10" value="8.566050665082159" />
+      <entry key="M15" value="9.013539975871408" />
+      <entry key="M30" value="9.926808829640283" />
+      <entry key="H1" value="17.159991731888887" />
+      <entry key="H2" value="49.16201299692349" />
+      <entry key="H4" value="122.68293891156951" />
+      <entry key="D1" value="976.2688395280701" />
+      <entry key="W1" value="4914.381271778735" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8950250709279725" />
-      <entry key="MS500" value="0.9786595588597395" />
-      <entry key="S2" value="1.466441488029064" />
-      <entry key="S5" value="3.582184775865505" />
-      <entry key="S10" value="7.489450884345608" />
-      <entry key="S30" value="16.7503114939246" />
-      <entry key="S60" value="21.46439625471585" />
-      <entry key="M2" value="24.46270967911166" />
-      <entry key="M5" value="27.299003054096953" />
-      <entry key="M10" value="39.34579465625469" />
-      <entry key="M15" value="57.807668733266986" />
-      <entry key="M30" value="103.98746180090731" />
-      <entry key="H1" value="158.01308816237466" />
-      <entry key="H2" value="320.9183095993228" />
-      <entry key="H4" value="863.7147267872094" />
-      <entry key="D1" value="4002.575503821232" />
-      <entry key="W1" value="17428.00976133915" />
+      <entry key="MS100" value="0.006707542472169949" />
+      <entry key="MS500" value="0.36754683409726024" />
+      <entry key="S2" value="0.778625931534783" />
+      <entry key="S5" value="0.9265752736489014" />
+      <entry key="S10" value="1.785319334542004" />
+      <entry key="S30" value="13.09180203621869" />
+      <entry key="S60" value="26.89717579891371" />
+      <entry key="M2" value="41.43256181192521" />
+      <entry key="M5" value="56.265622392232046" />
+      <entry key="M10" value="62.998826450092075" />
+      <entry key="M15" value="65.51778846808642" />
+      <entry key="M30" value="69.71700812291625" />
+      <entry key="H1" value="95.90094615607293" />
+      <entry key="H2" value="205.0775583432565" />
+      <entry key="H4" value="447.5234289582087" />
+      <entry key="D1" value="3323.10018450425" />
+      <entry key="W1" value="17488.52639647114" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -508,15 +528,7 @@
       <workItem from="1797032798713" duration="5014000" />
       <workItem from="1797163302217" duration="12219000" />
       <workItem from="1797513203935" duration="7303000" />
-      <workItem from="1797950652241" duration="4554000" />
-    </task>
-    <task id="LOCAL-00071" summary="feat(items): the generator spawns weapons, armour and food Registers the eleven melee weapons, five missiles, five armours and three foods. TODO: Incendiary Dart and Boomerang. &#10;RandomWeapon and RandomArmor roll two classes, then both items, and keep the one whose strength is strictly closer to STARTING_STR plus the potions of strength found, as the Java does. A random item is now gold, a weapon or armour, and every level carries one ration or pasty. The tests that assumed gold-only heaps now assert registered classes; a replay pins the roll order.">
-      <option name="closed" value="true" />
-      <created>1792949723744</created>
-      <option name="number" value="00071" />
-      <option name="presentableId" value="LOCAL-00071" />
-      <option name="project" value="LOCAL" />
-      <updated>1792949723744</updated>
+      <workItem from="1797950652241" duration="19077000" />
     </task>
     <task id="LOCAL-00072" summary="feat(dungeon): the hero starts with the common and Rogue kits&#10;Dungeon.Init puts on identified cloth armour, packs a ration, wields an identified dagger, packs eight identified darts and slots the Dart class, in HeroClass.initHero's order. The slots are assigned directly, as the Java does, so no equip time is spent. The Ring of Shadows, the known Scroll of Magic Mapping and the Tome of Mastery stay deferred. A kitted Rogue attacks at 12, defends at 6, blocks 2 and hits for 1-8.">
       <option name="closed" value="true" />
@@ -902,7 +914,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797975659775</updated>
     </task>
-    <option name="localTasksCounter" value="120" />
+    <task id="LOCAL-00120" summary="test(effects): prove Pushing releases the scheduler">
+      <option name="closed" value="true" />
+      <created>1797975862017</created>
+      <option name="number" value="00120" />
+      <option name="presentableId" value="LOCAL-00120" />
+      <option name="project" value="LOCAL" />
+      <updated>1797975862017</updated>
+    </task>
+    <option name="localTasksCounter" value="121" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -923,7 +943,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="feat(traps): the eight traps" />
     <MESSAGE value="feat(effects): flares, rattle, degradation, embers and the chasm fall" />
     <MESSAGE value="feat(view): burning and frozen looks, falls, fire, confusion and bubbles, lightning, wounds, trap and pot tiles" />
     <MESSAGE value="feat(view): plants, the seed pouch tab and SEED selection, plant info, new swatches" />
@@ -948,7 +967,8 @@
     <MESSAGE value="feat(subclasses): combo, fury, sniper's mark, barkskin, charm and every subclass branch" />
     <MESSAGE value="test(subclasses): pin Fury, Warlock potion and Assassin bonus values" />
     <MESSAGE value="feat(effects): pushing, and the swarm clone slides out" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat(effects): pushing, and the swarm clone slides out" />
+    <MESSAGE value="test(effects): prove Pushing releases the scheduler" />
+    <option name="LAST_COMMIT_MESSAGE" value="test(effects): prove Pushing releases the scheduler" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

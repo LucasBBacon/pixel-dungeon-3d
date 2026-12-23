@@ -1,6 +1,8 @@
 using PixelDungeon.Core.Actors.Hero;
+using PixelDungeon.Core.Items.Weapon.Enchantments;
 using PixelDungeon.Core.Items.Weapon.Missiles;
 using PixelDungeon.Core.Utils;
+using PixelDungeon.Core.View;
 
 namespace PixelDungeon.Core.Items.Weapon;
 
@@ -31,27 +33,12 @@ public abstract class Weapon : KindOfWeapon
 
     private int _hitsToKnow = HitsToKnow;
 
-    // TODO: Enchantment class (Fire, Poison, Death, Paralysis, Leech, Slow, Shock, Instability, Horror, Luck, Tempering) protected enchantment field
-
-    private static readonly float[] EnchantmentChances =
-    [
-        10,
-        10,
-        1,
-        2,
-        1,
-        2,
-        6,
-        3,
-        2,
-        2,
-        3
-    ];
+    protected Enchantment EnchantmentValue;
 
 
     public override void Proc(Char attacker, Char defender, int damage)
     {
-        // TODO: enchantment.proc(this, attacker, defender, damage) when weapon enchanted
+        EnchantmentValue?.Proc(this, attacker, defender, damage);
 
         if (!LevelKnown)
         {
@@ -78,7 +65,7 @@ public abstract class Weapon : KindOfWeapon
             _hitsToKnow = HitsToKnow;
         }
 
-        // TODO: enchantment = (Enchantment)bundle.get(ENCHANTMENT)
+        EnchantmentValue = (Enchantment)bundle.Get(TagEnchantment);
         ImbueValue = bundle.GetEnum<Imbue>(TagImbue);
     }
 
@@ -86,7 +73,7 @@ public abstract class Weapon : KindOfWeapon
     {
         base.StoreInBundle(bundle);
         bundle.Put(TagUnfamiliarity, _hitsToKnow);
-        // TODO: bundle.put(ENCHANTMENT, enchantment)
+        bundle.Put(TagEnchantment, EnchantmentValue);
         bundle.Put(TagImbue, ImbueValue);
     }
 
@@ -94,19 +81,23 @@ public abstract class Weapon : KindOfWeapon
     {
         var encumbrance = Str - hero.Str();
 
-        if (this is MissileWeapon)
+        if (this is not MissileWeapon)
+            return (encumbrance > 0
+                       ? (float)(Acu / Math.Pow(1.5, encumbrance))
+                       : Acu) *
+                   (ImbueValue == Imbue.Accuracy
+                       ? 1.5f
+                       : 1.0f);
+        switch (hero.HeroClass)
         {
-            switch (hero.HeroClass)
-            {
-                case HeroClass.Warrior:
-                    encumbrance += 3;
-                    break;
-                case HeroClass.Huntress:
-                    encumbrance -= 2;
-                    break;
-                default:
-                    break;
-            }
+            case HeroClass.Warrior:
+                encumbrance += 3;
+                break;
+            case HeroClass.Huntress:
+                encumbrance -= 2;
+                break;
+            default:
+                break;
         }
 
         return (encumbrance > 0 ? (float)(Acu / Math.Pow(1.5, encumbrance)) : Acu) *
@@ -129,24 +120,32 @@ public abstract class Weapon : KindOfWeapon
     {
         var damage = base.DamageRoll(hero);
 
-        if ((hero.RangedWeapon != null) == (hero.HeroClass == HeroClass.Huntress))
+        if (hero.RangedWeapon != null != (hero.HeroClass == HeroClass.Huntress)) return damage;
+        var exStr = hero.Str() - Str;
+        if (exStr > 0)
         {
-            var exStr = hero.Str() - Str;
-            if (exStr > 0)
-            {
-                damage += Utils.Random.IntRange(0, exStr);
-            }
+            damage += Utils.Random.IntRange(0, exStr);
         }
 
         return damage;
     }
 
-    public virtual Item Upgrade(bool enchantment)
+    public virtual Item Upgrade(bool enchant)
     {
-        // TODO: an enchanted weapon upgraded with enchant false loses its enchantment prb
-        if (enchantment)
+        if (EnchantmentValue != null)
         {
-            Enchant();
+            if (!enchant && Utils.Random.Int(Level()) > 0)
+            {
+                GLog.W(TxtIncompatible);
+                Enchant(null);
+            }
+        }
+        else
+        {
+            if (enchant)
+            {
+                Enchant();
+            }
         }
 
         return base.Upgrade();
@@ -163,7 +162,12 @@ public abstract class Weapon : KindOfWeapon
                 Str)
             : base.ToString();
 
-    // TODO: name() returns enchantment.name(super.name()) for enchanted weapon
+    public override string Name()
+    {
+        return EnchantmentValue == null
+            ? base.Name()
+            : EnchantmentValue.Name(base.Name());
+    }
 
     public override Item Random()
     {
@@ -193,14 +197,61 @@ public abstract class Weapon : KindOfWeapon
         return this;
     }
 
-    // TODO: enchant(Enchantment)
-
-    public Weapon Enchant()
+    public Weapon Enchant(Enchantment ench)
     {
-        // TODO: Enchantment.random() builds 1 of the 11 enchantments
-        Utils.Random.Chances(EnchantmentChances);
+        EnchantmentValue = ench;
         return this;
     }
 
-    // TODO: glowing() returns the enchantments glow
+    public Weapon Enchant()
+    {
+        var oldEnchantment = EnchantmentValue?.GetType();
+        var ench = Enchantment.Random();
+        while (ench.GetType() == oldEnchantment)
+        {
+            ench = Enchantment.Random();
+        }
+
+        return Enchant(ench);
+    }
+
+    public bool IsEnchanted() => EnchantmentValue != null;
+
+    public override Glowing Glowing() => EnchantmentValue?.Glowing();
+
+    public abstract class Enchantment : IBundlable
+    {
+        private static readonly Func<Enchantment>[] Enchants =
+        [
+            () => new Fire(),
+            () => new Poison(),
+            () => new Death(),
+            () => new Paralysis(),
+            () => new Leech(),
+            () => new Slow(),
+            () => new Shock(),
+            () => new Instability(),
+            () => new Horror(),
+            () => new Luck(),
+            () => new Tempering()
+        ];
+
+        private static readonly float[] Chances = [10, 10, 1, 2, 1, 2, 6, 3, 2, 2, 3];
+
+        public abstract bool Proc(Weapon weapon, Char attacker, Char defender, int damage);
+
+        public virtual string Name(string weaponName) => weaponName;
+
+        public void RestoreFromBundle(Bundle bundle)
+        {
+        }
+
+        public void StoreInBundle(Bundle bundle)
+        {
+        }
+
+        public virtual Glowing Glowing() => View.Glowing.White;
+
+        public static Enchantment Random() => Enchants[Utils.Random.Chances(Chances)]();
+    }
 }

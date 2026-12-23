@@ -38,7 +38,7 @@ public class InventoryScrollTests : DungeonFixture
         var scroll = (Scroll)Activator.CreateInstance(type);
         Assert.NotNull(scroll);
         scroll.Collect();
-        
+
         scroll.Execute(hero);
 
         var selection = Assert.Single(View.ItemSelections);
@@ -51,9 +51,9 @@ public class InventoryScrollTests : DungeonFixture
     {
         var hero = PlaceReader();
         var scroll = Carried<ScrollOfIdentify>();
-        
+
         scroll.Execute(hero);
-        
+
         Assert.True(scroll.IsKnown());
         Assert.Single(View.ItemSelections);
         Assert.Null(hero.Belongings.GetItem(typeof(ScrollOfIdentify)));
@@ -150,7 +150,7 @@ public class InventoryScrollTests : DungeonFixture
         Assert.Equal(1, weapon.Level());
         Assert.False(weapon.Cursed);
         Assert.Contains((0xFF440044u, 10), view.BurstLog); // ScrollOfRemoveCurse.uncurse found a curse
-        Assert.Contains((0xFFFFDD44u, 3), view.BurstLog);  // ScrollOfUpgrade.upgrade(curUser)
+        Assert.Contains((0xFFFFDD44u, 3), view.BurstLog); // ScrollOfUpgrade.upgrade(curUser)
         Assert.Contains(("your test weapon certainly looks better now", LogKind.Positive), View.Logs);
         Assert.Equal(1f, hero.TimeLeft);
     }
@@ -165,6 +165,7 @@ public class InventoryScrollTests : DungeonFixture
         {
             weapon.Use();
         }
+
         Assert.True(weapon.IsBroken());
         weapon.Collect();
         var scroll = Carried<ScrollOfUpgrade>();
@@ -177,7 +178,7 @@ public class InventoryScrollTests : DungeonFixture
     }
 
     [Fact]
-    public void Enchantment_ChoosingAWeapon_UncursesAndRepairsIt_KeepingTheEnchantmentRoll()
+    public void Enchantment_ChoosingAWeapon_UncursesAndRepairsIt_EnchantsIt()
     {
         var hero = PlaceReader();
         var weapon = new TestWeapon { Cursed = true };
@@ -186,7 +187,8 @@ public class InventoryScrollTests : DungeonFixture
         scroll.Execute(hero);
 
         Random.Seed(8);
-        Random.Chances(WeaponRolls.EnchantmentChances); // Weapon.Enchant() keeps Enchantment.random()'s one draw
+        var index = Random.Chances(WeaponRolls
+            .EnchantmentChances); // Weapon.Enchant() keeps Enchantment.random()'s one draw
         var nextDraw = Random.Int(1000);
         Random.Seed(8);
 
@@ -194,8 +196,23 @@ public class InventoryScrollTests : DungeonFixture
 
         Assert.Equal(nextDraw, Random.Int(1000));
         Assert.False(weapon.Cursed);
+        Assert.True(weapon.IsEnchanted());
         Assert.Equal(weapon.MaxDurability(), weapon.Durability());
-        Assert.Contains(("your test weapon glows in the dark", LogKind.Warning), View.Logs);
+        string[] prefixes =
+        [
+            "blazing",
+            "venomous",
+            "grim",
+            "stunning",
+            "vampiric",
+            "chilling",
+            "shocking",
+            "unstable",
+            "eldritch",
+            "lucky",
+            "tempered"
+        ];
+        Assert.Contains(("your " + prefixes[index] + " test weapon glows in the dark", LogKind.Warning), View.Logs);
         Assert.Contains((0xFFFFFFFFu, 5), ((FakeCharView)hero.Sprite).BurstLog);
     }
 

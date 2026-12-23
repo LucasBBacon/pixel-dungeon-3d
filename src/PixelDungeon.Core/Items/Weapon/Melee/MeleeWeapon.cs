@@ -5,7 +5,7 @@ namespace PixelDungeon.Core.Items.Weapon.Melee;
 
 public class MeleeWeapon : Weapon
 {
-    private int _tier;
+    private readonly int _tier;
 
     public MeleeWeapon(int tier, float acu, float dly) : base()
     {
@@ -36,8 +36,7 @@ public class MeleeWeapon : Weapon
 
     public Item SafeUpgrade()
     {
-        // TODO: passes enchantment != null, enchanted weapon keeps its enchantment through the upgrade
-        return Upgrade(false);
+        return Upgrade(EnchantmentValue != null);
     }
 
     public override Item Degrade()
@@ -122,7 +121,10 @@ public class MeleeWeapon : Weapon
                 break;
         }
 
-        // TODO: "It is enchanted." when the weapon carries an enchantment
+        if (EnchantmentValue != null)
+        {
+            info.Append("It is enchanted.");
+        }
 
         if (LevelKnown && Dungeon.Hero.Belongings.Backpack.Items.Contains(this))
         {
@@ -164,7 +166,11 @@ public class MeleeWeapon : Weapon
     public override int Price()
     {
         var price = 20 * (1 << (_tier - 1));
-        // TODO: an enchanted weapon's price is multiplied by 1.5
+        if (EnchantmentValue != null)
+        {
+            price = (int)(price * 1.5);
+        }
+
         return ConsiderState(price);
     }
 
@@ -172,8 +178,6 @@ public class MeleeWeapon : Weapon
     {
         base.Random();
 
-        // enchant roll stays in stream, Enchant() draws Enchant.radom() roll
-        // TODO: apply roll
         if (Utils.Random.Int(10 + Level()) == 0)
         {
             Enchant();
