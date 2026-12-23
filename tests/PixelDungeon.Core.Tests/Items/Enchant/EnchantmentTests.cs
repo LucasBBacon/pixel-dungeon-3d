@@ -166,11 +166,13 @@ public class EnchantmentTests : DungeonFixture
         var seed = WeaponEnchantTests.SeedWhere(() => Random.Int(5) >= 4);
 
         // another creature attacking the hero: Vertigo for Vertigo.Duration
+        BuffsNs.Buff.Affect<BuffsNs.Vertigo>(hero, 3f);
+        BuffsNs.Buff.Affect<BuffsNs.Terror>(rat, 3f);
         Random.Seed(seed);
         Assert.True(new Horror().Proc(Sword(), rat, hero, 1));
         var vertigo = hero.GetBuff<BuffsNs.Vertigo>();
         Assert.NotNull(vertigo);
-        Assert.Equal(BuffsNs.Vertigo.Duration(hero), CooldownOf(vertigo));
+        Assert.Equal(3 + BuffsNs.Vertigo.Duration(hero), CooldownOf(vertigo));
         Assert.Null(hero.GetBuff<BuffsNs.Terror>());
 
         // the hero attacking anything else: Terror for Terror.DURATION, remembering the attacker
@@ -179,7 +181,7 @@ public class EnchantmentTests : DungeonFixture
         var terror = rat.GetBuff<BuffsNs.Terror>();
         Assert.NotNull(terror);
         Assert.Equal(hero.Id(), terror.Object);
-        Assert.Equal(BuffsNs.Terror.Duration, CooldownOf(terror));
+        Assert.Equal(3 + BuffsNs.Terror.Duration, CooldownOf(terror));
         Assert.Null(rat.GetBuff<BuffsNs.Vertigo>());
     }
 
@@ -298,12 +300,17 @@ public class EnchantmentTests : DungeonFixture
         var duration = Random.Float(1, 1.5f + level);
         Random.Seed(seed);
 
+        BuffsNs.Buff.Prolong<BuffsNs.Paralysis>(rat, 10f);
         var result = new Paralysis().Proc(Sword(level), hero, rat, 1);
 
         Assert.True(result);
         var buff = rat.GetBuff<BuffsNs.Paralysis>();
         Assert.NotNull(buff);
-        Assert.Equal(duration, CooldownOf(buff));
+        Assert.Equal(10f, CooldownOf(buff));
+        var fresh = AddRat(4);
+        Random.Seed(seed);
+        new Paralysis().Proc(Sword(level), hero, fresh, 1);
+        Assert.Equal(duration, CooldownOf(fresh.GetBuff<BuffsNs.Paralysis>()));
         Assert.InRange(duration, 1f, 2.5f);
     }
 

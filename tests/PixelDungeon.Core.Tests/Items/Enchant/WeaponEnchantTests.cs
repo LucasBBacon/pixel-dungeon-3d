@@ -15,12 +15,14 @@ public class EnchantProbe : TestWeapon
 public class SpyEnchantment : Weapon.Enchantment
 {
     public bool LevelKnownAtProc;
+    public int DurabilityAtProc;
     public int Procs;
 
     public override bool Proc(Weapon weapon, Char attacker, Char defender, int damage)
     {
         Procs++;
         LevelKnownAtProc = weapon.LevelKnown;
+        DurabilityAtProc = weapon.Durability();
         return false;
     }
 }
@@ -258,6 +260,35 @@ public class WeaponEnchantTests : DungeonFixture
 
         Assert.True(weapon.IsEnchanted());
         Assert.Equal("grim short sword", weapon.Name());
+    }
+
+    [Fact]
+    public void Proc_EnchantmentSeesTheWeaponBeforeItWears()
+    {
+        var spy = new SpyEnchantment();
+        var weapon = Enchanted(1, spy);
+        weapon.LevelKnown = true;
+        weapon.Fix();
+        var full = weapon.Durability();
+        LoadLevel("#####", "#...#", "#####");
+
+        weapon.Proc(Dungeon.Hero, Dungeon.Hero, 1);
+
+        Assert.Equal(full, spy.DurabilityAtProc); // the enchantment ran before Use()
+        Assert.Equal(full - 1, weapon.Durability());
+    }
+
+    [Fact]
+    public void Price_EnchantedBonusComesBeforeConsiderState()
+    {
+        // tier 1 base 20, level known at -2: ConsiderState divides by (1 - -2) = 3.
+        // right order: ConsiderState((int)(20 * 1.5)) = 30 / 3 = 10
+        // wrong order: (int)(ConsiderState(20) * 1.5) = (int)(6 * 1.5) = 9
+        var weapon = new ShortSword { LevelKnown = true };
+        weapon.Level(-2);
+        weapon.Enchant(new Fire());
+
+        Assert.Equal(10, weapon.Price());
     }
 
     [Fact]

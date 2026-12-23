@@ -14,23 +14,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="612435e0-6997-40ad-a5c7-10f01a6e1401" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Enchantments/Death.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Enchantments/Fire.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Enchantments/Horror.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Enchantments/Instability.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Enchantments/Leech.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Enchantments/Luck.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Enchantments/Paralysis.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Enchantments/Poison.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Enchantments/Shock.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Enchantments/Slow.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Enchantments/Tempering.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/Enchant/EnchantmentTests.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/Enchant/WeaponEnchantTests.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.PixelDungeon/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.PixelDungeon/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Melee/MeleeWeapon.cs" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Melee/MeleeWeapon.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Weapon.cs" beforeDir="false" afterPath="$PROJECT_DIR$/src/PixelDungeon.Core/Items/Weapon/Weapon.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/InventoryScrollTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/InventoryScrollTests.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/Enchant/EnchantmentTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/Enchant/EnchantmentTests.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/Enchant/WeaponEnchantTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/tests/PixelDungeon.Core.Tests/Items/Enchant/WeaponEnchantTests.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -287,61 +272,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0000016464317663" />
-      <entry key="S5" value="1.0224103955327002" />
-      <entry key="S10" value="1.799964912398417" />
-      <entry key="S30" value="12.022729248251121" />
-      <entry key="S60" value="24.12991822632597" />
-      <entry key="M2" value="36.53689933594233" />
-      <entry key="M5" value="48.913064997601104" />
-      <entry key="M10" value="54.45811660203249" />
-      <entry key="M15" value="56.521990997426386" />
-      <entry key="M30" value="59.7997957728982" />
-      <entry key="H1" value="78.74811077660813" />
-      <entry key="H2" value="155.92437082325847" />
-      <entry key="H4" value="324.85099596296936" />
-      <entry key="D1" value="2346.845595468733" />
-      <entry key="W1" value="12574.156036980123" />
+      <entry key="MS100" value="2.529448440320751E-72" />
+      <entry key="MS500" value="4.802194638036737E-15" />
+      <entry key="S2" value="3.1898029069749625E-4" />
+      <entry key="S5" value="0.06272842108126372" />
+      <entry key="S10" value="0.506680885964715" />
+      <entry key="S30" value="3.294926529741158" />
+      <entry key="S60" value="6.580507462388589" />
+      <entry key="M2" value="11.393940352823444" />
+      <entry key="M5" value="25.902322521134632" />
+      <entry key="M10" value="42.87809495863104" />
+      <entry key="M15" value="52.287501276047735" />
+      <entry key="M30" value="65.51612989869669" />
+      <entry key="H1" value="88.93341689841945" />
+      <entry key="H2" value="166.15189854546833" />
+      <entry key="H4" value="334.64647468980826" />
+      <entry key="D1" value="2354.5259190722327" />
+      <entry key="W1" value="12584.717949937265" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="8.116815403267466E-182" />
-      <entry key="MS500" value="6.462123131582906E-37" />
-      <entry key="S2" value="1.6230877304867588E-9" />
-      <entry key="S5" value="6.247088151739481E-4" />
-      <entry key="S10" value="0.05189549391357957" />
-      <entry key="S30" value="1.1633448271629576" />
-      <entry key="S60" value="2.8615145938089532" />
-      <entry key="M2" value="4.971816237027349" />
-      <entry key="M5" value="7.396604590719382" />
-      <entry key="M10" value="8.566050665082159" />
-      <entry key="M15" value="9.013539975871408" />
-      <entry key="M30" value="9.926808829640283" />
-      <entry key="H1" value="17.159991731888887" />
-      <entry key="H2" value="49.16201299692349" />
-      <entry key="H4" value="122.68293891156951" />
-      <entry key="D1" value="976.2688395280701" />
-      <entry key="W1" value="4914.381271778735" />
+      <entry key="MS100" value="1.0000000000003446" />
+      <entry key="MS500" value="1.0032707443293345" />
+      <entry key="S2" value="1.401463127057248" />
+      <entry key="S5" value="2.6584422853056706" />
+      <entry key="S10" value="4.21510898873691" />
+      <entry key="S30" value="8.135144235717082" />
+      <entry key="S60" value="12.064131066921258" />
+      <entry key="M2" value="16.500776657822524" />
+      <entry key="M5" value="22.405265608127305" />
+      <entry key="M10" value="26.745395268006522" />
+      <entry key="M15" value="28.887675333058304" />
+      <entry key="M30" value="31.91598879684747" />
+      <entry key="H1" value="39.7226764891752" />
+      <entry key="H2" value="70.95443265139427" />
+      <entry key="H4" value="143.77340178452715" />
+      <entry key="D1" value="996.1354366994166" />
+      <entry key="W1" value="4935.69127539975" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.006707542472169949" />
-      <entry key="MS500" value="0.36754683409726024" />
-      <entry key="S2" value="0.778625931534783" />
-      <entry key="S5" value="0.9265752736489014" />
-      <entry key="S10" value="1.785319334542004" />
-      <entry key="S30" value="13.09180203621869" />
-      <entry key="S60" value="26.89717579891371" />
-      <entry key="M2" value="41.43256181192521" />
-      <entry key="M5" value="56.265622392232046" />
-      <entry key="M10" value="62.998826450092075" />
-      <entry key="M15" value="65.51778846808642" />
-      <entry key="M30" value="69.71700812291625" />
-      <entry key="H1" value="95.90094615607293" />
-      <entry key="H2" value="205.0775583432565" />
-      <entry key="H4" value="447.5234289582087" />
-      <entry key="D1" value="3323.10018450425" />
-      <entry key="W1" value="17488.52639647114" />
+      <entry key="MS100" value="1.1122620027213182E-7" />
+      <entry key="MS500" value="0.04141932738316193" />
+      <entry key="S2" value="0.7187757090996238" />
+      <entry key="S5" value="2.175097238848852" />
+      <entry key="S10" value="4.246963989213435" />
+      <entry key="S30" value="11.067726091406351" />
+      <entry key="S60" value="18.35175338475938" />
+      <entry key="M2" value="27.682304603756226" />
+      <entry key="M5" value="48.18715607454393" />
+      <entry key="M10" value="69.55033949619099" />
+      <entry key="M15" value="81.12217344704138" />
+      <entry key="M30" value="97.40275353705933" />
+      <entry key="H1" value="128.63863253543175" />
+      <entry key="H2" value="237.09241824214718" />
+      <entry key="H4" value="478.40687045101805" />
+      <entry key="D1" value="3350.646707150733" />
+      <entry key="W1" value="17520.39825364916" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -528,15 +513,7 @@
       <workItem from="1797032798713" duration="5014000" />
       <workItem from="1797163302217" duration="12219000" />
       <workItem from="1797513203935" duration="7303000" />
-      <workItem from="1797950652241" duration="19077000" />
-    </task>
-    <task id="LOCAL-00072" summary="feat(dungeon): the hero starts with the common and Rogue kits&#10;Dungeon.Init puts on identified cloth armour, packs a ration, wields an identified dagger, packs eight identified darts and slots the Dart class, in HeroClass.initHero's order. The slots are assigned directly, as the Java does, so no equip time is spent. The Ring of Shadows, the known Scroll of Magic Mapping and the Tome of Mastery stay deferred. A kitted Rogue attacks at 12, defends at 6, blocks 2 and hits for 1-8.">
-      <option name="closed" value="true" />
-      <created>1792951229872</created>
-      <option name="number" value="00072" />
-      <option name="presentableId" value="LOCAL-00072" />
-      <option name="project" value="LOCAL" />
-      <updated>1792951229872</updated>
+      <workItem from="1797950652241" duration="19653000" />
     </task>
     <task id="LOCAL-00073" summary="feat(ui): the health indicator's target&#10;HealthIndicator keeps the character from the last AttackIndicator.Target or QuickSlot.Target call, or null for a dead or missing one, so a melee swing or a throw puts the bar on its target and a throw at an empty cell clears it. The view polls the target; Dungeon.Reset clears it.">
       <option name="closed" value="true" />
@@ -922,7 +899,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797975862017</updated>
     </task>
-    <option name="localTasksCounter" value="121" />
+    <task id="LOCAL-00121" summary="feat(enchantments): the enchantment base and the eleven weapon enchantments">
+      <option name="closed" value="true" />
+      <created>1798056790206</created>
+      <option name="number" value="00121" />
+      <option name="presentableId" value="LOCAL-00121" />
+      <option name="project" value="LOCAL" />
+      <updated>1798056790206</updated>
+    </task>
+    <option name="localTasksCounter" value="122" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -943,7 +928,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="feat(effects): flares, rattle, degradation, embers and the chasm fall" />
     <MESSAGE value="feat(view): burning and frozen looks, falls, fire, confusion and bubbles, lightning, wounds, trap and pot tiles" />
     <MESSAGE value="feat(view): plants, the seed pouch tab and SEED selection, plant info, new swatches" />
     <MESSAGE value="feat(console): give seeds, pouch and meats; buff, plant and pot; guard heap on pots" />
@@ -968,7 +952,8 @@
     <MESSAGE value="test(subclasses): pin Fury, Warlock potion and Assassin bonus values" />
     <MESSAGE value="feat(effects): pushing, and the swarm clone slides out" />
     <MESSAGE value="test(effects): prove Pushing releases the scheduler" />
-    <option name="LAST_COMMIT_MESSAGE" value="test(effects): prove Pushing releases the scheduler" />
+    <MESSAGE value="feat(enchantments): the enchantment base and the eleven weapon enchantments" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat(enchantments): the enchantment base and the eleven weapon enchantments" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
